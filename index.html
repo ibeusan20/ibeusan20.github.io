@@ -21,7 +21,6 @@
       --text: #f8fafc;
       --muted: rgba(255, 255, 255, 0.72);
       --glass: rgba(255, 255, 255, 0.08);
-      --glass-strong: rgba(255, 255, 255, 0.12);
       --border: rgba(255, 255, 255, 0.16);
       --accent: #7dd3fc;
       --accent-2: #a78bfa;
@@ -30,11 +29,16 @@
       --radius-lg: 20px;
       --radius-pill: 999px;
       --transition: 220ms ease;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     html,
     body {
       min-height: 100%;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
     }
 
     body {
@@ -64,12 +68,6 @@
       height: 100%;
       z-index: 0;
       display: block;
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      font-size: 14px;
     }
 
     .background-glow {
@@ -104,8 +102,15 @@
       cursor: pointer;
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+      transition:
+        transform 220ms var(--ease-smooth),
+        background 220ms var(--ease-soft),
+        border-color 220ms var(--ease-soft),
+        opacity 220ms var(--ease-soft),
+        box-shadow 220ms var(--ease-soft);
       font-size: 0.95rem;
+      touch-action: manipulation;
+      will-change: transform;
     }
 
     .topbar button:hover {
@@ -136,9 +141,38 @@
       position: relative;
     }
 
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      padding: 1px;
+      background: linear-gradient(135deg,
+          rgba(255, 255, 255, 0.12),
+          rgba(255, 255, 255, 0.03));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    @keyframes heroFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .hero-inner {
       padding: 56px 42px 34px;
       position: relative;
+      z-index: 1;
+      animation: heroFadeIn 700ms var(--ease-smooth);
     }
 
     .hero-inner::before {
@@ -182,11 +216,12 @@
 
     h1 {
       font-size: clamp(3rem, 7vw, 5.8rem);
-      line-height: 0.95;
+      line-height: 1.02;
       letter-spacing: -2px;
       margin-bottom: 16px;
       position: relative;
       z-index: 1;
+      max-width: 10ch;
     }
 
     .gradient-text {
@@ -218,7 +253,7 @@
     .cloud-links {
       display: flex;
       flex-wrap: wrap;
-      gap: 14px;
+      gap: 16px;
       margin-bottom: 34px;
       position: relative;
       z-index: 1;
@@ -227,16 +262,23 @@
     .cloud-link {
       text-decoration: none;
       color: white;
-      padding: 14px 20px;
+      padding: 14px 22px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.09);
       border: 1px solid rgba(255, 255, 255, 0.16);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
-      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
       display: inline-flex;
       align-items: center;
       gap: 10px;
       min-height: 52px;
+      touch-action: manipulation;
+      will-change: transform;
+      transition:
+        transform 240ms var(--ease-smooth),
+        background 220ms var(--ease-soft),
+        border-color 220ms var(--ease-soft),
+        box-shadow 220ms var(--ease-soft),
+        opacity 220ms var(--ease-soft);
     }
 
     .cloud-link:hover {
@@ -289,7 +331,11 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px dashed rgba(255, 255, 255, 0.18);
       padding: 20px;
-      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+      transition:
+        transform 240ms var(--ease-smooth),
+        background 220ms var(--ease-soft),
+        border-color 220ms var(--ease-soft),
+        box-shadow 220ms var(--ease-soft);
     }
 
     .future-card:hover {
@@ -322,9 +368,10 @@
       position: relative;
       z-index: 2;
       text-align: center;
-      padding: 10px 20px 18px;
-      color: rgba(255, 255, 255, 0.55);
-      font-size: 0.9rem;
+      padding: 12px 20px 18px;
+      color: rgba(255, 255, 255, 0.48);
+      font-size: 0.88rem;
+      letter-spacing: 0.2px;
     }
 
     .modal-backdrop {
@@ -336,6 +383,7 @@
       justify-content: center;
       z-index: 20;
       padding: 20px;
+      transition: opacity 220ms var(--ease-soft);
     }
 
     .modal-backdrop.open {
@@ -359,6 +407,8 @@
       justify-content: space-between;
       gap: 16px;
       margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
     .modal-header h2 {
@@ -443,6 +493,59 @@
       margin-top: 4px;
     }
 
+    .topbar button:focus-visible,
+    .cloud-link:focus-visible,
+    .close-btn:focus-visible,
+    .form-actions button:focus-visible,
+    .contact-form input:focus-visible,
+    .contact-form textarea:focus-visible {
+      outline: 2px solid rgba(125, 211, 252, 0.9);
+      outline-offset: 3px;
+    }
+
+    .modal {
+      transition:
+        transform 240ms var(--ease-smooth),
+        opacity 220ms var(--ease-soft);
+      transform: translateY(10px) scale(0.985);
+      opacity: 0;
+    }
+
+    .modal-backdrop.open .modal {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%) translateY(14px);
+      z-index: 40;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(10, 18, 33, 0.92);
+      color: rgba(255, 255, 255, 0.95);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      font-size: 0.94rem;
+      line-height: 1.4;
+      opacity: 0;
+      pointer-events: none;
+      transition:
+        opacity 220ms var(--ease-soft),
+        transform 240ms var(--ease-smooth);
+      max-width: min(90vw, 420px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media (max-width: 900px) {
       .future-grid {
         grid-template-columns: 1fr;
@@ -478,17 +581,49 @@
         padding-top: 92px;
       }
     }
+
+    @media (prefers-reduced-motion: reduce) {
+      html:focus-within {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+
+      .hero {
+        animation: none;
+      }
+
+      .typing-cursor {
+        animation: none;
+      }
+    }
+
+    @media (hover: none) {
+
+      .cloud-link:hover,
+      .future-card:hover,
+      .topbar button:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
 
 <body>
-  <canvas id="bgCanvas"></canvas>
-  <div class="background-glow"></div>
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="background-glow" aria-hidden="true"></div>
 
   <header class="topbar">
-    <button id="langToggleBtn">HR / ENG</button>
-    <button id="animToggleBtn">Ugasi animaciju</button>
-    <button id="contactOpenBtn">Kontakt</button>
+    <button id="langToggleBtn" aria-label="Promijeni jezik">HR / ENG</button>
+    <button id="animToggleBtn" aria-label="Uključi ili isključi animaciju">Ugasi animaciju</button>
+    <button id="contactOpenBtn" aria-label="Otvori kontakt formu">Kontakt</button>
   </header>
 
   <main class="page">
@@ -510,7 +645,7 @@
   </main>
 
   <div class="modal-backdrop" id="contactModal">
-    <div class="modal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
       <div class="modal-header">
         <h2 id="contactModalTitle"></h2>
         <button class="close-btn" id="contactCloseBtn" aria-label="Zatvori">✕</button>
@@ -519,17 +654,17 @@
       <form class="contact-form" id="contactForm" action="https://formspree.io/f/mnjobzrg" method="POST">
         <label>
           <span id="labelName"></span>
-          <input id="contactName" name="name" type="text" required />
+          <input id="contactName" name="name" type="text" autocomplete="name" required />
         </label>
 
         <label>
           <span id="labelEmail"></span>
-          <input id="contactEmail" name="email" type="email" required />
+          <input id="contactEmail" name="email" type="email" autocomplete="email" required />
         </label>
 
         <label>
           <span id="labelMessage"></span>
-          <textarea id="contactMessage" name="message" required></textarea>
+          <textarea id="contactMessage" name="message" autocomplete="off" required></textarea>
         </label>
 
         <input type="hidden" name="subject" value="Poruka sa osobne stranice" />
@@ -548,6 +683,8 @@
     <p>© 2026 Ivan Beusan </p>
   </footer>
 
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
   <script>
     /*
       ============================================================
@@ -558,7 +695,8 @@
     const socialLinks = [
       { label: "GitHub", url: "https://github.com/ibeusan20", icon: "github" },
       { label: "LinkedIn", url: "https://www.linkedin.com/in/ivan-beusan/", icon: "linkedin" },
-      { labelHr: "Kontakt", labelEn: "Contact", action: "contact", icon: "contact" }
+      { labelHr: "Kontakt", labelEn: "Contact", action: "contact", icon: "contact" },
+      { labelHr: "Podijeli", labelEn: "Share", action: "share", icon: "share" }
     ];
 
     /*
@@ -575,17 +713,33 @@
         futureTitle: "Mjesto za proširenje",
         footerNote: "Stranica je organizirana tako da kasnije lako možeš dodati nove linkove, sekcije, tekstove i dodatne funkcionalnosti bez velikog preuređivanja koda.",
         contactButton: "Kontakt",
-        langButton: "HR / ENG",
         animOn: "Ugasi animaciju",
         animOff: "Upali animaciju",
         contactTitle: "Kontakt forma",
         labelName: "Ime",
         labelEmail: "Email",
         labelMessage: "Poruka",
-        contactNote: "Ako mislite da je servis kontakt forme pao ili ne radi, kontaktirajte me preko Linkedin profila.",
+        contactNote: "Ako mislite da servis kontakt forme ne radi, kontaktirajte me preko LinkedIn profila.",
         cancel: "Odustani",
         send: "Pošalji email",
         pageTitle: "Ivan Beusan | Osobna stranica",
+        ariaLangToggle: "Promijeni jezik",
+        ariaAnimToggleOn: "Ugasi pozadinsku animaciju",
+        ariaAnimToggleOff: "Upali pozadinsku animaciju",
+        ariaContactOpen: "Otvori kontakt formu",
+        ariaContactClose: "Zatvori kontakt formu",
+        toastLanguageHr: "Jezik promijenjen na hrvatski",
+        toastLanguageEn: "Language changed to English",
+        toastAnimationOn: "Animacija uključena",
+        toastAnimationOff: "Animacija isključena",
+        toastContactOpened: "Kontakt forma otvorena",
+        greetingMorning: "Dobro jutro",
+        greetingAfternoon: "Dobar dan",
+        greetingEvening: "Dobra večer",
+        greetingNight: "Laku noć",
+        toastLinkCopied: "Link stranice kopiran",
+        toastShareOpened: "Otvoreno dijeljenje",
+        toastShareFailed: "Dijeljenje nije uspjelo",
         futureCards: [
           // {
           //   title: "Nova sekcija",
@@ -609,17 +763,33 @@
         futureTitle: "Space for expansion",
         footerNote: "The page is organized so you can later add new links, sections, texts and extra features without heavily restructuring the code.",
         contactButton: "Contact",
-        langButton: "HR / ENG",
-        animOn: "Animation ON",
-        animOff: "Animation OFF",
+        animOn: "Turn animation off",
+        animOff: "Turn animation on",
         contactTitle: "Contact form",
         labelName: "Name",
         labelEmail: "Email",
         labelMessage: "Message",
-        contactNote: "If you think the contact form service is down or not working, please contact me through my LinkedIn profile.",
+        contactNote: "If you believe the contact form is not working, please contact me through my LinkedIn profile.",
         cancel: "Cancel",
         send: "Send email",
         pageTitle: "Ivan Beusan | Personal Website",
+        ariaLangToggle: "Change language",
+        ariaAnimToggleOn: "Turn background animation off",
+        ariaAnimToggleOff: "Turn background animation on",
+        ariaContactOpen: "Open contact form",
+        ariaContactClose: "Close contact form",
+        toastLanguageHr: "Language changed to Croatian",
+        toastLanguageEn: "Language changed to English",
+        toastAnimationOn: "Animation turned on",
+        toastAnimationOff: "Animation turned off",
+        toastContactOpened: "Contact form opened",
+        greetingMorning: "Good morning",
+        greetingAfternoon: "Good afternoon",
+        greetingEvening: "Good evening",
+        greetingNight: "Good night",
+        toastLinkCopied: "Page link copied",
+        toastShareOpened: "Share opened",
+        toastShareFailed: "Sharing failed",
         futureCards: [
           // {
           //   title: "New section",
@@ -661,8 +831,6 @@
 
     let currentLang = getInitialLanguage();
 
-    let animationEnabled = true;
-
     const eyebrowText = document.getElementById("eyebrowText");
     const heroTitle = document.getElementById("heroTitle");
     const heroIntro = document.getElementById("heroIntro");
@@ -680,6 +848,7 @@
     const contactCloseBtn = document.getElementById("contactCloseBtn");
     const cancelContactBtn = document.getElementById("cancelContactBtn");
     const sendMailBtn = document.getElementById("sendMailBtn");
+    const toast = document.getElementById("toast");
 
     const contactModalTitle = document.getElementById("contactModalTitle");
     const labelName = document.getElementById("labelName");
@@ -688,37 +857,107 @@
     const contactNote = document.getElementById("contactNote");
 
     const contactName = document.getElementById("contactName");
-    const contactEmail = document.getElementById("contactEmail");
-    const contactMessage = document.getElementById("contactMessage");
+
+    let lastFocusedElement = null;
+
+    function getModalFocusableElements() {
+      return [...contactModal.querySelectorAll(
+        'button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])'
+      )].filter(el => !el.disabled && el.offsetParent !== null);
+    }
+
+    function openContactModal() {
+      lastFocusedElement = document.activeElement;
+      contactModal.classList.add("open");
+
+      requestAnimationFrame(() => {
+        contactName.focus();
+      });
+    }
+
+    let toastTimeout;
+
+    function showToast(message) {
+      clearTimeout(toastTimeout);
+      toast.textContent = message;
+      toast.classList.add("show");
+
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2200);
+    }
 
     function getLinkIcon(iconName) {
       switch (iconName) {
         case "github":
           return `
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M8 6L4 12l4 6" />
-          <path d="M16 6l4 6-4 6" />
-          <path d="M14 4l-4 16" />
-        </svg>
-      `;
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6L4 12l4 6" />
+            <path d="M16 6l4 6-4 6" />
+            <path d="M14 4l-4 16" />
+            </svg>
+            `;
         case "linkedin":
           return `
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-          <circle cx="8" cy="8" r="1.3" fill="#07111f"></circle>
-          <rect x="6.8" y="10" width="2.4" height="7.2" rx="1.1" fill="#07111f"></rect>
-          <path d="M11.3 10h2.2v1c.4-.7 1.2-1.2 2.5-1.2 2.1 0 3 1.3 3 3.5v3.9h-2.4v-3.6c0-1.1-.2-1.9-1.4-1.9-1.1 0-1.5.8-1.5 1.8v3.7h-2.4z" fill="#07111f"></path>
-        </svg>
-      `;
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+            <circle cx="8" cy="8" r="1.3" fill="#07111f"></circle>
+            <rect x="6.8" y="10" width="2.4" height="7.2" rx="1.1" fill="#07111f"></rect>
+            <path d="M11.3 10h2.2v1c.4-.7 1.2-1.2 2.5-1.2 2.1 0 3 1.3 3 3.5v3.9h-2.4v-3.6c0-1.1-.2-1.9-1.4-1.9-1.1 0-1.5.8-1.5 1.8v3.7h-2.4z" fill="#07111f"></path>
+            </svg>
+            `;
         case "contact":
           return `
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-          <path d="M3 7l9 6 9-6"></path>
-        </svg>
-      `;
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="M3 7l9 6 9-6"></path>
+            </svg>
+            `;
+        case "share":
+          return `
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <path d="M8.7 10.7l6.6-3.4"></path>
+            <path d="M8.7 13.3l6.6 3.4"></path>
+            </svg>
+            `;
         default:
           return "";
+      }
+    }
+
+    async function sharePage() {
+      const pageUrl = window.location.href;
+      const pageTitle = document.title;
+      const t = translations[currentLang];
+
+      try {
+        if (navigator.share) {
+          await navigator.share({
+            title: pageTitle,
+            url: pageUrl
+          });
+          showToast(t.toastShareOpened);
+          return;
+        }
+
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(pageUrl);
+          showToast(t.toastLinkCopied);
+          return;
+        }
+
+        const tempInput = document.createElement("input");
+        tempInput.value = pageUrl;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast(t.toastLinkCopied);
+      } catch (error) {
+        showToast(t.toastShareFailed);
       }
     }
 
@@ -744,7 +983,15 @@
           a.innerHTML = `${iconHtml}<span>${label}</span>`;
           a.addEventListener("click", (e) => {
             e.preventDefault();
-            contactModal.classList.add("open");
+            openContactModal();
+            showToast(translations[currentLang].toastContactOpened);
+          });
+        } else if (link.action === "share") {
+          a.href = "#";
+          a.innerHTML = `${iconHtml}<span>${label}</span>`;
+          a.addEventListener("click", async (e) => {
+            e.preventDefault();
+            await sharePage();
           });
         } else {
           a.href = link.url;
@@ -796,7 +1043,7 @@
         index++;
 
         if (index <= plainText.length) {
-          titleTypingTimeout = setTimeout(step, 80);
+          titleTypingTimeout = setTimeout(step, 68);
         } else {
           heroTitle.innerHTML = finalHtml;
         }
@@ -805,10 +1052,20 @@
       step();
     }
 
+    function getGreetingText() {
+      const hour = new Date().getHours();
+      const t = translations[currentLang];
+
+      if (hour >= 5 && hour < 12) return t.greetingMorning;
+      if (hour >= 12 && hour < 18) return t.greetingAfternoon;
+      if (hour >= 18 && hour < 23) return t.greetingEvening;
+      return t.greetingNight;
+    }
+
     function renderLanguage(animateTitle = false) {
       const t = translations[currentLang];
 
-      eyebrowText.textContent = t.eyebrow;
+      eyebrowText.textContent = getGreetingText();
 
       if (animateTitle) {
         typeHeroTitle(t.title);
@@ -824,6 +1081,14 @@
       contactOpenBtn.textContent = t.contactButton;
       langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
       animToggleBtn.textContent = animationEnabled ? t.animOn : t.animOff;
+
+      langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
+      animToggleBtn.setAttribute(
+        "aria-label",
+        animationEnabled ? t.ariaAnimToggleOn : t.ariaAnimToggleOff
+      );
+      contactOpenBtn.setAttribute("aria-label", t.ariaContactOpen);
+      contactCloseBtn.setAttribute("aria-label", t.ariaContactClose);
 
       contactModalTitle.textContent = t.contactTitle;
       labelName.textContent = t.labelName;
@@ -843,20 +1108,61 @@
       currentLang = currentLang === "hr" ? "en" : "hr";
       localStorage.setItem("siteLanguage", currentLang);
       renderLanguage(true);
+
+      const t = translations[currentLang];
+      showToast(currentLang === "hr" ? t.toastLanguageHr : t.toastLanguageEn);
     });
 
     animToggleBtn.addEventListener("click", () => {
       animationEnabled = !animationEnabled;
+      localStorage.setItem("animationEnabled", String(animationEnabled));
       document.body.classList.toggle("anim-off", !animationEnabled);
       renderLanguage(false);
+
+      const t = translations[currentLang];
+      showToast(animationEnabled ? t.toastAnimationOn : t.toastAnimationOff);
     });
 
     contactOpenBtn.addEventListener("click", () => {
-      contactModal.classList.add("open");
+      openContactModal();
+      showToast(translations[currentLang].toastContactOpened);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!contactModal.classList.contains("open")) return;
+
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        const focusableElements = getModalFocusableElements();
+        if (!focusableElements.length) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault();
+            firstElement.focus();
+          }
+        }
+      }
     });
 
     function closeModal() {
       contactModal.classList.remove("open");
+
+      if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
+        lastFocusedElement.focus();
+      }
     }
 
     contactCloseBtn.addEventListener("click", closeModal);
@@ -874,12 +1180,34 @@
       ============================================================
     */
     const canvas = document.getElementById("bgCanvas");
-    const ctx = canvas.getContext("2d");
+    const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
 
     const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
 
-    let width = canvas.width = window.innerWidth;
-    let height = canvas.height = window.innerHeight;
+    function getInitialAnimationState() {
+      const savedAnimation = localStorage.getItem("animationEnabled");
+
+      if (savedAnimation === "true") return true;
+      if (savedAnimation === "false") return false;
+
+      return !isMobile;
+    }
+
+    let animationEnabled = getInitialAnimationState();
+    document.body.classList.toggle("anim-off", !animationEnabled);
+
+    const pixelRatio = isMobile
+      ? 1
+      : Math.min(window.devicePixelRatio || 1, 1.5);
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+
+    canvas.width = Math.floor(width * pixelRatio);
+    canvas.height = Math.floor(height * pixelRatio);
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
     let pageVisible = true;
 
@@ -1010,8 +1338,19 @@
     }
 
     window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      width = window.innerWidth;
+      height = window.innerHeight;
+
+      const nextPixelRatio = isMobile
+        ? 1
+        : Math.min(window.devicePixelRatio || 1, 1.5);
+
+      canvas.width = Math.floor(width * nextPixelRatio);
+      canvas.height = Math.floor(height * nextPixelRatio);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(nextPixelRatio, 0, 0, nextPixelRatio, 0, 0);
+
       initParticles();
     });
 
