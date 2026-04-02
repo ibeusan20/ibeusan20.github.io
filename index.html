@@ -1,12 +1,882 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hr">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My web page</title>
+  <title>Ivan Beusan</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-1: #07111f;
+      --bg-2: #0f1d33;
+      --bg-3: #091425;
+      --text: #f8fafc;
+      --muted: rgba(255, 255, 255, 0.72);
+      --glass: rgba(255, 255, 255, 0.08);
+      --glass-strong: rgba(255, 255, 255, 0.12);
+      --border: rgba(255, 255, 255, 0.16);
+      --accent: #7dd3fc;
+      --accent-2: #a78bfa;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+      --radius-xl: 28px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+      --transition: 220ms ease;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 20%, rgba(125, 211, 252, 0.12), transparent 24%),
+        radial-gradient(circle at 82% 25%, rgba(167, 139, 250, 0.14), transparent 28%),
+        radial-gradient(circle at 50% 82%, rgba(125, 211, 252, 0.08), transparent 22%),
+        linear-gradient(135deg, var(--bg-1), var(--bg-2) 55%, var(--bg-3));
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body.anim-off canvas,
+    body.anim-off .background-glow {
+      display: none;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      display: block;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    .background-glow {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 30%, rgba(125, 211, 252, 0.08), transparent 20%),
+        radial-gradient(circle at 70% 60%, rgba(167, 139, 250, 0.08), transparent 22%);
+      filter: blur(18px);
+    }
+
+    .topbar {
+      position: fixed;
+      top: 18px;
+      left: 18px;
+      right: 18px;
+      z-index: 5;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar button {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 14px;
+      cursor: pointer;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+      font-size: 0.95rem;
+    }
+
+    .topbar button:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.28);
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 90px 20px 40px;
+    }
+
+    .hero {
+      width: min(1100px, 100%);
+      border: 1px solid var(--border);
+      background: var(--glass);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero-inner {
+      padding: 56px 42px 34px;
+      position: relative;
+    }
+
+    .hero-inner::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      top: -120px;
+      right: -110px;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.22), transparent 70%);
+      filter: blur(16px);
+      pointer-events: none;
+    }
+
+    .hero-inner::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      bottom: -120px;
+      left: -90px;
+      background: radial-gradient(circle, rgba(167, 139, 250, 0.2), transparent 70%);
+      filter: blur(18px);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 9px 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--accent), #ffffff, var(--accent-2));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .intro {
+      max-width: 700px;
+      font-size: 1.08rem;
+      line-height: 1.75;
+      color: var(--muted);
+      margin-bottom: 34px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cloud-links-title,
+    .future-title {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.86);
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cloud-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 34px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cloud-link {
+      text-decoration: none;
+      color: white;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 52px;
+    }
+
+    .cloud-link:hover {
+      transform: translateY(-4px) scale(1.03);
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.24);
+    }
+
+    .cloud-link .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      flex-shrink: 0;
+    }
+
+    .future-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .future-card {
+      min-height: 145px;
+      border-radius: var(--radius-lg);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px dashed rgba(255, 255, 255, 0.18);
+      padding: 20px;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition);
+    }
+
+    .future-card:hover {
+      transform: translateY(-4px);
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(125, 211, 252, 0.28);
+    }
+
+    .future-card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 10px;
+    }
+
+    .future-card p {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.96rem;
+    }
+
+    .footer-note {
+      margin-top: 22px;
+      color: rgba(255, 255, 255, 0.52);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      position: relative;
+      z-index: 1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 16, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: min(560px, 100%);
+      border-radius: 24px;
+      border: 1px solid var(--border);
+      background: rgba(10, 18, 33, 0.92);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      padding: 26px;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .modal-header h2 {
+      font-size: 1.35rem;
+    }
+
+    .close-btn {
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border-radius: 12px;
+      width: 42px;
+      height: 42px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 14px;
+    }
+
+    .contact-form label {
+      display: grid;
+      gap: 8px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.95rem;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: white;
+      border-radius: 14px;
+      padding: 14px 15px;
+      font: inherit;
+      outline: none;
+      transition: border-color var(--transition), background var(--transition);
+    }
+
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      border-color: rgba(125, 211, 252, 0.45);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-form textarea {
+      min-height: 140px;
+      resize: vertical;
+    }
+
+    .form-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    .form-actions button,
+    .form-actions a {
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.08);
+      color: white;
+      border-radius: 14px;
+      padding: 12px 16px;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .form-actions .primary {
+      background: linear-gradient(135deg, rgba(125, 211, 252, 0.18), rgba(167, 139, 250, 0.18));
+      border-color: rgba(125, 211, 252, 0.26);
+    }
+
+    .small-note {
+      color: rgba(255, 255, 255, 0.55);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 900px) {
+      .future-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-inner {
+        padding: 40px 24px 28px;
+      }
+
+      .topbar {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 640px) {
+      h1 {
+        letter-spacing: -1px;
+      }
+
+      .topbar {
+        top: 12px;
+        left: 12px;
+        right: 12px;
+        gap: 8px;
+      }
+
+      .topbar button {
+        padding: 11px 13px;
+        font-size: 0.9rem;
+
+        .page {
+          padding-top: 92px;
+        }
+      }
+  </style>
 </head>
+
 <body>
-  <h1>Hi, this is my GitHub Pages web page</h1>
-  <p>To be continued</p>
+  <canvas id="bgCanvas"></canvas>
+  <div class="background-glow"></div>
+
+  <header class="topbar">
+    <button id="langToggleBtn">HR / ENG</button>
+    <button id="animToggleBtn">Ugasi animaciju</button>
+    <button id="contactOpenBtn">Kontakt</button>
+  </header>
+
+  <main class="page">
+    <section class="hero">
+      <div class="hero-inner">
+        <div hidden class="eyebrow" id="eyebrowText"></div>
+        <h1 id="heroTitle"></h1>
+        <p class="intro" id="heroIntro"></p>
+
+        <div class="cloud-links-title" id="linksTitle"></div>
+        <div class="cloud-links" id="cloudLinks"></div>
+
+        <div hidden class="future-title" id="futureTitle"></div>
+        <div hidden class="future-grid" id="futureGrid"></div>
+
+        <p hidden class="footer-note" id="footerNote"></p>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="contactModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="contactModalTitle"></h2>
+        <button class="close-btn" id="contactCloseBtn" aria-label="Zatvori">✕</button>
+      </div>
+
+      <form class="contact-form" id="contactForm" action="https://formspree.io/f/mnjobzrg" method="POST">
+        <label>
+          <span id="labelName"></span>
+          <input id="contactName" name="name" type="text" required />
+        </label>
+
+        <label>
+          <span id="labelEmail"></span>
+          <input id="contactEmail" name="email" type="email" required />
+        </label>
+
+        <label>
+          <span id="labelMessage"></span>
+          <textarea id="contactMessage" name="message" required></textarea>
+        </label>
+
+        <input type="hidden" name="subject" value="Poruka sa osobne stranice" />
+
+        <div class="small-note" id="contactNote"></div>
+
+        <div class="form-actions">
+          <button type="button" id="cancelContactBtn"></button>
+          <button type="submit" class="primary" id="sendMailBtn"></button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Ivan Beusan </p>
+  </footer>
+
+  <script>
+    /*
+      ============================================================
+      1) MIJENJANJE LINKOVA
+      Dodavanje novog objekta u polje za novi oblačić
+      ============================================================
+    */
+    const socialLinks = [
+      { label: "GitHub", url: "https://github.com/ibeusan20" },
+      { label: "LinkedIn", url: "https://www.linkedin.com/in/ivan-beusan/" },
+      { labelHr: "Kontakt", labelEn: "Contact", action: "contact" }
+    ];
+
+    /*
+      ============================================================
+      2) HR i ENG TEXT
+      ============================================================
+    */
+    const translations = {
+      hr: {
+        eyebrow: "O meni",
+        title: 'Bok, ja sam <span class="gradient-text">Ivan</span>',
+        intro: "Dobrodošli na moju stranicu. Za sada je to jednostavna stranica s mojim kontakt informacijama, ali ostavlja prostor za buduće proširenje i novi sadržaj.",
+        linksTitle: "Moji linkovi",
+        futureTitle: "Mjesto za proširenje",
+        footerNote: "Stranica je organizirana tako da kasnije lako možeš dodati nove linkove, sekcije, tekstove i dodatne funkcionalnosti bez velikog preuređivanja koda.",
+        contactButton: "Kontakt",
+        langButton: "HR / ENG",
+        animOn: "Ugasi animaciju",
+        animOff: "Upali animaciju",
+        contactTitle: "Kontakt forma",
+        labelName: "Ime",
+        labelEmail: "Email",
+        labelMessage: "Poruka",
+        contactNote: "Ako mislite da je servis kontakt forme pao ili ne radi, kontaktirajte me preko Linkedin profila.",
+        cancel: "Odustani",
+        send: "Pošalji email",
+        futureCards: [
+          // {
+          //   title: "Nova sekcija",
+          //   text: "Ovdje kasnije možeš dodati bilo što, npr. kratki opis, najavu ili dodatni sadržaj."
+          // },
+          // {
+          //   title: "Još linkova",
+          //   text: "Možeš ubaciti Discord, Instagram, Behance, YouTube, GitLab ili bilo koji drugi link."
+          // },
+          // {
+          //   title: "Buduće nadogradnje",
+          //   text: "Kasnije možeš dodati galeriju, projekte, blog, download CV-a, timeline ili kontakt servis."
+          // }
+        ]
+      },
+      en: {
+        eyebrow: "About me",
+        title: 'Hi, I am <span class="gradient-text">Ivan</span>',
+        intro: "Welcome to my website. For now it is a simple page for my contact information, but it leaves room for future expansion and new content.",
+        linksTitle: "My links",
+        futureTitle: "Space for expansion",
+        footerNote: "The page is organized so you can later add new links, sections, texts and extra features without heavily restructuring the code.",
+        contactButton: "Contact",
+        langButton: "HR / ENG",
+        animOn: "Turn animation off",
+        animOff: "Turn animation on",
+        contactTitle: "Contact form",
+        labelName: "Name",
+        labelEmail: "Email",
+        labelMessage: "Message",
+        contactNote: "If you think the contact form service is down or not working, please contact me through my LinkedIn profile.",
+        cancel: "Cancel",
+        send: "Send email",
+        futureCards: [
+          // {
+          //   title: "New section",
+          //   text: "Later you can place anything here, for example a short description, announcement or extra content."
+          // },
+          // {
+          //   title: "More links",
+          //   text: "You can add Discord, Instagram, Behance, YouTube, GitLab or any other link."
+          // },
+          // {
+          //   title: "Future upgrades",
+          //   text: "Later you can add a gallery, projects, blog, CV download, timeline or a contact service."
+          // }
+        ]
+      }
+    };
+
+    /*
+      ============================================================
+      3) OSNOVNO STANJE
+      ============================================================
+    */
+    let currentLang = "hr";
+    let animationEnabled = true;
+
+    const eyebrowText = document.getElementById("eyebrowText");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroIntro = document.getElementById("heroIntro");
+    const linksTitle = document.getElementById("linksTitle");
+    const futureTitle = document.getElementById("futureTitle");
+    const footerNote = document.getElementById("footerNote");
+    const cloudLinks = document.getElementById("cloudLinks");
+    const futureGrid = document.getElementById("futureGrid");
+
+    const langToggleBtn = document.getElementById("langToggleBtn");
+    const animToggleBtn = document.getElementById("animToggleBtn");
+    const contactOpenBtn = document.getElementById("contactOpenBtn");
+
+    const contactModal = document.getElementById("contactModal");
+    const contactCloseBtn = document.getElementById("contactCloseBtn");
+    const cancelContactBtn = document.getElementById("cancelContactBtn");
+    const sendMailBtn = document.getElementById("sendMailBtn");
+
+    const contactModalTitle = document.getElementById("contactModalTitle");
+    const labelName = document.getElementById("labelName");
+    const labelEmail = document.getElementById("labelEmail");
+    const labelMessage = document.getElementById("labelMessage");
+    const contactNote = document.getElementById("contactNote");
+
+    const contactName = document.getElementById("contactName");
+    const contactEmail = document.getElementById("contactEmail");
+    const contactMessage = document.getElementById("contactMessage");
+
+    function renderLinks() {
+      cloudLinks.innerHTML = "";
+
+      socialLinks.forEach(link => {
+        const a = document.createElement("a");
+        a.className = "cloud-link";
+
+        const label = currentLang === "hr"
+          ? (link.labelHr || link.label)
+          : (link.labelEn || link.label);
+
+        if (link.action === "contact") {
+          a.href = "#";
+          a.innerHTML = `<span class="dot"></span><span>${label}</span>`;
+          a.addEventListener("click", (e) => {
+            e.preventDefault();
+            contactModal.classList.add("open");
+          });
+        } else {
+          a.href = link.url;
+          a.target = link.url.startsWith("http") ? "_blank" : "_self";
+
+          if (a.target === "_blank") {
+            a.rel = "noopener noreferrer";
+          }
+
+          a.innerHTML = `<span class="dot"></span><span>${label}</span>`;
+        }
+
+        cloudLinks.appendChild(a);
+      });
+    }
+
+    function renderFutureCards() {
+      futureGrid.innerHTML = "";
+      translations[currentLang].futureCards.forEach(card => {
+        const div = document.createElement("div");
+        div.className = "future-card";
+        div.innerHTML = `
+          <h3>${card.title}</h3>
+          <p>${card.text}</p>
+        `;
+        futureGrid.appendChild(div);
+      });
+    }
+
+    function renderLanguage() {
+      const t = translations[currentLang];
+
+      eyebrowText.textContent = t.eyebrow;
+      heroTitle.innerHTML = t.title;
+      heroIntro.textContent = t.intro;
+      linksTitle.textContent = t.linksTitle;
+      futureTitle.textContent = t.futureTitle;
+      footerNote.textContent = t.footerNote;
+
+      contactOpenBtn.textContent = t.contactButton;
+      langToggleBtn.textContent = t.langButton;
+      animToggleBtn.textContent = animationEnabled ? t.animOn : t.animOff;
+
+      contactModalTitle.textContent = t.contactTitle;
+      labelName.textContent = t.labelName;
+      labelEmail.textContent = t.labelEmail;
+      labelMessage.textContent = t.labelMessage;
+      contactNote.textContent = t.contactNote;
+      cancelContactBtn.textContent = t.cancel;
+      sendMailBtn.textContent = t.send;
+
+      renderLinks();
+      renderFutureCards();
+      document.documentElement.lang = currentLang;
+    }
+
+    langToggleBtn.addEventListener("click", () => {
+      currentLang = currentLang === "hr" ? "en" : "hr";
+      renderLanguage();
+    });
+
+    animToggleBtn.addEventListener("click", () => {
+      animationEnabled = !animationEnabled;
+      document.body.classList.toggle("anim-off", !animationEnabled);
+      renderLanguage();
+    });
+
+    contactOpenBtn.addEventListener("click", () => {
+      contactModal.classList.add("open");
+    });
+
+    function closeModal() {
+      contactModal.classList.remove("open");
+    }
+
+    contactCloseBtn.addEventListener("click", closeModal);
+    cancelContactBtn.addEventListener("click", closeModal);
+
+    contactModal.addEventListener("click", (e) => {
+      if (e.target === contactModal) {
+        closeModal();
+      }
+    });
+
+    /*
+      ============================================================
+      4) BACKGROUND ANIMATION
+      ============================================================
+    */
+    const canvas = document.getElementById("bgCanvas");
+    const ctx = canvas.getContext("2d");
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const mouse = {
+      x: width / 2,
+      y: height / 2,
+      radius: 135
+    };
+
+    class Particle {
+      constructor() {
+        this.reset();
+      }
+
+      reset() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.baseX = this.x;
+        this.baseY = this.y;
+        this.size = Math.random() * 4 + 1.5;
+        this.speedX = (Math.random() - 0.5) * 0.45;
+        this.speedY = (Math.random() - 0.5) * 0.45;
+        this.alpha = Math.random() * 0.45 + 0.18;
+        this.color = Math.random() > 0.5
+          ? `rgba(125,211,252,${this.alpha})`
+          : `rgba(167,139,250,${this.alpha})`;
+      }
+
+      draw() {
+        ctx.beginPath();
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 18;
+        ctx.shadowColor = this.color;
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      update() {
+        const dx = mouse.x - this.x;
+        const dy = mouse.y - this.y;
+        const distance = Math.sqrt(dx * dx + dy * dy);
+
+        if (distance < mouse.radius) {
+          const force = (mouse.radius - distance) / mouse.radius;
+          const angle = Math.atan2(dy, dx);
+          const pushStrength = 3.6;
+
+          this.x -= Math.cos(angle) * force * pushStrength;
+          this.y -= Math.sin(angle) * force * pushStrength;
+        } else {
+          this.x += this.speedX;
+          this.y += this.speedY;
+
+          this.x += (this.baseX - this.x) * 0.006;
+          this.y += (this.baseY - this.y) * 0.006;
+        }
+
+        if (this.x < -50 || this.x > width + 50 || this.y < -50 || this.y > height + 50) {
+          this.reset();
+        }
+
+        this.draw();
+      }
+    }
+
+    let particles = [];
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(Math.floor((width * height) / 9500), 120);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function drawConnections() {
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distSq = dx * dx + dy * dy;
+
+          if (distSq < 14500) {
+            const opacity = 1 - distSq / 14500;
+            ctx.strokeStyle = `rgba(255,255,255,${opacity * 0.08})`;
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function animate() {
+      if (animationEnabled) {
+        ctx.clearRect(0, 0, width, height);
+
+        for (const p of particles) {
+          p.update();
+        }
+
+        drawConnections();
+      } else {
+        ctx.clearRect(0, 0, width, height);
+      }
+
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initParticles();
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    window.addEventListener("touchmove", (e) => {
+      if (e.touches.length > 0) {
+        mouse.x = e.touches[0].clientX;
+        mouse.y = e.touches[0].clientY;
+      }
+    }, { passive: true });
+
+    renderLanguage();
+    initParticles();
+    animate();
+  </script>
 </body>
+
 </html>
