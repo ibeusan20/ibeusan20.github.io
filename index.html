@@ -744,13 +744,21 @@
     const canvas = document.getElementById("bgCanvas");
     const ctx = canvas.getContext("2d");
 
+    const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+
     let width = canvas.width = window.innerWidth;
     let height = canvas.height = window.innerHeight;
+
+    let pageVisible = true;
+
+    document.addEventListener("visibilitychange", () => {
+      pageVisible = !document.hidden;
+    });
 
     const mouse = {
       x: width / 2,
       y: height / 2,
-      radius: 135
+      radius: isMobile ? 70 : 135
     };
 
     class Particle {
@@ -775,8 +783,14 @@
       draw() {
         ctx.beginPath();
         ctx.fillStyle = this.color;
-        ctx.shadowBlur = 18;
-        ctx.shadowColor = this.color;
+
+        if (!isMobile) {
+          ctx.shadowBlur = 18;
+          ctx.shadowColor = this.color;
+        } else {
+          ctx.shadowBlur = 0;
+        }
+
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
       }
@@ -789,7 +803,7 @@
         if (distance < mouse.radius) {
           const force = (mouse.radius - distance) / mouse.radius;
           const angle = Math.atan2(dy, dx);
-          const pushStrength = 3.6;
+          const pushStrength = isMobile ? 1.4 : 3.6;
 
           this.x -= Math.cos(angle) * force * pushStrength;
           this.y -= Math.sin(angle) * force * pushStrength;
@@ -813,7 +827,9 @@
 
     function initParticles() {
       particles = [];
-      const count = Math.min(Math.floor((width * height) / 9500), 120);
+      const count = isMobile
+        ? 24
+        : Math.min(Math.floor((width * height) / 9500), 90);
       for (let i = 0; i < count; i++) {
         particles.push(new Particle());
       }
@@ -840,6 +856,10 @@
     }
 
     function animate() {
+      if (!pageVisible) {
+        requestAnimationFrame(animate);
+        return;
+      }
       if (animationEnabled) {
         ctx.clearRect(0, 0, width, height);
 
@@ -847,7 +867,9 @@
           p.update();
         }
 
-        drawConnections();
+        if (!isMobile) {
+          drawConnections();
+        }
       } else {
         ctx.clearRect(0, 0, width, height);
       }
