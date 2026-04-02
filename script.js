@@ -347,10 +347,9 @@ function getGreetingText() {
   const hour = new Date().getHours();
   const t = translations[currentLang];
 
-  if (hour >= 5 && hour < 12) return t.greetingMorning;
-  if (hour >= 12 && hour < 18) return t.greetingAfternoon;
-  if (hour >= 18 && hour < 23) return t.greetingEvening;
-  return t.greetingNight;
+  if (hour < 12) return t.greetingMorning;
+  if (hour < 18) return t.greetingAfternoon;
+  return t.greetingEvening;
 }
 
 function renderLanguage(animateTitle = false) {
