@@ -52,6 +52,12 @@ const translations = {
     toastLinkCopied: "Link stranice kopiran",
     toastShareOpened: "Otvoreno dijeljenje",
     toastShareFailed: "Dijeljenje nije uspjelo",
+    themeLight: "Svijetla tema",
+    themeDark: "Tamna tema",
+    ariaThemeToLight: "Prebaci na svijetlu temu",
+    ariaThemeToDark: "Prebaci na tamnu temu",
+    toastThemeLight: "Uključena svijetla tema",
+    toastThemeDark: "Uključena tamna tema",
     futureCards: []
   },
   en: {
@@ -89,6 +95,12 @@ const translations = {
     toastLinkCopied: "Page link copied",
     toastShareOpened: "Share opened",
     toastShareFailed: "Sharing failed",
+    themeLight: "Light mode",
+    themeDark: "Dark mode",
+    ariaThemeToLight: "Switch to light mode",
+    ariaThemeToDark: "Switch to dark mode",
+    toastThemeLight: "Light mode enabled",
+    toastThemeDark: "Dark mode enabled",
     futureCards: []
   }
 };
@@ -116,6 +128,25 @@ function getInitialLanguage() {
 
 let currentLang = getInitialLanguage();
 
+function getInitialTheme() {
+  const savedTheme = localStorage.getItem("themePreference");
+
+  if (savedTheme === "light" || savedTheme === "dark") {
+    return savedTheme;
+  }
+
+  return "dark";
+}
+
+let currentTheme = getInitialTheme();
+
+function applyTheme(theme) {
+  currentTheme = theme;
+  document.body.classList.toggle("theme-light", theme === "light");
+}
+
+applyTheme(currentTheme);
+
 const eyebrowText = document.getElementById("eyebrowText");
 const heroTitle = document.getElementById("heroTitle");
 const heroIntro = document.getElementById("heroIntro");
@@ -126,6 +157,7 @@ const cloudLinks = document.getElementById("cloudLinks");
 const futureGrid = document.getElementById("futureGrid");
 
 const langToggleBtn = document.getElementById("langToggleBtn");
+const themeToggleBtn = document.getElementById("themeToggleBtn");
 const animToggleBtn = document.getElementById("animToggleBtn");
 const contactOpenBtn = document.getElementById("contactOpenBtn");
 
@@ -370,9 +402,14 @@ function renderLanguage(animateTitle = false) {
 
   contactOpenBtn.textContent = t.contactButton;
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
+  themeToggleBtn.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
   animToggleBtn.textContent = animationEnabled ? t.animOn : t.animOff;
 
   langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
+  themeToggleBtn.setAttribute(
+    "aria-label",
+    currentTheme === "dark" ? t.ariaThemeToLight : t.ariaThemeToDark
+  );
   animToggleBtn.setAttribute(
     "aria-label",
     animationEnabled ? t.ariaAnimToggleOn : t.ariaAnimToggleOff
@@ -401,6 +438,16 @@ langToggleBtn.addEventListener("click", () => {
 
   const t = translations[currentLang];
   showToast(currentLang === "hr" ? t.toastLanguageHr : t.toastLanguageEn);
+});
+
+themeToggleBtn.addEventListener("click", () => {
+  const nextTheme = currentTheme === "dark" ? "light" : "dark";
+  applyTheme(nextTheme);
+  localStorage.setItem("themePreference", nextTheme);
+  renderLanguage(false);
+
+  const t = translations[currentLang];
+  showToast(nextTheme === "light" ? t.toastThemeLight : t.toastThemeDark);
 });
 
 animToggleBtn.addEventListener("click", () => {
