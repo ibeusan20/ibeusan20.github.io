@@ -494,6 +494,12 @@ document.addEventListener("keydown", (e) => {
   }
 });
 
+const yearElement = document.getElementById("current-year");
+
+if (yearElement) {
+  yearElement.textContent = new Date().getFullYear();
+}
+
 contactCloseBtn.addEventListener("click", closeModal);
 cancelContactBtn.addEventListener("click", closeModal);
 
