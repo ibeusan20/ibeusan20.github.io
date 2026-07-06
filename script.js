@@ -225,10 +225,10 @@ function getLinkIcon(iconName) {
     case "linkedin":
       return `
         <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          <rect x="3" y="3" width="18" height="18" rx="4"></rect>
-          <circle cx="8" cy="8" r="1.3" fill="#07111f"></circle>
-          <rect x="6.8" y="10" width="2.4" height="7.2" rx="1.1" fill="#07111f"></rect>
-          <path d="M11.3 10h2.2v1c.4-.7 1.2-1.2 2.5-1.2 2.1 0 3 1.3 3 3.5v3.9h-2.4v-3.6c0-1.1-.2-1.9-1.4-1.9-1.1 0-1.5.8-1.5 1.8v3.7h-2.4z" fill="#07111f"></path>
+          <rect x="3" y="3" width="18" height="18" rx="4" fill="#0a66c2"></rect>
+          <circle cx="8" cy="8" r="1.3" fill="#ffffff"></circle>
+          <rect x="6.8" y="10" width="2.4" height="7.2" rx="1.1" fill="#ffffff"></rect>
+          <path d="M11.3 10h2.2v1c.4-.7 1.2-1.2 2.5-1.2 2.1 0 3 1.3 3 3.5v3.9h-2.4v-3.6c0-1.1-.2-1.9-1.4-1.9-1.1 0-1.5.8-1.5 1.8v3.7h-2.4z" fill="#ffffff"></path>
         </svg>
       `;
     case "contact":
@@ -525,7 +525,7 @@ function getInitialAnimationState() {
   if (savedAnimation === "true") return true;
   if (savedAnimation === "false") return false;
 
-  return !isMobile;
+  return false;
 }
 
 let animationEnabled = getInitialAnimationState();
