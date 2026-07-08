@@ -19,7 +19,7 @@ const socialLinks = [
 const translations = {
   hr: {
     eyebrow: "O meni",
-    title: 'Bok, ja sam <span class="gradient-text">Ivan</span>',
+    title: 'Bok, ja sam <span class="gradient-text">Ivan Beusan</span>',
     intro: "Dobrodošli na moju stranicu. Za sada je to jednostavna stranica s mojim kontakt informacijama, ali ostavlja prostor za buduće proširenje i novi sadržaj.",
     linksTitle: "Moji linkovi",
     futureTitle: "Mjesto za proširenje",
@@ -62,7 +62,7 @@ const translations = {
   },
   en: {
     eyebrow: "About me",
-    title: 'Hi, I am <span class="gradient-text">Ivan</span>',
+    title: 'Hi, my name is <span class="gradient-text">Ivan Beusan</span>',
     intro: "Welcome to my website. For now it is a simple page for my contact information, but it leaves room for future expansion and new content.",
     linksTitle: "My links",
     futureTitle: "Space for expansion",
