@@ -5,8 +5,8 @@
   ============================================================
 */
 const socialLinks = [
-  { label: "GitHub", url: "https://github.com/ibeusan20", icon: "github" },
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/ivan-beusan/", icon: "linkedin" },
+  { label: "GitHub", url: "https://github.com/ibeusan20", icon: "github", relMe: true },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/ivan-beusan/", icon: "linkedin", relMe: true },
   { labelHr: "Kontakt", labelEn: "Contact", action: "contact", icon: "contact" },
   { labelHr: "Podijeli", labelEn: "Share", action: "share", icon: "share" }
 ];
@@ -21,7 +21,7 @@ const translations = {
     eyebrow: "O meni",
     title: 'Bok, ja sam <span class="gradient-text">Ivan Beusan</span>',
     intro: "Dobrodošli na moju stranicu. Za sada je to jednostavna stranica s mojim kontakt informacijama, ali ostavlja prostor za buduće proširenje i novi sadržaj.",
-    linksTitle: "Moji linkovi",
+    linksTitle: "Moji linkovi:",
     futureTitle: "Mjesto za proširenje",
     footerNote: "Stranica je organizirana tako da kasnije lako možeš dodati nove linkove, sekcije, tekstove i dodatne funkcionalnosti bez velikog preuređivanja koda.",
     contactButton: "Kontakt",
@@ -64,7 +64,7 @@ const translations = {
     eyebrow: "About me",
     title: 'Hi, my name is <span class="gradient-text">Ivan Beusan</span>',
     intro: "Welcome to my website. For now it is a simple page for my contact information, but it leaves room for future expansion and new content.",
-    linksTitle: "My links",
+    linksTitle: "My links:",
     futureTitle: "Space for expansion",
     footerNote: "The page is organized so you can later add new links, sections, texts and extra features without heavily restructuring the code.",
     contactButton: "Contact",
@@ -323,7 +323,7 @@ function renderLinks() {
       a.target = link.url.startsWith("http") ? "_blank" : "_self";
 
       if (a.target === "_blank") {
-        a.rel = "noopener noreferrer";
+        a.rel = link.relMe ? "me noopener noreferrer" : "noopener noreferrer";
       }
 
       a.innerHTML = `${iconHtml}<span>${label}</span>`;

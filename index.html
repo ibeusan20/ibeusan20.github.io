@@ -5,7 +5,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ivan Beusan | Personal Site</title>
-  <title>Ivan Beusan</title>
 
   <meta name="description" content="Ivan Beusan – personal site. Network links and contact information." />
 
@@ -24,20 +23,38 @@
   <link rel="stylesheet" href="styles.css" />
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfilePage",
-    "mainEntity": {
-      "@type": "Person",
-      "name": "Ivan Beusan",
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ivanbeusan.from.hr/#profilepage",
       "url": "https://ivanbeusan.from.hr/",
+      "name": "Ivan Beusan | Personal Website",
+      "description": "Personal website of Ivan Beusan with links to GitHub, LinkedIn and contact information.",
+      "dateModified": "2026-07-25",
+      "mainEntity": {
+        "@id": "https://ivanbeusan.from.hr/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ivanbeusan.from.hr/#person",
+      "name": "Ivan Beusan",
+      "givenName": "Ivan",
+      "familyName": "Beusan",
+      "alternateName": "ibeusan20",
+      "url": "https://ivanbeusan.from.hr/",
+      "mainEntityOfPage": "https://ivanbeusan.from.hr/",
+      "description": "Ivan Beusan is a software engineer focused on .NET, Java, web development and practical software projects. Also interested in mobile development, machine learning and AI.",
       "sameAs": [
         "https://github.com/ibeusan20",
         "https://www.linkedin.com/in/ivan-beusan/"
       ]
     }
-  }
-  </script>
+  ]
+}
+</script>
   <script data-goatcounter="https://ibeusan20.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
   <script src="script.js" defer></script>
 </head>
@@ -57,8 +74,11 @@
     <section class="hero">
       <div class="hero-inner">
         <div class="eyebrow" id="eyebrowText"></div>
-        <h1 id="heroTitle"></h1>
-        <p class="intro" id="heroIntro"></p>
+        <h1 id="heroTitle">Bok, ja sam <span class="gradient-text">Ivan Beusan</span></h1>
+
+        <p class="intro" id="heroIntro">
+          Ivan Beusan – osobna stranica s kontakstnim informacijama i mrežnim linkovima.
+        </p>
 
         <div class="cloud-links-title" id="linksTitle"></div>
         <div class="cloud-links" id="cloudLinks"></div>
