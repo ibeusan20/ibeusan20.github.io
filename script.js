@@ -143,6 +143,7 @@ let currentTheme = getInitialTheme();
 function applyTheme(theme) {
   currentTheme = theme;
   document.body.classList.toggle("theme-light", theme === "light");
+  document.documentElement.setAttribute("data-bs-theme", theme);
 }
 
 applyTheme(currentTheme);
@@ -166,6 +167,7 @@ const contactCloseBtn = document.getElementById("contactCloseBtn");
 const cancelContactBtn = document.getElementById("cancelContactBtn");
 const sendMailBtn = document.getElementById("sendMailBtn");
 const toast = document.getElementById("toast");
+const toastMessage = document.getElementById("toastMessage");
 
 const contactModalTitle = document.getElementById("contactModalTitle");
 const labelName = document.getElementById("labelName");
@@ -175,41 +177,15 @@ const contactNote = document.getElementById("contactNote");
 
 const contactName = document.getElementById("contactName");
 
-let lastFocusedElement = null;
-let toastTimeout;
 let titleTypingTimeout;
 
-function getModalFocusableElements() {
-  return [...contactModal.querySelectorAll(
-    'button, [href], input, textarea, select, [tabindex]:not([tabindex="-1"])'
-  )].filter(el => !el.disabled && el.offsetParent !== null);
-}
-
 function openContactModal() {
-  lastFocusedElement = document.activeElement;
-  contactModal.classList.add("open");
-
-  requestAnimationFrame(() => {
-    contactName.focus();
-  });
-}
-
-function closeModal() {
-  contactModal.classList.remove("open");
-
-  if (lastFocusedElement && typeof lastFocusedElement.focus === "function") {
-    lastFocusedElement.focus();
-  }
+  bootstrap.Modal.getOrCreateInstance(contactModal).show();
 }
 
 function showToast(message) {
-  clearTimeout(toastTimeout);
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  toastTimeout = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2200);
+  toastMessage.textContent = message;
+  bootstrap.Toast.getOrCreateInstance(toast, { delay: 2200 }).show();
 }
 
 function getLinkIcon(iconName) {
@@ -291,7 +267,7 @@ function renderLinks() {
 
   socialLinks.forEach(link => {
     const a = document.createElement("a");
-    a.className = "cloud-link";
+    a.className = "cloud-link btn rounded-pill d-inline-flex align-items-center gap-2";
 
     const label = currentLang === "hr"
       ? (link.labelHr || link.label)
@@ -337,7 +313,7 @@ function renderFutureCards() {
   futureGrid.innerHTML = "";
   translations[currentLang].futureCards.forEach(card => {
     const div = document.createElement("div");
-    div.className = "future-card";
+    div.className = "future-card col-12 col-lg-4";
     div.innerHTML = `
       <h3>${card.title}</h3>
       <p>${card.text}</p>
@@ -465,33 +441,8 @@ contactOpenBtn.addEventListener("click", () => {
   showToast(translations[currentLang].toastContactOpened);
 });
 
-document.addEventListener("keydown", (e) => {
-  if (!contactModal.classList.contains("open")) return;
-
-  if (e.key === "Escape") {
-    closeModal();
-    return;
-  }
-
-  if (e.key === "Tab") {
-    const focusableElements = getModalFocusableElements();
-    if (!focusableElements.length) return;
-
-    const firstElement = focusableElements[0];
-    const lastElement = focusableElements[focusableElements.length - 1];
-
-    if (e.shiftKey) {
-      if (document.activeElement === firstElement) {
-        e.preventDefault();
-        lastElement.focus();
-      }
-    } else {
-      if (document.activeElement === lastElement) {
-        e.preventDefault();
-        firstElement.focus();
-      }
-    }
-  }
+contactModal.addEventListener("shown.bs.modal", () => {
+  contactName.focus();
 });
 
 const yearElement = document.getElementById("current-year");
@@ -499,15 +450,6 @@ const yearElement = document.getElementById("current-year");
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
-
-contactCloseBtn.addEventListener("click", closeModal);
-cancelContactBtn.addEventListener("click", closeModal);
-
-contactModal.addEventListener("click", (e) => {
-  if (e.target === contactModal) {
-    closeModal();
-  }
-});
 
 /*
   ============================================================
