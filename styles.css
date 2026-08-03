@@ -78,7 +78,9 @@ canvas {
 
 .control-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 .75rem 2rem rgb(0 0 0 / 14%);
+  box-shadow:
+    0 .75rem 2rem rgb(0 0 0 / 14%),
+    0 0 1.75rem rgb(125 211 252 / 30%);
 }
 
 main.container {
@@ -178,7 +180,9 @@ h1 {
 
 .cloud-link:hover {
   transform: translateY(-3px);
-  box-shadow: 0 .9rem 2.2rem rgb(0 0 0 / 22%);
+  box-shadow:
+    0 .9rem 2.2rem rgb(0 0 0 / 22%),
+    0 0 1.9rem rgb(167 139 250 / 32%);
 }
 
 .icon-wrap {
