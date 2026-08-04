@@ -146,11 +146,21 @@
     <p class="small mb-0">© <span id="current-year"></span> Ivan Beusan</p>
   </footer>
 
+  <div class="time-widget" aria-label="Trenutačno lokalno vrijeme">
+    <a href="https://time.is/Zagreb" id="time_is_link" target="_blank" rel="nofollow noopener"><span id="Zagreb_z708"></span></a>
+    
+  </div>
+
   <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
     <div class="toast border-0 text-center" id="toast" role="status" aria-live="polite" aria-atomic="true">
       <div class="toast-body" id="toastMessage"></div>
     </div>
   </div>
+
+  <script src="https://widget.time.is/t.js"></script>
+  <script>
+    time_is_widget.init({ Zagreb_z708: { time_format: "hours:minutes:seconds" } });
+  </script>
 </body>
 
 </html>

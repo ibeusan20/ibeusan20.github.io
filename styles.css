@@ -230,6 +230,33 @@ h1 {
   color: var(--text-muted);
 }
 
+.time-widget {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  padding: .55rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  color: var(--text-main);
+  background: var(--surface);
+  backdrop-filter: blur(.9rem);
+  font-size: .82rem;
+}
+
+.time-widget a {
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.time-widget span {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
 .modal-content {
   background: var(--surface-strong);
   border: 1px solid var(--line);
@@ -335,6 +362,11 @@ body.theme-light .cloud-link {
     flex: 1 1 calc(50% - .75rem);
     justify-content: center;
     padding-inline: .8rem;
+  }
+
+  .time-widget {
+    right: .75rem;
+    bottom: 3.25rem;
   }
 }
 
