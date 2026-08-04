@@ -58,6 +58,20 @@ canvas {
   z-index: 1030;
 }
 
+.site-brand {
+  color: var(--text-main);
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.01em;
+  text-decoration: none;
+  text-shadow: 0 0 1.2rem rgb(125 211 252 / 28%);
+}
+
+.site-brand:hover {
+  color: var(--accent);
+}
+
 .control-btn {
   --bs-btn-color: var(--text-main);
   --bs-btn-bg: rgb(255 255 255 / 8%);
