@@ -148,6 +148,7 @@ main.container {
   color: var(--text-muted);
   background: rgb(255 255 255 / 6%);
   border: 1px solid var(--line);
+  font-size: 1rem;
   padding: .55rem .9rem;
 }
 
