@@ -304,6 +304,14 @@ h1 {
   backdrop-filter: blur(.9rem);
 }
 
+.toast.toast-success {
+  border: 2px solid #22c55e !important;
+}
+
+.toast.toast-error {
+  border: 2px solid #ef4444 !important;
+}
+
 body.theme-light {
   --page-bg:
     radial-gradient(circle at 15% 20%, rgb(14 165 233 / 12%), transparent 25%),

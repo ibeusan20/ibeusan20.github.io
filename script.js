@@ -192,8 +192,10 @@ function openContactModal() {
   bootstrap.Modal.getOrCreateInstance(contactModal).show();
 }
 
-function showToast(message) {
+function showToast(message, type = "") {
   toastMessage.textContent = message;
+  toast.classList.toggle("toast-success", type === "success");
+  toast.classList.toggle("toast-error", type === "error");
   bootstrap.Toast.getOrCreateInstance(toast, { delay: 2200 }).show();
 }
 
@@ -466,15 +468,15 @@ contactForm.addEventListener("submit", async (event) => {
     });
 
     if (!response.ok) {
-      showToast(translations[currentLang].sendError);
+      showToast(translations[currentLang].sendError, "error");
       return;
     }
 
     contactForm.reset();
     bootstrap.Modal.getOrCreateInstance(contactModal).hide();
-    showToast(translations[currentLang].sendSuccess);
+    showToast(translations[currentLang].sendSuccess, "success");
   } catch (error) {
-    showToast(translations[currentLang].sendNetworkError);
+    showToast(translations[currentLang].sendNetworkError, "error");
   } finally {
     sendMailBtn.disabled = false;
     sendMailBtn.textContent = translations[currentLang].send;
