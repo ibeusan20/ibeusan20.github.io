@@ -683,5 +683,6 @@ window.addEventListener("touchmove", (e) => {
 }, { passive: true });
 
 renderLanguage(true);
+document.documentElement.classList.remove("language-loading");
 initParticles();
 animate();

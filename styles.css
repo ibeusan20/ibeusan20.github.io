@@ -28,6 +28,11 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+.language-loading .site-controls,
+.language-loading .hero-card {
+  visibility: hidden;
+}
+
 body.anim-off canvas,
 body.anim-off .background-glow {
   display: none;
