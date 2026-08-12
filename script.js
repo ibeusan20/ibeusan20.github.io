@@ -34,6 +34,10 @@ const translations = {
     contactNote: "Ako mislite da servis kontakt forme ne radi, kontaktirajte me preko LinkedIn profila.",
     cancel: "Odustani",
     send: "Pošalji email",
+    sending: "Slanje...",
+    sendSuccess: "Poruka je uspješno poslana.",
+    sendError: "Poruku nije moguće poslati. Pokušajte ponovno.",
+    sendNetworkError: "Nema veze sa servisom. Provjerite mrežnu povezanost i pokušajte ponovno.",
     pageTitle: "Ivan Beusan | Osobna stranica",
     ariaLangToggle: "Promijeni jezik",
     ariaAnimToggleOn: "Ugasi pozadinsku animaciju",
@@ -77,6 +81,10 @@ const translations = {
     contactNote: "If you believe the contact form is not working, please contact me through my LinkedIn profile.",
     cancel: "Cancel",
     send: "Send email",
+    sending: "Sending...",
+    sendSuccess: "Your message was sent successfully.",
+    sendError: "The message could not be sent. Please try again.",
+    sendNetworkError: "Could not reach the service. Check your network connection and try again.",
     pageTitle: "Ivan Beusan | Personal Website",
     ariaLangToggle: "Change language",
     ariaAnimToggleOn: "Turn background animation off",
@@ -163,6 +171,7 @@ const animToggleBtn = document.getElementById("animToggleBtn");
 const contactOpenBtn = document.getElementById("contactOpenBtn");
 
 const contactModal = document.getElementById("contactModal");
+const contactForm = document.getElementById("contactForm");
 const contactCloseBtn = document.getElementById("contactCloseBtn");
 const cancelContactBtn = document.getElementById("cancelContactBtn");
 const sendMailBtn = document.getElementById("sendMailBtn");
@@ -441,6 +450,35 @@ contactOpenBtn.addEventListener("click", () => {
 
 contactModal.addEventListener("shown.bs.modal", () => {
   contactName.focus();
+});
+
+contactForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+
+  sendMailBtn.disabled = true;
+  sendMailBtn.textContent = translations[currentLang].sending;
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: contactForm.method,
+      body: new FormData(contactForm),
+      headers: { Accept: "application/json" }
+    });
+
+    if (!response.ok) {
+      showToast(translations[currentLang].sendError);
+      return;
+    }
+
+    contactForm.reset();
+    bootstrap.Modal.getOrCreateInstance(contactModal).hide();
+    showToast(translations[currentLang].sendSuccess);
+  } catch (error) {
+    showToast(translations[currentLang].sendNetworkError);
+  } finally {
+    sendMailBtn.disabled = false;
+    sendMailBtn.textContent = translations[currentLang].send;
+  }
 });
 
 const yearElement = document.getElementById("current-year");
