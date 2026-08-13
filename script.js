@@ -341,13 +341,31 @@ function typeHeroTitle(finalHtml) {
   clearTimeout(titleTypingTimeout);
 
   const plainText = stripHtml(finalHtml);
+  const titleTemplate = document.createElement("div");
+  titleTemplate.innerHTML = finalHtml;
+  const highlightedText = titleTemplate.querySelector(".gradient-text")?.textContent || "";
+  const highlightStart = highlightedText ? plainText.indexOf(highlightedText) : -1;
+  const highlightEnd = highlightStart + highlightedText.length;
   let index = 0;
 
   heroTitle.innerHTML = `<span id="typingText"></span><span class="typing-cursor">|</span>`;
   const typingText = document.getElementById("typingText");
 
   function step() {
-    typingText.textContent = plainText.slice(0, index);
+    const visibleText = plainText.slice(0, index);
+    typingText.textContent = "";
+
+    if (highlightStart >= 0 && visibleText.length > highlightStart) {
+      typingText.append(visibleText.slice(0, highlightStart));
+      const highlightedSpan = document.createElement("span");
+      highlightedSpan.className = "gradient-text";
+      highlightedSpan.textContent = visibleText.slice(highlightStart, highlightEnd);
+      typingText.append(highlightedSpan);
+      typingText.append(visibleText.slice(highlightEnd));
+    } else {
+      typingText.textContent = visibleText;
+    }
+
     index++;
 
     if (index <= plainText.length) {
@@ -550,9 +568,9 @@ class Particle {
     this.speedX = (Math.random() - 0.5) * 0.45;
     this.speedY = (Math.random() - 0.5) * 0.45;
     this.alpha = Math.random() * 0.45 + 0.18;
-    this.color = Math.random() > 0.5
+    this.color = Math.random() > 0.3
       ? `rgba(125,211,252,${this.alpha})`
-      : `rgba(167,139,250,${this.alpha})`;
+      : `rgba(232,173,103,${this.alpha * 0.65})`;
   }
 
   draw() {

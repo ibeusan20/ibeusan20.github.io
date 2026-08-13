@@ -1,7 +1,7 @@
 :root {
   --page-bg:
     radial-gradient(circle at 15% 20%, rgb(56 189 248 / 14%), transparent 25%),
-    radial-gradient(circle at 85% 25%, rgb(139 92 246 / 16%), transparent 28%),
+    radial-gradient(circle at 85% 25%, rgb(217 119 6 / 8%), transparent 28%),
     linear-gradient(135deg, #07111f, #0f1d33 55%, #091425);
   --surface: rgb(255 255 255 / 8%);
   --surface-strong: rgb(10 18 33 / 92%);
@@ -10,7 +10,7 @@
   --text-main: #f8fafc;
   --text-muted: rgb(248 250 252 / 72%);
   --accent: #7dd3fc;
-  --accent-secondary: #a78bfa;
+  --accent-secondary: #e8ad67;
   --panel-shadow: 0 1.5rem 5rem rgb(0 0 0 / 40%);
   --smooth: cubic-bezier(.22, 1, .36, 1);
 }
@@ -55,7 +55,7 @@ canvas {
   pointer-events: none;
   background:
     radial-gradient(circle at 20% 30%, rgb(125 211 252 / 9%), transparent 22%),
-    radial-gradient(circle at 70% 65%, rgb(167 139 250 / 9%), transparent 24%);
+    radial-gradient(circle at 70% 65%, rgb(232 173 103 / 5%), transparent 24%);
   filter: blur(1.25rem);
 }
 
@@ -127,7 +127,7 @@ main.container {
   border-radius: inherit;
   background:
     radial-gradient(circle at 92% 10%, rgb(125 211 252 / 18%), transparent 27%),
-    radial-gradient(circle at 5% 95%, rgb(167 139 250 / 14%), transparent 25%);
+    radial-gradient(circle at 5% 95%, rgb(232 173 103 / 7%), transparent 25%);
   content: "";
   pointer-events: none;
 }
@@ -202,7 +202,7 @@ h1 {
   transform: translateY(-3px);
   box-shadow:
     0 .9rem 2.2rem rgb(0 0 0 / 22%),
-    0 0 1.9rem rgb(167 139 250 / 32%);
+    0 0 1.9rem rgb(232 173 103 / 22%);
 }
 
 .icon-wrap {
@@ -320,7 +320,7 @@ h1 {
 body.theme-light {
   --page-bg:
     radial-gradient(circle at 15% 20%, rgb(14 165 233 / 12%), transparent 25%),
-    radial-gradient(circle at 85% 25%, rgb(124 58 237 / 10%), transparent 28%),
+    radial-gradient(circle at 85% 25%, rgb(180 83 9 / 6%), transparent 28%),
     linear-gradient(135deg, #edf3f9, #dfe8f2 55%, #e8eef5);
   --surface: rgb(255 255 255 / 55%);
   --surface-strong: rgb(255 255 255 / 94%);
@@ -329,12 +329,12 @@ body.theme-light {
   --text-main: #0f172a;
   --text-muted: rgb(15 23 42 / 68%);
   --accent: #0ea5e9;
-  --accent-secondary: #7c3aed;
+  --accent-secondary: #b45309;
   --panel-shadow: 0 1.25rem 3.75rem rgb(15 23 42 / 14%);
 }
 
 body.theme-light .gradient-text {
-  background-image: linear-gradient(90deg, #0284c7, #4f46e5 55%, #7c3aed);
+  background-image: linear-gradient(90deg, #0284c7, #0f766e 55%, #b45309);
 }
 
 body.theme-light .control-btn,
