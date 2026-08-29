@@ -28,6 +28,107 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Shared standalone pages (recovery and local setup). */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.utility-page {
+  display: grid;
+  min-height: 100vh;
+  margin: 0;
+  padding: 1.5rem;
+  place-items: center;
+  font: 1rem/1.5 system-ui, sans-serif;
+}
+
+.utility-card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 32.5rem);
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--surface-strong);
+  box-shadow: var(--panel-shadow);
+}
+
+.utility-card-wide {
+  width: min(100%, 43.75rem);
+}
+
+.utility-card h1 {
+  margin: 0 0 .5rem;
+}
+
+.utility-card p {
+  color: var(--text-muted);
+}
+
+.utility-control,
+.utility-button {
+  width: 100%;
+  margin-top: .75rem;
+  padding: .875rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  font: inherit;
+}
+
+.utility-control {
+  color: var(--text-main);
+  background: rgb(255 255 255 / 6%);
+}
+
+.utility-control:focus {
+  border-color: rgb(125 211 252 / 55%);
+  outline: 0;
+  box-shadow: 0 0 0 .25rem rgb(125 211 252 / 12%);
+}
+
+.utility-textarea {
+  min-height: 16.25rem;
+  resize: vertical;
+}
+
+.utility-output {
+  min-height: 7.5rem;
+  resize: vertical;
+}
+
+.utility-button {
+  border-color: var(--accent);
+  color: #07111f;
+  background: var(--accent);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.utility-button:hover {
+  background: #a5e2fc;
+}
+
+.utility-button:disabled {
+  cursor: not-allowed;
+  opacity: .6;
+}
+
+.utility-message {
+  min-height: 1.5rem;
+}
+
+.utility-result {
+  padding: 1.125rem;
+  border: 1px solid var(--line);
+  border-radius: .75rem;
+  background: rgb(255 255 255 / 6%);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.6;
+}
+
 .language-loading .site-controls,
 .language-loading .hero-card {
   visibility: hidden;
