@@ -188,6 +188,19 @@ const contactName = document.getElementById("contactName");
 
 let titleTypingTimeout;
 
+function trackUmamiEvent(eventName, eventData = {}) {
+  if (typeof window === "undefined") return;
+
+  const umami = window.umami;
+  if (umami && typeof umami.track === "function") {
+    try {
+      umami.track(eventName, eventData);
+    } catch (error) {
+      console.warn("Umami tracking failed:", error);
+    }
+  }
+}
+
 function openContactModal() {
   bootstrap.Modal.getOrCreateInstance(contactModal).show();
 }
@@ -249,12 +262,14 @@ async function sharePage() {
         title: pageTitle,
         url: pageUrl
       });
+      trackUmamiEvent("share_page", { method: "native_share", language: currentLang });
       showToast(t.toastShareOpened);
       return;
     }
 
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(pageUrl);
+      trackUmamiEvent("share_page", { method: "clipboard", language: currentLang });
       showToast(t.toastLinkCopied);
       return;
     }
@@ -265,8 +280,10 @@ async function sharePage() {
     tempInput.select();
     document.execCommand("copy");
     document.body.removeChild(tempInput);
+    trackUmamiEvent("share_page", { method: "fallback_copy", language: currentLang });
     showToast(t.toastLinkCopied);
   } catch (error) {
+    trackUmamiEvent("share_page_failed", { language: currentLang, error: String(error && error.name || "unknown") });
     showToast(t.toastShareFailed);
   }
 }
@@ -290,28 +307,43 @@ function renderLinks() {
 
     if (link.action === "contact") {
       a.href = "#";
+      a.dataset.umamiEvent = "contact_modal_open";
+      a.dataset.umamiEventValue = "header_action";
       a.innerHTML = `${iconHtml}<span>${label}</span>`;
       a.addEventListener("click", (e) => {
         e.preventDefault();
+        trackUmamiEvent("contact_modal_open", { source: "header_action", language: currentLang });
         openContactModal();
         showToast(translations[currentLang].toastContactOpened);
       });
     } else if (link.action === "share") {
       a.href = "#";
+      a.dataset.umamiEvent = "share_action_click";
+      a.dataset.umamiEventValue = "header_action";
       a.innerHTML = `${iconHtml}<span>${label}</span>`;
       a.addEventListener("click", async (e) => {
         e.preventDefault();
+        trackUmamiEvent("share_action_click", { language: currentLang });
         await sharePage();
       });
     } else {
       a.href = link.url;
       a.target = link.url.startsWith("http") ? "_blank" : "_self";
+      a.dataset.umamiEvent = "social_link_click";
+      a.dataset.umamiEventValue = link.label || label;
 
       if (a.target === "_blank") {
         a.rel = link.relMe ? "me noopener noreferrer" : "noopener noreferrer";
       }
 
       a.innerHTML = `${iconHtml}<span>${label}</span>`;
+      a.addEventListener("click", () => {
+        trackUmamiEvent("social_link_click", {
+          label: link.label || label,
+          url: link.url,
+          language: currentLang
+        });
+      });
     }
 
     cloudLinks.appendChild(a);
@@ -438,6 +470,7 @@ langToggleBtn.addEventListener("click", () => {
   currentLang = currentLang === "hr" ? "en" : "hr";
   localStorage.setItem("siteLanguage", currentLang);
   renderLanguage(true);
+  trackUmamiEvent("language_toggle", { language: currentLang });
 
   const t = translations[currentLang];
   showToast(currentLang === "hr" ? t.toastLanguageHr : t.toastLanguageEn);
@@ -448,6 +481,7 @@ themeToggleBtn.addEventListener("click", () => {
   applyTheme(nextTheme);
   localStorage.setItem("themePreference", nextTheme);
   renderLanguage(false);
+  trackUmamiEvent("theme_toggle", { theme: nextTheme, language: currentLang });
 
   const t = translations[currentLang];
   showToast(nextTheme === "light" ? t.toastThemeLight : t.toastThemeDark);
@@ -458,12 +492,14 @@ animToggleBtn.addEventListener("click", () => {
   localStorage.setItem("animationEnabled", String(animationEnabled));
   document.body.classList.toggle("anim-off", !animationEnabled);
   renderLanguage(false);
+  trackUmamiEvent("animation_toggle", { enabled: animationEnabled, language: currentLang });
 
   const t = translations[currentLang];
   showToast(animationEnabled ? t.toastAnimationOn : t.toastAnimationOff);
 });
 
 contactOpenBtn.addEventListener("click", () => {
+  trackUmamiEvent("contact_modal_open", { source: "main_button", language: currentLang });
   openContactModal();
   showToast(translations[currentLang].toastContactOpened);
 });
@@ -479,6 +515,8 @@ contactForm.addEventListener("submit", async (event) => {
   sendMailBtn.textContent = translations[currentLang].sending;
 
   try {
+    trackUmamiEvent("contact_form_submit", { status: "attempt", language: currentLang });
+
     const response = await fetch(contactForm.action, {
       method: contactForm.method,
       body: new FormData(contactForm),
@@ -486,14 +524,17 @@ contactForm.addEventListener("submit", async (event) => {
     });
 
     if (!response.ok) {
+      trackUmamiEvent("contact_form_submit", { status: "error", language: currentLang });
       showToast(translations[currentLang].sendError, "error");
       return;
     }
 
+    trackUmamiEvent("contact_form_submit", { status: "success", language: currentLang });
     contactForm.reset();
     bootstrap.Modal.getOrCreateInstance(contactModal).hide();
     showToast(translations[currentLang].sendSuccess, "success");
   } catch (error) {
+    trackUmamiEvent("contact_form_submit", { status: "network_error", language: currentLang });
     showToast(translations[currentLang].sendNetworkError, "error");
   } finally {
     sendMailBtn.disabled = false;
@@ -701,6 +742,11 @@ window.addEventListener("touchmove", (e) => {
 }, { passive: true });
 
 renderLanguage(true);
+trackUmamiEvent("page_engagement", {
+  language: currentLang,
+  theme: currentTheme,
+  animation: animationEnabled
+});
 document.documentElement.classList.remove("language-loading");
 initParticles();
 animate();
