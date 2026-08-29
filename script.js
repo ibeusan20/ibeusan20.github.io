@@ -187,6 +187,8 @@ const contactNote = document.getElementById("contactNote");
 const contactName = document.getElementById("contactName");
 
 let titleTypingTimeout;
+let scrollDepthTracked = new Set();
+let pageStartTime = Date.now();
 
 function trackUmamiEvent(eventName, eventData = {}) {
   if (typeof window === "undefined") return;
@@ -199,6 +201,28 @@ function trackUmamiEvent(eventName, eventData = {}) {
       console.warn("Umami tracking failed:", error);
     }
   }
+}
+
+function trackScrollDepth() {
+  const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  const depth = maxScroll <= 0 ? 0 : Math.min(100, Math.round((scrollTop / maxScroll) * 100));
+
+  [25, 50, 75, 100].forEach(threshold => {
+    if (depth >= threshold && !scrollDepthTracked.has(threshold)) {
+      scrollDepthTracked.add(threshold);
+      trackUmamiEvent("scroll_depth", { percentage: threshold, language: currentLang });
+    }
+  });
+}
+
+function trackPageDuration() {
+  const durationSeconds = Math.max(0, Math.round((Date.now() - pageStartTime) / 1000));
+  trackUmamiEvent("page_duration", {
+    seconds: durationSeconds,
+    language: currentLang,
+    theme: currentTheme
+  });
 }
 
 function openContactModal() {
@@ -341,7 +365,8 @@ function renderLinks() {
         trackUmamiEvent("social_link_click", {
           label: link.label || label,
           url: link.url,
-          language: currentLang
+          language: currentLang,
+          target: "_blank"
         });
       });
     }
@@ -506,7 +531,14 @@ contactOpenBtn.addEventListener("click", () => {
 
 contactModal.addEventListener("shown.bs.modal", () => {
   contactName.focus();
+  trackUmamiEvent("contact_form_engaged", { language: currentLang, source: "modal" });
 });
+
+contactName.addEventListener("input", () => {
+  if (contactName.value.trim().length > 0) {
+    trackUmamiEvent("contact_form_field_filled", { field: "name", language: currentLang });
+  }
+}, { passive: true });
 
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -547,6 +579,26 @@ const yearElement = document.getElementById("current-year");
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
+
+const isMobileDevice = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+
+document.querySelectorAll("a[target='_blank']").forEach(link => {
+  link.addEventListener("click", () => {
+    trackUmamiEvent("outbound_click", {
+      url: link.href,
+      language: currentLang,
+      device: isMobileDevice ? "mobile" : "desktop"
+    });
+  }, { passive: true });
+});
+
+window.addEventListener("scroll", trackScrollDepth, { passive: true });
+window.addEventListener("beforeunload", trackPageDuration);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    trackPageDuration();
+  }
+});
 
 /*
   ============================================================
@@ -745,8 +797,10 @@ renderLanguage(true);
 trackUmamiEvent("page_engagement", {
   language: currentLang,
   theme: currentTheme,
-  animation: animationEnabled
+  animation: animationEnabled,
+  device: isMobile ? "mobile" : "desktop"
 });
+trackScrollDepth();
 document.documentElement.classList.remove("language-loading");
 initParticles();
 animate();
