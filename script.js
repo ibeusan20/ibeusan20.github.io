@@ -19,7 +19,9 @@ const technologyIconFiles = {
   android: "assets/icons/android-original.svg",
   flutter: "assets/icons/flutter-original.svg",
   python: "assets/icons/python-original.svg",
-  cplusplus: "assets/icons/cplusplus-original.svg"
+  cplusplus: "assets/icons/cplusplus-original.svg",
+  security: "assets/icons/security.svg",
+  biometrics: "assets/icons/biometrics.svg"
 };
 
 /*
@@ -34,7 +36,7 @@ const translations = {
     intro: "Završio sam diplomski studij Informacijsko i programsko inženjerstvo (IPI) na Fakultetu organizacije i informatike. Razvoju pristupam inženjerski — od analize problema i oblikovanja rješenja do implementacije, testiranja i održavanja. Radim na full-stack, backend i mobilnim rješenjima te razvijam API-je i povezujem sustave integracijama s vanjskim servisima.",
     linksTitle: "Moji linkovi:",
     futureTitle: "Područja rada i tehnologije",
-    footerNote: "Tehnologije i alati koje koristim za izradu backend, web i mobilnih rješenja.",
+    footerNote: "Tehnologije i alati koje koristim za izradu backend, web, mobilnih i specijaliziranih rješenja.",
     workStyleTitle: "Inženjerski pristup: ",
     workStyleSkills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"],
     contactButton: "Kontakt",
@@ -78,28 +80,35 @@ const translations = {
     toastThemeDark: "Uključena tamna tema",
     futureCards: [
       {
-        icons: ["dotnetcore"],
-        title: "Full-stack .NET razvoj",
-        text: "Razvoj cjelovitih web i poslovnih aplikacija na .NET i .NET Framework platformama — od ASP.NET Core backenda, API-ja i podataka do korisničkog sučelja i vanjskih integracija.",
-        skills: ["C#", "ASP.NET Core", "REST APIs", "SQL"]
+        icons: ["dotnetcore", "java"],
+        title: "Backend, API-ji i podaci",
+        text: "Razvoj backend servisa i poslovne logike, izrada i integracija REST API-ja te rad s relacijskim bazama podataka.",
+        skills: [".NET / .NET Framework", "ASP.NET Core", "C#", "Java / Spring Boot", "REST APIs", "SQL"],
+        secondarySkills: ["Node.js"]
       },
       {
-        icons: ["java", "angular"],
-        title: "Java i Angular full-stack",
-        text: "Izrada Java backend servisa i Angular frontenda, razvoj i korištenje REST API-ja te povezivanje aplikacija s drugim sustavima i servisima.",
-        skills: ["Java", "Angular", "Node.js", "API integracije"]
+        icons: ["angular"],
+        title: "Frontend i interaktivni web",
+        text: "Razvoj web-sučelja i interaktivnih iskustava, uključujući grafiku i vizualizaciju algoritama.",
+        skills: ["Angular", "JavaScript", "HTML/CSS", "WebGL", "Vizualizacija algoritama"]
       },
       {
         icons: ["kotlin", "android", "flutter"],
-        title: "Mobilni razvoj i UI",
-        text: "Razvoj Android aplikacija u Kotlinu i Jetpack Composeu te višeplatformskih mobilnih aplikacija pomoću Fluttera.",
-        skills: ["Kotlin", "Jetpack Compose", "Flutter"]
+        title: "Mobilne i povezane aplikacije",
+        text: "Razvoj nativnih i višeplatformskih mobilnih aplikacija povezanih s API-jima, bazama podataka i vanjskim servisima.",
+        skills: ["Kotlin", "Jetpack Compose", "Flutter", "Firebase / Firestore", "Retrofit"]
       },
       {
         icons: ["python", "cplusplus"],
-        title: "Python, AI i interaktivne tehnologije",
-        text: "Primjena Pythona u programiranju, automatizaciji i istraživanju AI/ML rješenja, uz iskustvo s C++ i interaktivnom web grafikom.",
-        skills: ["Python", "AI/ML", "C++", "WebGL"]
+        title: "AI, podaci i ugrađeni sustavi",
+        text: "Primjena Pythona u obradi podataka, automatizaciji i AI/ML rješenjima te C++-a u radu s mikrokontrolerima i ugrađenim sustavima.",
+        skills: ["Python", "AI/ML", "C++", "Arduino / IoT"]
+      },
+      {
+        icons: ["security", "biometrics"],
+        title: "Sigurnost i biometrija",
+        text: "Rad sa sigurnosnim i biometrijskim funkcionalnostima, uključujući autentikaciju, kriptografske koncepte, prepoznavanje lica te QR/bar-kod identifikaciju.",
+        skills: ["Sigurnost aplikacija", "Kriptografija", "Autentikacija", "Biometrija", "Prepoznavanje lica"]
       }
     ]
   },
@@ -109,7 +118,7 @@ const translations = {
     intro: "I completed the graduate study programme in Information and Software Engineering (IPI) at the Faculty of Organization and Informatics. I take an engineering approach to development — from analysing a problem and designing a solution to implementation, testing and maintenance. I work on full-stack, backend and mobile solutions, building APIs and connecting systems through integrations with external services.",
     linksTitle: "My links:",
     futureTitle: "Areas of expertise and technologies",
-    footerNote: "Technologies and tools I use to build backend, web and mobile solutions.",
+    footerNote: "Technologies and tools I use to build backend, web, mobile and specialised solutions.",
     workStyleTitle: "Engineering approach: ",
     workStyleSkills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"],
     contactButton: "Contact",
@@ -153,28 +162,35 @@ const translations = {
     toastThemeDark: "Dark mode enabled",
     futureCards: [
       {
-        icons: ["dotnetcore"],
-        title: "Full-stack .NET development",
-        text: "Building complete web and business applications on .NET and .NET Framework — from ASP.NET Core backends, APIs and data to user interfaces and external integrations.",
-        skills: ["C#", "ASP.NET Core", "REST APIs", "SQL"]
+        icons: ["dotnetcore", "java"],
+        title: "Backend, APIs and data",
+        text: "Developing backend services and business logic, building and integrating REST APIs, and working with relational databases.",
+        skills: [".NET / .NET Framework", "ASP.NET Core", "C#", "Java / Spring Boot", "REST APIs", "SQL"],
+        secondarySkills: ["Node.js"]
       },
       {
-        icons: ["java", "angular"],
-        title: "Java and Angular full-stack",
-        text: "Building Java backend services and Angular frontends, developing and consuming REST APIs, and connecting applications with other systems and services.",
-        skills: ["Java", "Angular", "Node.js", "API integrations"]
+        icons: ["angular"],
+        title: "Frontend and interactive web",
+        text: "Developing web interfaces and interactive experiences, including graphics and algorithm visualisation.",
+        skills: ["Angular", "JavaScript", "HTML/CSS", "WebGL", "Algorithm visualisation"]
       },
       {
         icons: ["kotlin", "android", "flutter"],
-        title: "Mobile development and UI",
-        text: "Developing Android applications with Kotlin and Jetpack Compose, as well as cross-platform mobile applications with Flutter.",
-        skills: ["Kotlin", "Jetpack Compose", "Flutter"]
+        title: "Mobile and connected applications",
+        text: "Developing native and cross-platform mobile applications connected to APIs, databases and external services.",
+        skills: ["Kotlin", "Jetpack Compose", "Flutter", "Firebase / Firestore", "Retrofit"]
       },
       {
         icons: ["python", "cplusplus"],
-        title: "Python, AI and interactive technologies",
-        text: "Using Python for programming, automation and exploring AI/ML solutions, with additional experience in C++ and interactive web graphics.",
-        skills: ["Python", "AI/ML", "C++", "WebGL"]
+        title: "AI, data and embedded systems",
+        text: "Using Python for data processing, automation and AI/ML solutions, and C++ for work with microcontrollers and embedded systems.",
+        skills: ["Python", "AI/ML", "C++", "Arduino / IoT"]
+      },
+      {
+        icons: ["security", "biometrics"],
+        title: "Security and biometrics",
+        text: "Working with security and biometric features, including authentication, cryptographic concepts, facial recognition and QR/barcode identification.",
+        skills: ["Application Security", "Cryptography", "Authentication", "Biometrics", "Facial Recognition"]
       }
     ]
   }
@@ -474,6 +490,9 @@ function renderFutureCards() {
     const skillTags = card.skills
       .map(skill => `<span class="skill-pill">${skill}</span>`)
       .join("");
+    const secondarySkillTags = (card.secondarySkills || [])
+      .map(skill => `<span class="skill-pill skill-pill-secondary">${skill}</span>`)
+      .join("");
     const technologyIcons = card.icons
       .map(icon => `<img src="${technologyIconFiles[icon]}" alt="" width="34" height="34" loading="lazy">`)
       .join("");
@@ -486,7 +505,7 @@ function renderFutureCards() {
         </div>
         <p>${card.text}</p>
         <div class="d-flex flex-wrap gap-2 mt-auto" aria-label="${translations[currentLang].ariaTechnologies}">
-          ${skillTags}
+          ${skillTags}${secondarySkillTags}
         </div>
       </article>
     `;

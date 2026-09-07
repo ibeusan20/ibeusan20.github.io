@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Biometrics">
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 20.5C13 14.1 17.9 9 24 9s11 5.1 11 11.5" stroke="#7dd3fc" stroke-width="3"/>
+    <path d="M9 22C9 13.2 15.7 6 24 6s15 7.2 15 16c0 8-2.1 14.5-6.2 19" stroke="#e8ad67" stroke-width="3"/>
+    <path d="M17 23c0-4.7 3.1-8 7-8s7 3.3 7 8c0 7.2-1.6 12.5-5.2 17" stroke="#7dd3fc" stroke-width="3"/>
+    <path d="M13 28c-.2 5.1-1.4 9.2-3.8 12.4M24 22c1.7 0 3 1.5 3 3.5 0 7-2 12-6.2 16M18.5 29.5c-.5 5.3-1.8 9.2-4 12" stroke="#e8ad67" stroke-width="3"/>
+  </g>
+</svg>
