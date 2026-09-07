@@ -64,6 +64,9 @@ const translations = {
     toastAnimationOn: "Animacija uključena",
     toastAnimationOff: "Animacija isključena",
     toastContactOpened: "Kontakt forma otvorena",
+    greetingMorning: "Dobro jutro",
+    greetingAfternoon: "Dobar dan",
+    greetingEvening: "Dobra večer",
     toastLinkCopied: "Link stranice kopiran",
     toastShareOpened: "Otvoreno dijeljenje",
     toastShareFailed: "Dijeljenje nije uspjelo",
@@ -136,6 +139,9 @@ const translations = {
     toastAnimationOn: "Animation turned on",
     toastAnimationOff: "Animation turned off",
     toastContactOpened: "Contact form opened",
+    greetingMorning: "Good morning",
+    greetingAfternoon: "Good afternoon",
+    greetingEvening: "Good evening",
     toastLinkCopied: "Page link copied",
     toastShareOpened: "Share opened",
     toastShareFailed: "Sharing failed",
@@ -551,10 +557,19 @@ function typeHeroTitle(finalHtml) {
   step();
 }
 
+function getGreetingText() {
+  const hour = new Date().getHours();
+  const t = translations[currentLang];
+
+  if (hour < 12) return t.greetingMorning;
+  if (hour < 18) return t.greetingAfternoon;
+  return t.greetingEvening;
+}
+
 function renderLanguage(animateTitle = false) {
   const t = translations[currentLang];
 
-  eyebrowText.textContent = t.eyebrow;
+  eyebrowText.textContent = getGreetingText();
 
   if (animateTitle) {
     typeHeroTitle(t.title);
