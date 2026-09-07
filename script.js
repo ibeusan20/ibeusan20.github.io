@@ -530,11 +530,6 @@ function stripHtml(html) {
 function typeHeroTitle(finalHtml) {
   clearTimeout(titleTypingTimeout);
 
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    heroTitle.innerHTML = finalHtml;
-    return;
-  }
-
   const plainText = stripHtml(finalHtml);
   const titleTemplate = document.createElement("div");
   titleTemplate.innerHTML = finalHtml;
