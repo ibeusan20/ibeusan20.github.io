@@ -15,6 +15,7 @@ const technologyIconFiles = {
   dotnetcore: "assets/icons/dotnetcore-original.svg",
   java: "assets/icons/java-original.svg",
   angular: "assets/icons/angular-original.svg",
+  javascript: "assets/icons/javascript-original.svg",
   kotlin: "assets/icons/kotlin-original.svg",
   android: "assets/icons/android-original.svg",
   flutter: "assets/icons/flutter-original.svg",
@@ -34,7 +35,7 @@ const translations = {
   hr: {
     eyebrow: "Softverski developer u razvoju",
     title: 'Bok, ja sam <span class="gradient-text">Ivan Beusan</span>',
-    intro: "Završio sam diplomski studij Informacijsko i programsko inženjerstvo (IPI) na Fakultetu organizacije i informatike. Razvoju pristupam inženjerski — od analize problema i oblikovanja rješenja do implementacije, testiranja i održavanja. Radim na full-stack, backend i mobilnim rješenjima te razvijam API-je i povezujem sustave integracijama s vanjskim servisima.",
+    intro: "Završio sam diplomski studij Informacijsko i programsko inženjerstvo (IPI) na Fakultetu organizacije i informatike Sveučilišta u Zagrebu, u Varaždinu. Razvoju pristupam inženjerski — od analize problema i oblikovanja rješenja do implementacije, testiranja i održavanja. Radim na full-stack, backend i mobilnim rješenjima te razvijam API-je i povezujem sustave integracijama s vanjskim servisima.",
     linksTitle: "Moji linkovi:",
     futureTitle: "Područja rada i tehnologije",
     footerNote: "Tehnologije i alati koje koristim za izradu backend, web, mobilnih i specijaliziranih rješenja.",
@@ -86,7 +87,7 @@ const translations = {
         secondarySkills: ["Node.js"]
       },
       {
-        icons: ["angular"],
+        icons: ["angular", "javascript"],
         title: "Frontend i interaktivni web",
         text: "Razvoj web-sučelja i interaktivnih iskustava, uključujući grafiku i vizualizaciju algoritama.",
         skills: ["Angular", "JavaScript", "HTML/CSS", "WebGL", "Vizualizacija algoritama"]
@@ -120,7 +121,7 @@ const translations = {
   en: {
     eyebrow: "Aspiring Software Developer",
     title: 'Hi, my name is <span class="gradient-text">Ivan Beusan</span>',
-    intro: "I completed the graduate study programme in Information and Software Engineering (IPI) at the Faculty of Organization and Informatics. I take an engineering approach to development — from analysing a problem and designing a solution to implementation, testing and maintenance. I work on full-stack, backend and mobile solutions, building APIs and connecting systems through integrations with external services.",
+    intro: "I completed the graduate study programme in Information and Software Engineering (IPI) at the University of Zagreb Faculty of Organization and Informatics in Varaždin. I take an engineering approach to development — from analysing a problem and designing a solution to implementation, testing and maintenance. I work on full-stack, backend and mobile solutions, building APIs and connecting systems through integrations with external services.",
     linksTitle: "My links:",
     futureTitle: "Areas of expertise and technologies",
     footerNote: "Technologies and tools I use to build backend, web, mobile and specialised solutions.",
@@ -172,7 +173,7 @@ const translations = {
         secondarySkills: ["Node.js"]
       },
       {
-        icons: ["angular"],
+        icons: ["angular", "javascript"],
         title: "Frontend and interactive web",
         text: "Developing web interfaces and interactive experiences, including graphics and algorithm visualisation.",
         skills: ["Angular", "JavaScript", "HTML/CSS", "WebGL", "Algorithm visualisation"]
