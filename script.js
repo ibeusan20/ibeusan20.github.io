@@ -121,7 +121,7 @@ const translations = {
   en: {
     eyebrow: "Aspiring Software Developer",
     title: 'Hi, my name is <span class="gradient-text">Ivan Beusan</span>',
-    intro: "I completed the graduate study programme in Information and Software Engineering (IPI) at the University of Zagreb Faculty of Organization and Informatics in Varaždin. I take an engineering approach to development — from analysing a problem and designing a solution to implementation, testing and maintenance. I work on full-stack, backend and mobile solutions, building APIs and connecting systems through integrations with external services.",
+    intro: "I hold a master's degree in Information and Software Engineering (IPI) from the University of Zagreb's Faculty of Organization and Informatics in Varaždin. I approach software development as an engineering discipline, from problem analysis and solution design through implementation, testing, and maintenance. I work across full-stack, backend, and mobile development, with a focus on building APIs and integrating external services.",
     linksTitle: "My links:",
     futureTitle: "Areas of expertise and technologies",
     footerNote: "Technologies and tools I use to build backend, web, mobile and specialised solutions.",
