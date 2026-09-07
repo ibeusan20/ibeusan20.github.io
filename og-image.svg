@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Ivan Beusan</title>
+  <desc id="description">Software engineer focused on .NET, Java, web and mobile development.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#07111f"/>
+      <stop offset=".55" stop-color="#0f1d33"/>
+      <stop offset="1" stop-color="#091425"/>
+    </linearGradient>
+    <radialGradient id="blueGlow">
+      <stop offset="0" stop-color="#38bdf8" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldGlow">
+      <stop offset="0" stop-color="#e8ad67" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#e8ad67" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="nameGradient" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset=".5" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#e8ad67"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#background)"/>
+  <circle cx="170" cy="120" r="340" fill="url(#blueGlow)"/>
+  <circle cx="1040" cy="520" r="310" fill="url(#goldGlow)"/>
+
+  <g fill="#7dd3fc" opacity=".42">
+    <circle cx="105" cy="455" r="4"/><circle cx="206" cy="92" r="3"/>
+    <circle cx="1010" cy="120" r="4"/><circle cx="1090" cy="400" r="3"/>
+    <circle cx="918" cy="550" r="5"/><circle cx="1135" cy="210" r="3"/>
+  </g>
+
+  <rect x="70" y="70" width="1060" height="490" rx="42" fill="#ffffff" fill-opacity=".065" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/>
+  <rect x="130" y="132" width="92" height="92" rx="24" fill="#07111f" stroke="#7dd3fc" stroke-opacity=".55" stroke-width="2"/>
+  <text x="176" y="190" text-anchor="middle" fill="#7dd3fc" font-family="Noto Sans, Arial, sans-serif" font-size="38" font-weight="700">IB</text>
+
+  <text x="130" y="320" fill="url(#nameGradient)" font-family="Noto Sans, Arial, sans-serif" font-size="82" font-weight="700" letter-spacing="-3">Ivan Beusan</text>
+  <text x="134" y="382" fill="#f8fafc" fill-opacity=".78" font-family="Noto Sans, Arial, sans-serif" font-size="30">Software Engineer</text>
+
+  <g font-family="Noto Sans, Arial, sans-serif" font-size="22" fill="#f8fafc" fill-opacity=".88">
+    <text x="134" y="475">.NET  ·  Java  ·  Angular  ·  Kotlin  ·  Flutter  ·  Python</text>
+  </g>
+</svg>

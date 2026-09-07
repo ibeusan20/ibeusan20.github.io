@@ -4,17 +4,42 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>document.documentElement.classList.add("language-loading");</script>
-  <title>Ivan Beusan | Personal Site</title>
+  <script>
+    document.documentElement.classList.add("language-loading");
+    try {
+      if (localStorage.getItem("themePreference") === "light") {
+        document.documentElement.classList.add("theme-light");
+        document.documentElement.setAttribute("data-bs-theme", "light");
+      }
+    } catch { /* Storage can be unavailable in strict privacy modes. */ }
+  </script>
+  <title>Ivan Beusan | Aspiring Software Developer</title>
 
-  <meta name="description" content="Ivan Beusan – personal site. Network links and contact information.">
+  <meta name="description"
+    content="Ivan Beusan – aspiring software developer with an engineering approach to full-stack, backend, mobile and API development.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://ivanbeusan.from.hr/">
 
   <meta property="og:title" content="Ivan Beusan">
-  <meta property="og:description" content="Ivan Beusan – personal site. Network links and contact information.">
+  <meta property="og:description"
+    content="Aspiring software developer with an engineering approach to full-stack, backend, mobile and API development.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://ivanbeusan.from.hr/">
+  <meta property="og:site_name" content="Ivan Beusan">
+  <meta property="og:locale" content="hr_HR">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:image" content="https://ivanbeusan.from.hr/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ivan Beusan – software engineer">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ivan Beusan">
+  <meta name="twitter:description"
+    content="Aspiring software developer focused on full-stack, backend, mobile and API development.">
+  <meta name="twitter:image" content="https://ivanbeusan.from.hr/og-image.png">
+  <meta name="twitter:image:alt" content="Ivan Beusan – software engineer">
+  <meta name="theme-color" content="#07111f">
 
   <link rel="icon" type="image/svg+xml"
     href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" rx="22" fill="%2307111f"/%3E%3Ctext x="50" y="60" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" fill="%237dd3fc"%3EIB%3C/text%3E%3C/svg%3E'>
@@ -31,8 +56,8 @@
         "@type": "ProfilePage",
         "@id": "https://ivanbeusan.from.hr/#profilepage",
         "url": "https://ivanbeusan.from.hr/",
-        "name": "Ivan Beusan | Personal Website",
-        "description": "Personal website of Ivan Beusan with links to GitHub, LinkedIn and contact information.",
+        "name": "Ivan Beusan | Aspiring Software Developer",
+        "description": "Personal website of software engineer Ivan Beusan with areas of expertise, network links and contact information.",
         "mainEntity": {
           "@id": "https://ivanbeusan.from.hr/#person"
         }
@@ -46,7 +71,21 @@
         "alternateName": "ibeusan20",
         "url": "https://ivanbeusan.from.hr/",
         "mainEntityOfPage": "https://ivanbeusan.from.hr/",
-        "description": "Ivan Beusan is a software engineer focused on .NET, Java, web development and practical software projects. Also interested in mobile development, machine learning and AI.",
+        "description": "Ivan Beusan completed Information and Software Engineering at the Faculty of Organization and Informatics and takes an engineering approach to full-stack, backend, mobile and API development.",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of Zagreb Faculty of Organization and Informatics",
+          "sameAs": "https://www.foi.unizg.hr/"
+        },
+        "knowsAbout": [
+          ".NET",
+          "Java",
+          "Angular",
+          "REST APIs",
+          "Kotlin and Android development",
+          "Flutter",
+          "Python and artificial intelligence"
+        ],
         "sameAs": [
           "https://github.com/ibeusan20",
           "https://www.linkedin.com/in/ivan-beusan/"
@@ -81,10 +120,16 @@
       href="https://ivanbeusan.from.hr/" aria-label="Početna stranica Ivan Beusan">
       ivanbeusan.from.hr
     </a>
-    <button class="btn control-btn" id="animToggleBtn" type="button" data-umami-event="animation_toggle"
-      aria-label="Uključi ili isključi animaciju">Upali animaciju</button>
-    <button class="btn control-btn" id="themeToggleBtn" type="button" data-umami-event="theme_toggle"
-      aria-label="Promijeni temu">Tema</button>
+    <button class="btn control-btn secondary-control" id="animToggleBtn" type="button"
+      data-umami-event="animation_toggle" aria-label="Uključi ili isključi animaciju" aria-pressed="false">
+      <span class="control-icon" aria-hidden="true">✦</span>
+      <span class="control-label" id="animToggleText">Upali animaciju</span>
+    </button>
+    <button class="btn control-btn secondary-control" id="themeToggleBtn" type="button"
+      data-umami-event="theme_toggle" aria-label="Promijeni temu" aria-pressed="false">
+      <span class="control-icon" aria-hidden="true">◐</span>
+      <span class="control-label" id="themeToggleText">Tema</span>
+    </button>
     <button class="btn control-btn" id="langToggleBtn" type="button" data-umami-event="language_toggle"
       aria-label="Promijeni jezik">HR / ENG</button>
     <button class="btn control-btn" id="contactOpenBtn" type="button" data-umami-event="contact_open"
@@ -102,15 +147,31 @@
             </h1>
 
             <p class="intro lead mb-4" id="heroIntro">
-              Ivan Beusan – osobna stranica s kontaktnim informacijama i mrežnim linkovima.
+              Završio sam diplomski studij Informacijsko i programsko inženjerstvo (IPI) na Fakultetu organizacije
+              i informatike. Razvoju pristupam inženjerski, od analize problema i oblikovanja rješenja do
+              implementacije, testiranja i održavanja.
             </p>
 
             <p class="links-title small text-uppercase fw-semibold mb-3" id="linksTitle"></p>
             <div class="d-flex flex-wrap gap-3" id="cloudLinks"></div>
 
-            <div hidden class="future-title" id="futureTitle"></div>
-            <div hidden class="row g-3" id="futureGrid"></div>
-            <p hidden class="footer-note" id="footerNote"></p>
+            <section class="expertise-section mt-5 pt-4" aria-labelledby="futureTitle">
+              <h2 class="future-title h3 mb-2" id="futureTitle"></h2>
+              <p class="footer-note mb-4" id="footerNote"></p>
+              <div class="row g-3" id="futureGrid"></div>
+
+              <div class="work-style mt-4" aria-labelledby="workStyleTitle">
+                <h3 class="h6 text-uppercase fw-semibold mb-3" id="workStyleTitle"></h3>
+                <div class="d-flex flex-wrap gap-2" id="workStyleSkills"></div>
+              </div>
+            </section>
+
+            <noscript>
+              <p class="noscript-note mt-4 mb-0">
+                Za prikaz svih detalja potreban je JavaScript. Moje radove možete pronaći na
+                <a href="https://github.com/ibeusan20">GitHubu</a>.
+              </p>
+            </noscript>
           </div>
         </div>
       </div>
@@ -130,17 +191,20 @@
           <div class="modal-body">
             <div class="mb-3">
               <label class="form-label" id="labelName" for="contactName"></label>
-              <input class="form-control" id="contactName" name="name" type="text" autocomplete="name" required>
+              <input class="form-control" id="contactName" name="name" type="text" autocomplete="name"
+                maxlength="100" required>
             </div>
 
             <div class="mb-3">
               <label class="form-label" id="labelEmail" for="contactEmail"></label>
-              <input class="form-control" id="contactEmail" name="email" type="email" autocomplete="email" required>
+              <input class="form-control" id="contactEmail" name="email" type="email" autocomplete="email"
+                maxlength="254" required>
             </div>
 
             <div class="mb-3">
               <label class="form-label" id="labelMessage" for="contactMessage"></label>
-              <textarea class="form-control" id="contactMessage" name="message" rows="5" required></textarea>
+              <textarea class="form-control" id="contactMessage" name="message" rows="5" maxlength="4000"
+                required></textarea>
             </div>
 
             <input type="hidden" name="subject" value="Poruka sa osobne stranice">
@@ -161,10 +225,9 @@
     <p class="small mb-0">© <span id="current-year"></span> Ivan Beusan</p>
   </footer>
 
-  <div class="time-widget" aria-label="Trenutačno lokalno vrijeme">
-    <a href="https://time.is/Zagreb" id="time_is_link" target="_blank" rel="nofollow noopener"><span
-        id="Zagreb_z708"></span></a>
-
+  <div class="time-widget" id="timeWidget" aria-label="Trenutačno lokalno vrijeme u Zagrebu">
+    <span id="timeLabel">Zagreb</span>
+    <time id="localTime"></time>
   </div>
 
   <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
@@ -173,10 +236,6 @@
     </div>
   </div>
 
-  <script src="https://widget.time.is/t.js"></script>
-  <script>
-    time_is_widget.init({ Zagreb_z708: { time_format: "hours:minutes:seconds" } });
-  </script>
 </body>
 
 </html>

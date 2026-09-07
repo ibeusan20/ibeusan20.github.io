@@ -11,6 +11,17 @@ const socialLinks = [
   { labelHr: "Podijeli", labelEn: "Share", action: "share", icon: "share" }
 ];
 
+const technologyIconFiles = {
+  dotnetcore: "assets/icons/dotnetcore-original.svg",
+  java: "assets/icons/java-original.svg",
+  angular: "assets/icons/angular-original.svg",
+  kotlin: "assets/icons/kotlin-original.svg",
+  android: "assets/icons/android-original.svg",
+  flutter: "assets/icons/flutter-original.svg",
+  python: "assets/icons/python-original.svg",
+  cplusplus: "assets/icons/cplusplus-original.svg"
+};
+
 /*
   ============================================================
   2) HR i ENG TEXT
@@ -18,12 +29,14 @@ const socialLinks = [
 */
 const translations = {
   hr: {
-    eyebrow: "O meni",
+    eyebrow: "Softverski developer u razvoju",
     title: 'Bok, ja sam <span class="gradient-text">Ivan Beusan</span>',
-    intro: "Dobrodošli na moju stranicu. Za sada je to jednostavna stranica s mojim kontakt informacijama, ali ostavlja prostor za buduće proširenje i novi sadržaj.",
+    intro: "Završio sam diplomski studij Informacijsko i programsko inženjerstvo (IPI) na Fakultetu organizacije i informatike. Razvoju pristupam inženjerski — od analize problema i oblikovanja rješenja do implementacije, testiranja i održavanja. Radim na full-stack, backend i mobilnim rješenjima te razvijam API-je i povezujem sustave integracijama s vanjskim servisima.",
     linksTitle: "Moji linkovi:",
-    futureTitle: "Mjesto za proširenje",
-    footerNote: "Stranica je organizirana tako da kasnije lako možeš dodati nove linkove, sekcije, tekstove i dodatne funkcionalnosti bez velikog preuređivanja koda.",
+    futureTitle: "Područja rada i tehnologije",
+    footerNote: "Tehnologije i alati koje koristim za izradu backend, web i mobilnih rješenja.",
+    workStyleTitle: "Inženjerski pristup: ",
+    workStyleSkills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"],
     contactButton: "Kontakt",
     animOn: "Ugasi animaciju",
     animOff: "Upali animaciju",
@@ -38,21 +51,19 @@ const translations = {
     sendSuccess: "Poruka je uspješno poslana.",
     sendError: "Poruku nije moguće poslati. Pokušajte ponovno.",
     sendNetworkError: "Nema veze sa servisom. Provjerite mrežnu povezanost i pokušajte ponovno.",
-    pageTitle: "Ivan Beusan | Osobna stranica",
+    pageTitle: "Ivan Beusan | Softverski developer u razvoju",
     ariaLangToggle: "Promijeni jezik",
     ariaAnimToggleOn: "Ugasi pozadinsku animaciju",
     ariaAnimToggleOff: "Upali pozadinsku animaciju",
     ariaContactOpen: "Otvori kontakt formu",
     ariaContactClose: "Zatvori kontakt formu",
+    ariaLocalTime: "Trenutačno lokalno vrijeme u Zagrebu",
+    ariaTechnologies: "Korištene tehnologije",
     toastLanguageHr: "Jezik promijenjen na hrvatski",
     toastLanguageEn: "Language changed to English",
     toastAnimationOn: "Animacija uključena",
     toastAnimationOff: "Animacija isključena",
     toastContactOpened: "Kontakt forma otvorena",
-    greetingMorning: "Dobro jutro",
-    greetingAfternoon: "Dobar dan",
-    greetingEvening: "Dobra večer",
-    greetingNight: "Laku noć",
     toastLinkCopied: "Link stranice kopiran",
     toastShareOpened: "Otvoreno dijeljenje",
     toastShareFailed: "Dijeljenje nije uspjelo",
@@ -62,15 +73,42 @@ const translations = {
     ariaThemeToDark: "Prebaci na tamnu temu",
     toastThemeLight: "Uključena svijetla tema",
     toastThemeDark: "Uključena tamna tema",
-    futureCards: []
+    futureCards: [
+      {
+        icons: ["dotnetcore"],
+        title: "Full-stack .NET razvoj",
+        text: "Razvoj cjelovitih web i poslovnih aplikacija na .NET i .NET Framework platformama — od ASP.NET Core backenda, API-ja i podataka do korisničkog sučelja i vanjskih integracija.",
+        skills: ["C#", "ASP.NET Core", "REST APIs", "SQL"]
+      },
+      {
+        icons: ["java", "angular"],
+        title: "Java i Angular full-stack",
+        text: "Izrada Java backend servisa i Angular frontenda, razvoj i korištenje REST API-ja te povezivanje aplikacija s drugim sustavima i servisima.",
+        skills: ["Java", "Angular", "Node.js", "API integracije"]
+      },
+      {
+        icons: ["kotlin", "android", "flutter"],
+        title: "Mobilni razvoj i UI",
+        text: "Razvoj Android aplikacija u Kotlinu i Jetpack Composeu te višeplatformskih mobilnih aplikacija pomoću Fluttera.",
+        skills: ["Kotlin", "Jetpack Compose", "Flutter"]
+      },
+      {
+        icons: ["python", "cplusplus"],
+        title: "Python, AI i interaktivne tehnologije",
+        text: "Primjena Pythona u programiranju, automatizaciji i istraživanju AI/ML rješenja, uz iskustvo s C++ i interaktivnom web grafikom.",
+        skills: ["Python", "AI/ML", "C++", "WebGL"]
+      }
+    ]
   },
   en: {
-    eyebrow: "About me",
+    eyebrow: "Aspiring Software Developer",
     title: 'Hi, my name is <span class="gradient-text">Ivan Beusan</span>',
-    intro: "Welcome to my website. For now it is a simple page for my contact information, but it leaves room for future expansion and new content.",
+    intro: "I completed the graduate study programme in Information and Software Engineering (IPI) at the Faculty of Organization and Informatics. I take an engineering approach to development — from analysing a problem and designing a solution to implementation, testing and maintenance. I work on full-stack, backend and mobile solutions, building APIs and connecting systems through integrations with external services.",
     linksTitle: "My links:",
-    futureTitle: "Space for expansion",
-    footerNote: "The page is organized so you can later add new links, sections, texts and extra features without heavily restructuring the code.",
+    futureTitle: "Areas of expertise and technologies",
+    footerNote: "Technologies and tools I use to build backend, web and mobile solutions.",
+    workStyleTitle: "Engineering approach: ",
+    workStyleSkills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"],
     contactButton: "Contact",
     animOn: "Turn animation off",
     animOff: "Turn animation on",
@@ -85,21 +123,19 @@ const translations = {
     sendSuccess: "Your message was sent successfully.",
     sendError: "The message could not be sent. Please try again.",
     sendNetworkError: "Could not reach the service. Check your network connection and try again.",
-    pageTitle: "Ivan Beusan | Personal Website",
+    pageTitle: "Ivan Beusan | Aspiring Software Developer",
     ariaLangToggle: "Change language",
     ariaAnimToggleOn: "Turn background animation off",
     ariaAnimToggleOff: "Turn background animation on",
     ariaContactOpen: "Open contact form",
     ariaContactClose: "Close contact form",
+    ariaLocalTime: "Current local time in Zagreb",
+    ariaTechnologies: "Technologies used",
     toastLanguageHr: "Language changed to Croatian",
     toastLanguageEn: "Language changed to English",
     toastAnimationOn: "Animation turned on",
     toastAnimationOff: "Animation turned off",
     toastContactOpened: "Contact form opened",
-    greetingMorning: "Good morning",
-    greetingAfternoon: "Good afternoon",
-    greetingEvening: "Good evening",
-    greetingNight: "Good night",
     toastLinkCopied: "Page link copied",
     toastShareOpened: "Share opened",
     toastShareFailed: "Sharing failed",
@@ -109,7 +145,32 @@ const translations = {
     ariaThemeToDark: "Switch to dark mode",
     toastThemeLight: "Light mode enabled",
     toastThemeDark: "Dark mode enabled",
-    futureCards: []
+    futureCards: [
+      {
+        icons: ["dotnetcore"],
+        title: "Full-stack .NET development",
+        text: "Building complete web and business applications on .NET and .NET Framework — from ASP.NET Core backends, APIs and data to user interfaces and external integrations.",
+        skills: ["C#", "ASP.NET Core", "REST APIs", "SQL"]
+      },
+      {
+        icons: ["java", "angular"],
+        title: "Java and Angular full-stack",
+        text: "Building Java backend services and Angular frontends, developing and consuming REST APIs, and connecting applications with other systems and services.",
+        skills: ["Java", "Angular", "Node.js", "API integrations"]
+      },
+      {
+        icons: ["kotlin", "android", "flutter"],
+        title: "Mobile development and UI",
+        text: "Developing Android applications with Kotlin and Jetpack Compose, as well as cross-platform mobile applications with Flutter.",
+        skills: ["Kotlin", "Jetpack Compose", "Flutter"]
+      },
+      {
+        icons: ["python", "cplusplus"],
+        title: "Python, AI and interactive technologies",
+        text: "Using Python for programming, automation and exploring AI/ML solutions, with additional experience in C++ and interactive web graphics.",
+        skills: ["Python", "AI/ML", "C++", "WebGL"]
+      }
+    ]
   }
 };
 
@@ -118,8 +179,24 @@ const translations = {
   3) OSNOVNO STANJE
   ============================================================
 */
+function getStoredPreference(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+}
+
+function savePreference(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch {
+    // The current session still works when persistent storage is unavailable.
+  }
+}
+
 function getInitialLanguage() {
-  const savedLang = localStorage.getItem("siteLanguage");
+  const savedLang = getStoredPreference("siteLanguage");
 
   if (savedLang === "hr" || savedLang === "en") {
     return savedLang;
@@ -137,7 +214,7 @@ function getInitialLanguage() {
 let currentLang = getInitialLanguage();
 
 function getInitialTheme() {
-  const savedTheme = localStorage.getItem("themePreference");
+  const savedTheme = getStoredPreference("themePreference");
 
   if (savedTheme === "light" || savedTheme === "dark") {
     return savedTheme;
@@ -150,8 +227,11 @@ let currentTheme = getInitialTheme();
 
 function applyTheme(theme) {
   currentTheme = theme;
+  document.documentElement.classList.toggle("theme-light", theme === "light");
   document.body.classList.toggle("theme-light", theme === "light");
   document.documentElement.setAttribute("data-bs-theme", theme);
+  document.querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", theme === "light" ? "#edf3f9" : "#07111f");
 }
 
 applyTheme(currentTheme);
@@ -164,11 +244,15 @@ const futureTitle = document.getElementById("futureTitle");
 const footerNote = document.getElementById("footerNote");
 const cloudLinks = document.getElementById("cloudLinks");
 const futureGrid = document.getElementById("futureGrid");
+const workStyleTitle = document.getElementById("workStyleTitle");
+const workStyleSkills = document.getElementById("workStyleSkills");
 
 const langToggleBtn = document.getElementById("langToggleBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
 const animToggleBtn = document.getElementById("animToggleBtn");
 const contactOpenBtn = document.getElementById("contactOpenBtn");
+const themeToggleText = document.getElementById("themeToggleText");
+const animToggleText = document.getElementById("animToggleText");
 
 const contactModal = document.getElementById("contactModal");
 const contactForm = document.getElementById("contactForm");
@@ -185,6 +269,8 @@ const labelMessage = document.getElementById("labelMessage");
 const contactNote = document.getElementById("contactNote");
 
 const contactName = document.getElementById("contactName");
+const timeWidget = document.getElementById("timeWidget");
+const localTime = document.getElementById("localTime");
 
 let titleTypingTimeout;
 let scrollDepthTracked = new Set();
@@ -316,7 +402,7 @@ function renderLinks() {
   cloudLinks.innerHTML = "";
 
   socialLinks.forEach(link => {
-    const a = document.createElement("a");
+    const a = document.createElement(link.action === "contact" ? "button" : "a");
     a.className = "cloud-link btn rounded-pill d-inline-flex align-items-center gap-2";
 
     const label = currentLang === "hr"
@@ -330,12 +416,11 @@ function renderLinks() {
     `;
 
     if (link.action === "contact") {
-      a.href = "#";
+      a.type = "button";
       a.dataset.umamiEvent = "contact_modal_open";
       a.dataset.umamiEventValue = "header_action";
       a.innerHTML = `${iconHtml}<span>${label}</span>`;
       a.addEventListener("click", (e) => {
-        e.preventDefault();
         trackUmamiEvent("contact_modal_open", { source: "header_action", language: currentLang });
         openContactModal();
         showToast(translations[currentLang].toastContactOpened);
@@ -379,12 +464,38 @@ function renderFutureCards() {
   futureGrid.innerHTML = "";
   translations[currentLang].futureCards.forEach(card => {
     const div = document.createElement("div");
-    div.className = "future-card col-12 col-lg-4";
+    div.className = "col-12 col-md-6";
+    const skillTags = card.skills
+      .map(skill => `<span class="skill-pill">${skill}</span>`)
+      .join("");
+    const technologyIcons = card.icons
+      .map(icon => `<img src="${technologyIconFiles[icon]}" alt="" width="34" height="34" loading="lazy">`)
+      .join("");
+
     div.innerHTML = `
-      <h3>${card.title}</h3>
-      <p>${card.text}</p>
+      <article class="expertise-card h-100">
+        <div class="expertise-card-heading">
+          <span class="expertise-icons" aria-hidden="true">${technologyIcons}</span>
+          <h3>${card.title}</h3>
+        </div>
+        <p>${card.text}</p>
+        <div class="d-flex flex-wrap gap-2 mt-auto" aria-label="${translations[currentLang].ariaTechnologies}">
+          ${skillTags}
+        </div>
+      </article>
     `;
     futureGrid.appendChild(div);
+  });
+}
+
+function renderWorkStyleSkills() {
+  workStyleSkills.innerHTML = "";
+
+  translations[currentLang].workStyleSkills.forEach(skill => {
+    const tag = document.createElement("span");
+    tag.className = "skill-pill skill-pill-secondary";
+    tag.textContent = skill;
+    workStyleSkills.appendChild(tag);
   });
 }
 
@@ -396,6 +507,11 @@ function stripHtml(html) {
 
 function typeHeroTitle(finalHtml) {
   clearTimeout(titleTypingTimeout);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroTitle.innerHTML = finalHtml;
+    return;
+  }
 
   const plainText = stripHtml(finalHtml);
   const titleTemplate = document.createElement("div");
@@ -435,19 +551,10 @@ function typeHeroTitle(finalHtml) {
   step();
 }
 
-function getGreetingText() {
-  const hour = new Date().getHours();
-  const t = translations[currentLang];
-
-  if (hour < 12) return t.greetingMorning;
-  if (hour < 18) return t.greetingAfternoon;
-  return t.greetingEvening;
-}
-
 function renderLanguage(animateTitle = false) {
   const t = translations[currentLang];
 
-  eyebrowText.textContent = getGreetingText();
+  eyebrowText.textContent = t.eyebrow;
 
   if (animateTitle) {
     typeHeroTitle(t.title);
@@ -459,11 +566,12 @@ function renderLanguage(animateTitle = false) {
   linksTitle.textContent = t.linksTitle;
   futureTitle.textContent = t.futureTitle;
   footerNote.textContent = t.footerNote;
+  workStyleTitle.textContent = t.workStyleTitle;
 
   contactOpenBtn.textContent = t.contactButton;
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
-  themeToggleBtn.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
-  animToggleBtn.textContent = animationEnabled ? t.animOn : t.animOff;
+  themeToggleText.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
+  animToggleText.textContent = animationEnabled ? t.animOn : t.animOff;
 
   langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
   themeToggleBtn.setAttribute(
@@ -476,6 +584,9 @@ function renderLanguage(animateTitle = false) {
   );
   contactOpenBtn.setAttribute("aria-label", t.ariaContactOpen);
   contactCloseBtn.setAttribute("aria-label", t.ariaContactClose);
+  themeToggleBtn.setAttribute("aria-pressed", String(currentTheme === "light"));
+  animToggleBtn.setAttribute("aria-pressed", String(animationEnabled));
+  timeWidget.setAttribute("aria-label", t.ariaLocalTime);
 
   contactModalTitle.textContent = t.contactTitle;
   labelName.textContent = t.labelName;
@@ -487,13 +598,14 @@ function renderLanguage(animateTitle = false) {
 
   renderLinks();
   renderFutureCards();
+  renderWorkStyleSkills();
   document.documentElement.lang = currentLang;
   document.title = t.pageTitle;
 }
 
 langToggleBtn.addEventListener("click", () => {
   currentLang = currentLang === "hr" ? "en" : "hr";
-  localStorage.setItem("siteLanguage", currentLang);
+  savePreference("siteLanguage", currentLang);
   renderLanguage(true);
   trackUmamiEvent("language_toggle", { language: currentLang });
 
@@ -504,7 +616,7 @@ langToggleBtn.addEventListener("click", () => {
 themeToggleBtn.addEventListener("click", () => {
   const nextTheme = currentTheme === "dark" ? "light" : "dark";
   applyTheme(nextTheme);
-  localStorage.setItem("themePreference", nextTheme);
+  savePreference("themePreference", nextTheme);
   renderLanguage(false);
   trackUmamiEvent("theme_toggle", { theme: nextTheme, language: currentLang });
 
@@ -514,8 +626,13 @@ themeToggleBtn.addEventListener("click", () => {
 
 animToggleBtn.addEventListener("click", () => {
   animationEnabled = !animationEnabled;
-  localStorage.setItem("animationEnabled", String(animationEnabled));
+  savePreference("animationEnabled", String(animationEnabled));
   document.body.classList.toggle("anim-off", !animationEnabled);
+  if (animationEnabled) {
+    startAnimation();
+  } else {
+    stopAnimation();
+  }
   renderLanguage(false);
   trackUmamiEvent("animation_toggle", { enabled: animationEnabled, language: currentLang });
 
@@ -580,6 +697,24 @@ if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
+function updateLocalTime() {
+  const now = new Date();
+  const locale = currentLang === "hr" ? "hr-HR" : "en-GB";
+  const formatter = new Intl.DateTimeFormat(locale, {
+    timeZone: "Europe/Zagreb",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: false
+  });
+
+  localTime.textContent = formatter.format(now);
+  localTime.dateTime = now.toISOString();
+}
+
+updateLocalTime();
+setInterval(updateLocalTime, 1000);
+
 const isMobileDevice = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
 
 document.querySelectorAll("a[target='_blank']").forEach(link => {
@@ -611,7 +746,11 @@ const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
 const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
 
 function getInitialAnimationState() {
-  const savedAnimation = localStorage.getItem("animationEnabled");
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return false;
+  }
+
+  const savedAnimation = getStoredPreference("animationEnabled");
 
   if (savedAnimation === "true") return true;
   if (savedAnimation === "false") return false;
@@ -636,9 +775,16 @@ canvas.style.height = `${height}px`;
 ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
 
 let pageVisible = true;
+let animationFrameId = null;
 
 document.addEventListener("visibilitychange", () => {
   pageVisible = !document.hidden;
+
+  if (pageVisible) {
+    startAnimation();
+  } else {
+    stopAnimation();
+  }
 });
 
 const mouse = {
@@ -742,26 +888,37 @@ function drawConnections() {
 }
 
 function animate() {
-  if (!pageVisible) {
-    requestAnimationFrame(animate);
+  if (!pageVisible || !animationEnabled) {
+    animationFrameId = null;
     return;
   }
 
-  if (animationEnabled) {
-    ctx.clearRect(0, 0, width, height);
+  ctx.clearRect(0, 0, width, height);
 
-    for (const p of particles) {
-      p.update();
-    }
-
-    if (!isMobile) {
-      drawConnections();
-    }
-  } else {
-    ctx.clearRect(0, 0, width, height);
+  for (const p of particles) {
+    p.update();
   }
 
-  requestAnimationFrame(animate);
+  if (!isMobile) {
+    drawConnections();
+  }
+
+  animationFrameId = requestAnimationFrame(animate);
+}
+
+function startAnimation() {
+  if (animationEnabled && pageVisible && animationFrameId === null) {
+    animationFrameId = requestAnimationFrame(animate);
+  }
+}
+
+function stopAnimation() {
+  if (animationFrameId !== null) {
+    cancelAnimationFrame(animationFrameId);
+    animationFrameId = null;
+  }
+
+  ctx.clearRect(0, 0, width, height);
 }
 
 window.addEventListener("resize", () => {
@@ -803,4 +960,4 @@ trackUmamiEvent("page_engagement", {
 trackScrollDepth();
 document.documentElement.classList.remove("language-loading");
 initParticles();
-animate();
+startAnimation();
