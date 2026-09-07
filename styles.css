@@ -28,6 +28,26 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+body::after {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 1100;
+  height: .2rem;
+  background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
+  content: "";
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: scroll-progress auto linear both;
+  animation-timeline: scroll(root);
+}
+
+@keyframes scroll-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* Shared standalone pages (recovery and local setup). */
 *,
 *::before,
@@ -595,11 +615,6 @@ h1 {
     flex: 1 1 calc(50% - .75rem);
     justify-content: center;
     padding-inline: .8rem;
-  }
-
-  .time-widget {
-    position: static;
-    margin: 0 auto 1rem;
   }
 }
 
