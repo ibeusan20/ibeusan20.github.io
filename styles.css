@@ -418,6 +418,17 @@ h1 {
   line-height: 1.6;
 }
 
+.expertise-panel {
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: 1.75rem;
+  color: var(--text-main);
+  background: var(--surface);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(1.15rem);
+  -webkit-backdrop-filter: blur(1.15rem);
+}
+
 .skill-pill {
   display: inline-flex;
   align-items: center;
