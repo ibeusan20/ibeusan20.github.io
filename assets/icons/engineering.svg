@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Software engineering">
+  <defs>
+    <linearGradient id="engineering-gradient" x1="7" y1="8" x2="41" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#7dd3fc"/>
+      <stop offset="1" stop-color="#e8ad67"/>
+    </linearGradient>
+  </defs>
+  <path d="m18 14-9 10 9 10M30 14l9 10-9 10" fill="none" stroke="url(#engineering-gradient)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m27 9-6 30" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="37" cy="37" r="8" fill="#07111f" stroke="#e8ad67" stroke-width="2.5"/>
+  <path d="m33.5 37 2.3 2.3 4.7-5" fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

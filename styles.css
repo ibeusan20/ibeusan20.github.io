@@ -212,7 +212,7 @@ canvas {
 
 main.container {
   z-index: 1;
-  padding-top: 7rem !important;
+  padding-top: 5.25rem !important;
   padding-bottom: 2rem !important;
 }
 
@@ -243,6 +243,7 @@ main.container {
 .hero-card .card-body {
   position: relative;
   z-index: 1;
+  padding: clamp(1.5rem, 3vw, 2.5rem) !important;
 }
 
 @keyframes hero-in {
@@ -282,8 +283,8 @@ h1 {
 .intro {
   max-width: none;
   color: var(--text-muted);
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  line-height: 1.7;
+  font-size: clamp(.95rem, 1.5vw, 1.05rem);
+  line-height: 1.6;
 }
 
 .links-title {
@@ -413,11 +414,6 @@ h1 {
 .skill-pill-secondary {
   border-color: var(--line);
   background: rgb(255 255 255 / 6%);
-}
-
-.work-style h3 {
-  color: var(--text-muted);
-  letter-spacing: .08em;
 }
 
 .noscript-note {
@@ -560,7 +556,7 @@ h1 {
 
 @media (max-width: 575.98px) {
   main.container {
-    padding-top: 6.5rem !important;
+    padding-top: 5.25rem !important;
   }
 
   .site-controls {
@@ -591,8 +587,8 @@ h1 {
     border-radius: 1.25rem;
   }
 
-  h1 {
-    font-size: clamp(2.5rem, 13vw, 3.6rem) !important;
+  .hero-card h1 {
+    font-size: clamp(2.25rem, 11vw, 3.15rem) !important;
   }
 
   .cloud-link {

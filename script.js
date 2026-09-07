@@ -21,7 +21,8 @@ const technologyIconFiles = {
   python: "assets/icons/python-original.svg",
   cplusplus: "assets/icons/cplusplus-original.svg",
   security: "assets/icons/security.svg",
-  biometrics: "assets/icons/biometrics.svg"
+  biometrics: "assets/icons/biometrics.svg",
+  engineering: "assets/icons/engineering.svg"
 };
 
 /*
@@ -37,8 +38,6 @@ const translations = {
     linksTitle: "Moji linkovi:",
     futureTitle: "Područja rada i tehnologije",
     footerNote: "Tehnologije i alati koje koristim za izradu backend, web, mobilnih i specijaliziranih rješenja.",
-    workStyleTitle: "Inženjerski pristup: ",
-    workStyleSkills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"],
     contactButton: "Kontakt",
     animOn: "Ugasi animaciju",
     animOff: "Upali animaciju",
@@ -109,6 +108,12 @@ const translations = {
         title: "Sigurnost i biometrija",
         text: "Rad sa sigurnosnim i biometrijskim funkcionalnostima, uključujući autentikaciju, kriptografske koncepte, prepoznavanje lica te QR/bar-kod identifikaciju.",
         skills: ["Sigurnost aplikacija", "Kriptografija", "Autentikacija", "Biometrija", "Prepoznavanje lica"]
+      },
+      {
+        icons: ["engineering"],
+        title: "Softversko inženjerstvo i kvaliteta",
+        text: "Strukturiran pristup razvoju — od analize i objektno orijentiranog dizajna do verzioniranja, testiranja, timske isporuke i održavanja.",
+        skills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"]
       }
     ]
   },
@@ -119,8 +124,6 @@ const translations = {
     linksTitle: "My links:",
     futureTitle: "Areas of expertise and technologies",
     footerNote: "Technologies and tools I use to build backend, web, mobile and specialised solutions.",
-    workStyleTitle: "Engineering approach: ",
-    workStyleSkills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"],
     contactButton: "Contact",
     animOn: "Turn animation off",
     animOff: "Turn animation on",
@@ -191,6 +194,12 @@ const translations = {
         title: "Security and biometrics",
         text: "Working with security and biometric features, including authentication, cryptographic concepts, facial recognition and QR/barcode identification.",
         skills: ["Application Security", "Cryptography", "Authentication", "Biometrics", "Facial Recognition"]
+      },
+      {
+        icons: ["engineering"],
+        title: "Software engineering and quality",
+        text: "A structured approach to development — from analysis and object-oriented design to version control, testing, team delivery and maintenance.",
+        skills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"]
       }
     ]
   }
@@ -266,8 +275,6 @@ const futureTitle = document.getElementById("futureTitle");
 const footerNote = document.getElementById("footerNote");
 const cloudLinks = document.getElementById("cloudLinks");
 const futureGrid = document.getElementById("futureGrid");
-const workStyleTitle = document.getElementById("workStyleTitle");
-const workStyleSkills = document.getElementById("workStyleSkills");
 
 const langToggleBtn = document.getElementById("langToggleBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
@@ -513,17 +520,6 @@ function renderFutureCards() {
   });
 }
 
-function renderWorkStyleSkills() {
-  workStyleSkills.innerHTML = "";
-
-  translations[currentLang].workStyleSkills.forEach(skill => {
-    const tag = document.createElement("span");
-    tag.className = "skill-pill skill-pill-secondary";
-    tag.textContent = skill;
-    workStyleSkills.appendChild(tag);
-  });
-}
-
 function stripHtml(html) {
   const div = document.createElement("div");
   div.innerHTML = html;
@@ -600,7 +596,6 @@ function renderLanguage(animateTitle = false) {
   linksTitle.textContent = t.linksTitle;
   futureTitle.textContent = t.futureTitle;
   footerNote.textContent = t.footerNote;
-  workStyleTitle.textContent = t.workStyleTitle;
 
   contactOpenBtn.textContent = t.contactButton;
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
@@ -632,7 +627,6 @@ function renderLanguage(animateTitle = false) {
 
   renderLinks();
   renderFutureCards();
-  renderWorkStyleSkills();
   document.documentElement.lang = currentLang;
   document.title = t.pageTitle;
 }
