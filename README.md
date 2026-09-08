@@ -7,6 +7,9 @@ Statična osobna stranica za GitHub Pages. Projekt namjerno nema build korak ni 
 - `index.html` je struktura stranice, SEO metadata, Bootstrap uključivanje i HTML forma.
 - `site.config.js` sadrži uredive linkove, putanje ikona, localStorage ključeve i parametre animacije.
 - `script.js` sadrži prijevode, renderiranje i interakcije stranice.
+- `site.animation.js` sadrži izolirani canvas kontroler: čestice, resize, pointer/touch i visibility lifecycle.
+- `site.analytics.js` sadrži analitiku i praćenje angažmana.
+- `site.storage.js` sadrži siguran pristup localStorageu.
 - `styles.css` sadrži dizajn, responsive pravila i zajedničke stilove za glavnu i recovery stranicu.
 - `assets/icons/` sadrži SVG ikone tehnologija koje se koriste u karticama.
 - `recovery/index.html` je izolirana pomoćna stranica i nije dio javnog sadržaja početne stranice.

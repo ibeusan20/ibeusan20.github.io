@@ -608,223 +608,32 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-/*
-  ============================================================
-  4) BACKGROUND ANIMATION
-  ============================================================
-*/
-const canvas = document.getElementById("bgCanvas");
-const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
-
 const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+const animationController = createBackgroundAnimation(
+  document.getElementById("bgCanvas"),
+  animationConfig
+);
 
 function getInitialAnimationState() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     return false;
   }
 
-  const savedAnimation = getStoredPreference(storageKeys.animation);
-
-  if (savedAnimation === "true") return true;
-  if (savedAnimation === "false") return false;
-
-  return false;
+  return getStoredPreference(storageKeys.animation) === "true";
 }
 
 let animationEnabled = getInitialAnimationState();
-document.body.classList.toggle("anim-off", !animationEnabled);
-
-const pixelRatio = isMobile
-  ? 1
-  : Math.min(window.devicePixelRatio || 1, 1.5);
-
-let width = window.innerWidth;
-let height = window.innerHeight;
-
-canvas.width = Math.floor(width * pixelRatio);
-canvas.height = Math.floor(height * pixelRatio);
-canvas.style.width = `${width}px`;
-canvas.style.height = `${height}px`;
-ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-let pageVisible = true;
-let animationFrameId = null;
-
-document.addEventListener("visibilitychange", () => {
-  pageVisible = !document.hidden;
-
-  if (pageVisible) {
-    startAnimation();
-  } else {
-    stopAnimation();
-  }
-});
-
-const mouse = {
-  x: width / 2,
-  y: height / 2,
-  radius: isMobile ? 70 : 135
-};
-
-class Particle {
-  constructor() {
-    this.reset();
-  }
-
-  reset() {
-    this.x = Math.random() * width;
-    this.y = Math.random() * height;
-    this.baseX = this.x;
-    this.baseY = this.y;
-    this.size = Math.random() * 4 + 1.5;
-    this.speedX = (Math.random() - 0.5) * 0.45;
-    this.speedY = (Math.random() - 0.5) * 0.45;
-    this.alpha = Math.random() * 0.45 + 0.18;
-    this.color = Math.random() > 0.3
-      ? `rgba(125,211,252,${this.alpha})`
-      : `rgba(232,173,103,${this.alpha * 0.65})`;
-  }
-
-  draw() {
-    ctx.beginPath();
-    ctx.fillStyle = this.color;
-
-    if (!isMobile) {
-      ctx.shadowBlur = 18;
-      ctx.shadowColor = this.color;
-    } else {
-      ctx.shadowBlur = 0;
-    }
-
-    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  update() {
-    const dx = mouse.x - this.x;
-    const dy = mouse.y - this.y;
-    const distance = Math.sqrt(dx * dx + dy * dy);
-
-    if (distance < mouse.radius) {
-      const force = (mouse.radius - distance) / mouse.radius;
-      const angle = Math.atan2(dy, dx);
-      const pushStrength = isMobile ? 1.4 : 3.6;
-
-      this.x -= Math.cos(angle) * force * pushStrength;
-      this.y -= Math.sin(angle) * force * pushStrength;
-    } else {
-      this.x += this.speedX;
-      this.y += this.speedY;
-
-      this.x += (this.baseX - this.x) * 0.006;
-      this.y += (this.baseY - this.y) * 0.006;
-    }
-
-    if (this.x < -50 || this.x > width + 50 || this.y < -50 || this.y > height + 50) {
-      this.reset();
-    }
-
-    this.draw();
-  }
-}
-
-let particles = [];
-
-function initParticles() {
-  particles = [];
-  const count = isMobile
-    ? animationConfig.mobileParticleCount
-    : Math.min(
-      Math.floor((width * height) / animationConfig.desktopParticleArea),
-      animationConfig.maxDesktopParticles
-    );
-  for (let i = 0; i < count; i++) {
-    particles.push(new Particle());
-  }
-}
-
-function drawConnections() {
-  for (let i = 0; i < particles.length; i++) {
-    for (let j = i + 1; j < particles.length; j++) {
-      const dx = particles[i].x - particles[j].x;
-      const dy = particles[i].y - particles[j].y;
-      const distSq = dx * dx + dy * dy;
-
-      if (distSq < 14500) {
-        const opacity = 1 - distSq / 14500;
-        ctx.strokeStyle = `rgba(255,255,255,${opacity * 0.08})`;
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(particles[i].x, particles[i].y);
-        ctx.lineTo(particles[j].x, particles[j].y);
-        ctx.stroke();
-      }
-    }
-  }
-}
-
-function animate() {
-  if (!pageVisible || !animationEnabled) {
-    animationFrameId = null;
-    return;
-  }
-
-  ctx.clearRect(0, 0, width, height);
-
-  for (const p of particles) {
-    p.update();
-  }
-
-  if (!isMobile) {
-    drawConnections();
-  }
-
-  animationFrameId = requestAnimationFrame(animate);
-}
 
 function startAnimation() {
-  if (animationEnabled && pageVisible && animationFrameId === null) {
-    animationFrameId = requestAnimationFrame(animate);
-  }
+  animationController.start();
 }
 
 function stopAnimation() {
-  if (animationFrameId !== null) {
-    cancelAnimationFrame(animationFrameId);
-    animationFrameId = null;
-  }
-
-  ctx.clearRect(0, 0, width, height);
+  animationController.stop();
 }
 
-window.addEventListener("resize", () => {
-  width = window.innerWidth;
-  height = window.innerHeight;
-
-  const nextPixelRatio = isMobile
-    ? 1
-    : Math.min(window.devicePixelRatio || 1, animationConfig.desktopPixelRatio);
-
-  canvas.width = Math.floor(width * nextPixelRatio);
-  canvas.height = Math.floor(height * nextPixelRatio);
-  canvas.style.width = `${width}px`;
-  canvas.style.height = `${height}px`;
-  ctx.setTransform(nextPixelRatio, 0, 0, nextPixelRatio, 0, 0);
-
-  initParticles();
-});
-
-window.addEventListener("mousemove", (e) => {
-  mouse.x = e.clientX;
-  mouse.y = e.clientY;
-});
-
-window.addEventListener("touchmove", (e) => {
-  if (e.touches.length > 0) {
-    mouse.x = e.touches[0].clientX;
-    mouse.y = e.touches[0].clientY;
-  }
-}, { passive: true });
+document.body.classList.toggle("anim-off", !animationEnabled);
+animationController.setEnabled(animationEnabled);
 
 renderLanguage(true);
 trackUmamiEvent("page_engagement", {
