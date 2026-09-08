@@ -36,6 +36,7 @@ window.siteConfig = Object.freeze({
     desktopPixelRatio: 1.5,
     mobileParticleCount: 24,
     desktopParticleArea: 9500,
-    maxDesktopParticles: 90
+    maxDesktopParticles: 90,
+    typingInterval: 28
   }
 });

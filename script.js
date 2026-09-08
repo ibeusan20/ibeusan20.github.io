@@ -199,6 +199,7 @@ function stripHtml(html) {
 
 function typeHeroTitle(finalHtml) {
   clearTimeout(titleTypingTimeout);
+  heroTitle.classList.add("is-typing");
 
   const plainText = stripHtml(finalHtml);
   const titleTemplate = document.createElement("div");
@@ -210,28 +211,32 @@ function typeHeroTitle(finalHtml) {
 
   heroTitle.innerHTML = `<span id="typingText"></span><span class="typing-cursor">|</span>`;
   const typingText = document.getElementById("typingText");
+  const beforeHighlight = document.createTextNode("");
+  const highlightedTextNode = document.createElement("span");
+  highlightedTextNode.className = "gradient-text";
+  const afterHighlight = document.createTextNode("");
+  typingText.replaceChildren(beforeHighlight, highlightedTextNode, afterHighlight);
 
   function step() {
     const visibleText = plainText.slice(0, index);
-    typingText.textContent = "";
 
     if (highlightStart >= 0 && visibleText.length > highlightStart) {
-      typingText.append(visibleText.slice(0, highlightStart));
-      const highlightedSpan = document.createElement("span");
-      highlightedSpan.className = "gradient-text";
-      highlightedSpan.textContent = visibleText.slice(highlightStart, highlightEnd);
-      typingText.append(highlightedSpan);
-      typingText.append(visibleText.slice(highlightEnd));
+      beforeHighlight.data = visibleText.slice(0, highlightStart);
+      highlightedTextNode.textContent = visibleText.slice(highlightStart, highlightEnd);
+      afterHighlight.data = visibleText.slice(highlightEnd);
     } else {
-      typingText.textContent = visibleText;
+      beforeHighlight.data = visibleText;
+      highlightedTextNode.textContent = "";
+      afterHighlight.data = "";
     }
 
     index++;
 
     if (index <= plainText.length) {
-      titleTypingTimeout = setTimeout(step, 68);
+      titleTypingTimeout = setTimeout(step, animationConfig.typingInterval);
     } else {
       heroTitle.innerHTML = finalHtml;
+      document.documentElement.classList.remove("language-loading");
     }
   }
 
@@ -255,6 +260,7 @@ function renderLanguage(animateTitle = false) {
   if (animateTitle) {
     typeHeroTitle(t.title);
   } else {
+    heroTitle.classList.remove("is-typing");
     heroTitle.innerHTML = t.title;
   }
 
@@ -322,11 +328,7 @@ animToggleBtn.addEventListener("click", () => {
   animationEnabled = !animationEnabled;
   savePreference(storageKeys.animation, String(animationEnabled));
   document.body.classList.toggle("anim-off", !animationEnabled);
-  if (animationEnabled) {
-    startAnimation();
-  } else {
-    stopAnimation();
-  }
+  animationController.setEnabled(animationEnabled);
   renderLanguage(false);
   trackUmamiEvent("animation_toggle", { enabled: animationEnabled, language: currentLang });
 

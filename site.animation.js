@@ -111,6 +111,9 @@ function createBackgroundAnimation(canvas, config) {
 
   function start() {
     if (enabled && visible && animationFrameId === null) {
+      if (particles.length === 0) {
+        initParticles();
+      }
       animationFrameId = requestAnimationFrame(animate);
     }
   }
@@ -133,7 +136,11 @@ function createBackgroundAnimation(canvas, config) {
     canvas.style.width = `${width}px`;
     canvas.style.height = `${height}px`;
     ctx.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-    initParticles();
+    if (enabled) {
+      initParticles();
+    } else {
+      particles = [];
+    }
   }
 
   resize();

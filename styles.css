@@ -149,9 +149,19 @@ body::after {
   line-height: 1.6;
 }
 
+.language-loading .expertise-panel,
 .language-loading .site-controls,
-.language-loading .hero-card {
+.language-loading .site-footer,
+.language-loading .time-widget {
   visibility: hidden;
+}
+
+.language-loading #heroTitle {
+  visibility: hidden;
+}
+
+.language-loading #heroTitle.is-typing {
+  visibility: visible;
 }
 
 body.anim-off canvas,
@@ -433,6 +443,7 @@ h1 {
   box-shadow: var(--panel-shadow);
   backdrop-filter: blur(1.15rem);
   -webkit-backdrop-filter: blur(1.15rem);
+  animation: hero-in 650ms var(--smooth) both;
 }
 
 .skill-pill {
