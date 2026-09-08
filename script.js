@@ -441,6 +441,15 @@ function getInitialAnimationState() {
   return getStoredPreference(storageKeys.animation) === "true";
 }
 
+function getInitialAnimationState() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    return false;
+  }
+/////////////////////////////////////////////////////////////////////////////////// animacija
+  const savedState = getStoredPreference(storageKeys.animation);
+  return savedState === null ? true : savedState === "true";
+}
+
 let animationEnabled = getInitialAnimationState();
 
 function startAnimation() {
