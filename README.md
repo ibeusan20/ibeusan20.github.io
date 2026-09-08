@@ -10,12 +10,13 @@ Statična osobna stranica za GitHub Pages. Projekt namjerno nema build korak ni 
 - `site.icons.js` sadrži registry putanja SVG ikona za akcijske linkove.
 - `script.js` sadrži renderiranje i interakcije stranice.
 - `site.animation.js` sadrži izolirani canvas kontroler: čestice, resize, pointer/touch i visibility lifecycle.
-- `site.analytics.js` sadrži analitiku i praćenje angažmana.
+- `site.analytics.js` učitava GoatCounter i Umami tek nakon privole te sadrži minimalno praćenje angažmana.
+- `site.privacy.js` upravlja stanjem `granted`/`denied`, istekom privole i postavkama privatnosti.
 - `site.storage.js` sadrži siguran pristup localStorageu.
 - `styles.css` sadrži dizajn, responsive pravila i zajedničke stilove za glavnu i recovery stranicu.
 - `assets/icons/` sadrži SVG ikone tehnologija koje se koriste u karticama.
 
-Skripte se učitavaju ovim redom: `site.config.js` i `site.content.js` daju podatke, `site.icons.js`, `site.storage.js`, `site.analytics.js` i `site.animation.js` daju pomoćne servise, a `script.js` povezuje sve s DOM-om. Novi modul treba imati jednu odgovornost i mali javni API; ne dodavati novu globalnu logiku u `script.js` ako pripada postojećem modulu.
+Skripte se učitavaju ovim redom: `site.config.js` i `site.content.js` daju podatke, `site.icons.js`, `site.storage.js`, `site.analytics.js`, `site.privacy.js` i `site.animation.js` daju pomoćne servise, a `script.js` povezuje sve s DOM-om. Novi modul treba imati jednu odgovornost i mali javni API; ne dodavati novu globalnu logiku u `script.js` ako pripada postojećem modulu.
 
 ## Uređivanje sadržaja
 
@@ -30,8 +31,11 @@ Skripte se učitavaju ovim redom: `site.config.js` i `site.content.js` daju poda
 - Za svaku vidljivu poruku dodaj hrvatsku i englesku verziju.
 - Sadržaj iz konfiguracije renderiraj kao tekst; HTML koristi samo za namjerno definirane, lokalne predloške poput naslova hero sekcije.
 - `index.html` ima mali inline theme bootstrap prije učitavanja konfiguracijskih skripti kako bi se izbjegao flash pogrešne teme. Njegov ključ mora ostati usklađen s `site.config.js`.
+- Ako mijenjaš inline theme bootstrap ili JSON-LD u `index.html`, ažuriraj odgovarajući SHA-256 hash u meta CSP-u.
 - Ne uvoditi npm/build alat bez jasne potrebe. Ako se uvede, dokumentirati instalaciju i provjeru ovdje.
 - Ne spremati tajne, recovery fraze ni osobne podatke u javne datoteke.
+- Ne učitavati opcionalnu analitiku prije privole i ne dodavati paralelno automatsko i ručno praćenje istog događaja.
+- Ne slati vrijednosti obrazaca, identifikatore posjetitelja ni URL query/hash podatke u analitiku. Poštivati Do Not Track.
 - Nakon promjene provjeri početnu stranicu u oba jezika, obje teme, smanjenu animaciju i kontakt formu na desktopu i mobitelu.
 
 ## Lokalna provjera
@@ -50,8 +54,11 @@ node --check site.content.js
 node --check site.icons.js
 node --check site.storage.js
 node --check site.analytics.js
+node --check site.privacy.js
 node --check site.animation.js
 node --check script.js
 ```
 
 Bootstrap se učitava preko jsDelivr CDN-a, pa za razvoj nije potrebna instalacija paketa.
+Analitika je ograničena na produkcijske domene iz `site.config.js`, pa lokalna provjera ne ulazi u statistiku.
+Privola vrijedi 180 dana. Povlačenje uklanja analitičke skripte i ponovno učitava stranicu kako prethodno učitani runtime ne bi ostao aktivan.

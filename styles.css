@@ -490,6 +490,119 @@ h1 {
   color: var(--text-muted);
 }
 
+.privacy-link {
+  color: var(--text-muted);
+  text-underline-offset: .2rem;
+}
+
+.privacy-link:hover {
+  color: var(--accent);
+}
+
+.privacy-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  color: var(--text-muted);
+}
+
+.privacy-banner {
+  position: fixed;
+  left: 50%;
+  bottom: 1rem;
+  z-index: 1040;
+  display: flex;
+  width: min(calc(100% - 2rem), 58rem);
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  align-items: center;
+  gap: 1rem;
+  color: var(--text-main);
+  background: var(--surface-strong);
+  box-shadow: var(--panel-shadow);
+  backdrop-filter: blur(1rem);
+  transform: translateX(-50%);
+}
+
+.privacy-banner[hidden] {
+  display: none;
+}
+
+.modal-open .privacy-banner {
+  visibility: hidden;
+}
+
+.privacy-banner-copy {
+  flex: 1 1 22rem;
+}
+
+.privacy-banner-copy p,
+.privacy-copy p {
+  color: var(--text-muted);
+}
+
+.privacy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .5rem;
+}
+
+.privacy-choice-btn {
+  border: 1px solid var(--line);
+  color: var(--text-main);
+  background: rgb(255 255 255 / 7%);
+}
+
+.privacy-choice-btn:hover {
+  border-color: rgb(125 211 252 / 45%);
+  color: var(--text-main);
+  background: var(--surface-hover);
+}
+
+.privacy-details-btn {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: .2rem;
+}
+
+.privacy-details-btn:hover {
+  color: var(--text-main);
+}
+
+.privacy-copy h3:not(:first-child) {
+  margin-top: 1.25rem;
+}
+
+.privacy-service-title {
+  margin-top: 1rem;
+}
+
+.privacy-copy {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.privacy-copy a {
+  color: var(--accent);
+}
+
+.privacy-provider-list {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  gap: .5rem 1.25rem;
+  list-style: none;
+}
+
+.privacy-status {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-weight: 600;
+}
+
 .time-widget {
   position: fixed;
   right: 1rem;
@@ -649,6 +762,40 @@ h1 {
     flex: 1 1 calc(50% - .75rem);
     justify-content: center;
     padding-inline: .8rem;
+  }
+
+  .privacy-banner {
+    right: .75rem;
+    bottom: .75rem;
+    left: .75rem;
+    width: auto;
+    align-items: stretch;
+    flex-direction: column;
+    transform: none;
+  }
+
+  .privacy-banner-copy {
+    flex-basis: auto;
+  }
+
+  .privacy-actions {
+    justify-content: stretch;
+  }
+
+  .privacy-actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .privacy-banner .privacy-details-btn,
+  .privacy-actions #privacyCloseBtn {
+    flex-basis: 100%;
+  }
+
+  .privacy-banner #privacyRejectBtn,
+  .privacy-banner #privacyAcceptBtn,
+  .privacy-actions #privacyModalRejectBtn,
+  .privacy-actions #privacyModalAcceptBtn {
+    flex: 1 1 calc(50% - .25rem);
   }
 }
 

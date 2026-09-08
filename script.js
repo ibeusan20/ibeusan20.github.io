@@ -1,4 +1,4 @@
-const { socialLinks, technologyIconFiles, storageKeys, animation: animationConfig } = window.siteConfig;
+const { socialLinks, technologyIconFiles, storageKeys, analytics: analyticsConfig, animation: animationConfig } = window.siteConfig;
 const { translations } = window.siteContent;
 
 /*
@@ -61,10 +61,17 @@ const timeWidget = document.getElementById("timeWidget");
 const localTime = document.getElementById("localTime");
 
 let titleTypingTimeout;
-const analytics = createSiteAnalytics(() => currentLang, () => currentTheme);
+const analytics = createSiteAnalytics(analyticsConfig);
 const trackUmamiEvent = analytics.track;
 const trackScrollDepth = analytics.trackScrollDepth;
 const trackPageDuration = analytics.trackPageDuration;
+const privacy = createSitePrivacy({
+  config: { ...analyticsConfig, storageKey: storageKeys.analyticsConsent },
+  storage,
+  translations,
+  getLanguage: () => currentLang,
+  onConsentChange: analytics.setEnabled
+});
 
 function openContactModal() { bootstrap.Modal.getOrCreateInstance(contactModal).show(); }
 
@@ -83,14 +90,14 @@ async function sharePage() {
   try {
     if (navigator.share) {
       await navigator.share({ title: pageTitle, url: pageUrl });
-      trackUmamiEvent("share_page", { method: "native_share", language: currentLang });
+      trackUmamiEvent("share_page", { method: "native_share" });
       showToast(t.toastShareOpened);
       return;
     }
 
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(pageUrl);
-      trackUmamiEvent("share_page", { method: "clipboard", language: currentLang });
+      trackUmamiEvent("share_page", { method: "clipboard" });
       showToast(t.toastLinkCopied);
       return;
     }
@@ -101,10 +108,9 @@ async function sharePage() {
     tempInput.select();
     document.execCommand("copy");
     document.body.removeChild(tempInput);
-    trackUmamiEvent("share_page", { method: "fallback_copy", language: currentLang });
+    trackUmamiEvent("share_page", { method: "fallback_copy" });
     showToast(t.toastLinkCopied);
-  } catch (error) {
-    trackUmamiEvent("share_page_failed", { language: currentLang, error: String(error?.name || "unknown") });
+  } catch {
     showToast(t.toastShareFailed);
   }
 }
@@ -118,42 +124,25 @@ function renderLinks() {
     element.innerHTML = `<span class="icon-wrap"><img src="${getLinkIcon(link.icon)}" alt="" width="20" height="20"></span><span>${label}</span>`;
     if (link.action === "contact") {
       element.type = "button";
-      element.dataset.umamiEvent = "contact_modal_open";
-      element.dataset.umamiEventValue = "header_action";
       element.addEventListener("click", () => {
-        trackUmamiEvent("contact_modal_open", { source: "header_action", language: currentLang });
+        trackUmamiEvent("contact_modal_open", { source: "links" });
         openContactModal();
         showToast(translations[currentLang].toastContactOpened);
       });
     } else if (link.action === "share") {
       element.href = "#";
-      element.dataset.umamiEvent = "share_action_click";
-      element.dataset.umamiEventValue = "header_action";
       element.addEventListener("click", event => {
         event.preventDefault();
-        trackUmamiEvent("share_action_click", { language: currentLang });
         sharePage();
       });
     } else {
       element.href = link.url;
       element.target = link.url.startsWith("http") ? "_blank" : "_self";
-      element.dataset.umamiEvent = "social_link_click";
-      element.dataset.umamiEventValue = link.label || label;
       if (element.target === "_blank") element.rel = link.relMe ? "me noopener noreferrer" : "noopener noreferrer";
       element.addEventListener("click", () => {
         trackUmamiEvent("social_link_click", {
-          label: link.label || label,
-          url: link.url,
-          language: currentLang,
-          target: "_blank"
+          destination: (link.label || label).toLowerCase()
         });
-        if (element.target === "_blank") {
-          trackUmamiEvent("outbound_click", {
-            url: element.href,
-            language: currentLang,
-            device: isMobile ? "mobile" : "desktop"
-          });
-        }
       });
     }
     cloudLinks.appendChild(element);
@@ -268,6 +257,7 @@ function renderLanguage(animateTitle = false) {
   linksTitle.textContent = t.linksTitle;
   futureTitle.textContent = t.futureTitle;
   footerNote.textContent = t.footerNote;
+  privacy.renderLanguage();
 
   contactOpenBtn.textContent = t.contactButton;
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
@@ -307,7 +297,6 @@ langToggleBtn.addEventListener("click", () => {
   currentLang = currentLang === "hr" ? "en" : "hr";
   savePreference(storageKeys.language, currentLang);
   renderLanguage(true);
-  trackUmamiEvent("language_toggle", { language: currentLang });
 
   const t = translations[currentLang];
   showToast(currentLang === "hr" ? t.toastLanguageHr : t.toastLanguageEn);
@@ -318,7 +307,6 @@ themeToggleBtn.addEventListener("click", () => {
   applyTheme(nextTheme);
   savePreference(storageKeys.theme, nextTheme);
   renderLanguage(false);
-  trackUmamiEvent("theme_toggle", { theme: nextTheme, language: currentLang });
 
   const t = translations[currentLang];
   showToast(nextTheme === "light" ? t.toastThemeLight : t.toastThemeDark);
@@ -330,28 +318,20 @@ animToggleBtn.addEventListener("click", () => {
   document.body.classList.toggle("anim-off", !animationEnabled);
   animationController.setEnabled(animationEnabled);
   renderLanguage(false);
-  trackUmamiEvent("animation_toggle", { enabled: animationEnabled, language: currentLang });
 
   const t = translations[currentLang];
   showToast(animationEnabled ? t.toastAnimationOn : t.toastAnimationOff);
 });
 
 contactOpenBtn.addEventListener("click", () => {
-  trackUmamiEvent("contact_modal_open", { source: "main_button", language: currentLang });
+  trackUmamiEvent("contact_modal_open", { source: "main_button" });
   openContactModal();
   showToast(translations[currentLang].toastContactOpened);
 });
 
 contactModal.addEventListener("shown.bs.modal", () => {
   contactName.focus();
-  trackUmamiEvent("contact_form_engaged", { language: currentLang, source: "modal" });
 });
-
-contactName.addEventListener("input", () => {
-  if (contactName.value.trim().length > 0) {
-    trackUmamiEvent("contact_form_field_filled", { field: "name", language: currentLang });
-  }
-}, { passive: true });
 
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -360,8 +340,6 @@ contactForm.addEventListener("submit", async (event) => {
   sendMailBtn.textContent = translations[currentLang].sending;
 
   try {
-    trackUmamiEvent("contact_form_submit", { status: "attempt", language: currentLang });
-
     const response = await fetch(contactForm.action, {
       method: contactForm.method,
       body: new FormData(contactForm),
@@ -369,17 +347,17 @@ contactForm.addEventListener("submit", async (event) => {
     });
 
     if (!response.ok) {
-      trackUmamiEvent("contact_form_submit", { status: "error", language: currentLang });
+      trackUmamiEvent("contact_form_submit", { status: "error" });
       showToast(translations[currentLang].sendError, "error");
       return;
     }
 
-    trackUmamiEvent("contact_form_submit", { status: "success", language: currentLang });
+    trackUmamiEvent("contact_form_submit", { status: "success" });
     contactForm.reset();
     bootstrap.Modal.getOrCreateInstance(contactModal).hide();
     showToast(translations[currentLang].sendSuccess, "success");
-  } catch (error) {
-    trackUmamiEvent("contact_form_submit", { status: "network_error", language: currentLang });
+  } catch {
+    trackUmamiEvent("contact_form_submit", { status: "network_error" });
     showToast(translations[currentLang].sendNetworkError, "error");
   } finally {
     sendMailBtn.disabled = false;
@@ -412,12 +390,7 @@ updateLocalTime();
 setInterval(updateLocalTime, 1000);
 
 window.addEventListener("scroll", trackScrollDepth, { passive: true });
-window.addEventListener("beforeunload", trackPageDuration);
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden) {
-    trackPageDuration();
-  }
-});
+window.addEventListener("pagehide", trackPageDuration);
 
 const animationController = createBackgroundAnimation(
   document.getElementById("bgCanvas"),
@@ -447,12 +420,7 @@ document.body.classList.toggle("anim-off", !animationEnabled);
 animationController.setEnabled(animationEnabled);
 
 renderLanguage(true);
-trackUmamiEvent("page_engagement", {
-  language: currentLang,
-  theme: currentTheme,
-  animation: animationEnabled,
-  device: isMobile ? "mobile" : "desktop"
-});
+privacy.init();
 trackScrollDepth();
 document.documentElement.classList.remove("language-loading");
 startAnimation();

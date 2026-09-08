@@ -1,0 +1,135 @@
+function createSitePrivacy({ config, storage, translations, getLanguage, onConsentChange }) {
+  const banner = document.getElementById("privacyBanner");
+  const modalElement = document.getElementById("privacyModal");
+  const openButton = document.getElementById("privacyOpenBtn");
+  const settingsButton = document.getElementById("privacySettingsBtn");
+  const detailsButton = document.getElementById("privacyDetailsBtn");
+  const rejectButton = document.getElementById("privacyRejectBtn");
+  const acceptButton = document.getElementById("privacyAcceptBtn");
+  const modalRejectButton = document.getElementById("privacyModalRejectBtn");
+  const modalAcceptButton = document.getElementById("privacyModalAcceptBtn");
+  const closeButton = document.getElementById("privacyCloseBtn");
+  const closeIcon = document.getElementById("privacyCloseIcon");
+  const status = document.getElementById("privacyStatus");
+
+  const textElements = {
+    bannerTitle: document.getElementById("privacyBannerTitle"),
+    bannerText: document.getElementById("privacyBannerText"),
+    modalTitle: document.getElementById("privacyModalTitle"),
+    summary: document.getElementById("privacySummary"),
+    controllerTitle: document.getElementById("privacyControllerTitle"),
+    controllerText: document.getElementById("privacyControllerText"),
+    necessaryTitle: document.getElementById("privacyNecessaryTitle"),
+    necessaryText: document.getElementById("privacyNecessaryText"),
+    analyticsTitle: document.getElementById("privacyAnalyticsTitle"),
+    analyticsText: document.getElementById("privacyAnalyticsText"),
+    goatCounterTitle: document.getElementById("privacyGoatCounterTitle"),
+    goatCounterText: document.getElementById("privacyGoatCounterText"),
+    umamiTitle: document.getElementById("privacyUmamiTitle"),
+    umamiText: document.getElementById("privacyUmamiText"),
+    contactTitle: document.getElementById("privacyContactTitle"),
+    contactText: document.getElementById("privacyContactText"),
+    providersTitle: document.getElementById("privacyProvidersTitle"),
+    providersText: document.getElementById("privacyProvidersText"),
+    rightsTitle: document.getElementById("privacyRightsTitle"),
+    rightsText: document.getElementById("privacyRightsText"),
+    rightsLink: document.getElementById("privacyRightsLink")
+  };
+
+  let currentChoice = null;
+  let initialized = false;
+
+  function readChoice() {
+    const rawValue = storage.get(config.storageKey);
+    if (!rawValue) return null;
+
+    try {
+      const saved = JSON.parse(rawValue);
+      const maxAge = config.consentMaxAgeDays * 24 * 60 * 60 * 1000;
+      const isCurrentVersion = saved.version === config.consentVersion;
+      const isValidChoice = saved.choice === "granted" || saved.choice === "denied";
+      const age = Date.now() - saved.savedAt;
+      const isFresh = Number.isFinite(saved.savedAt) && age >= 0 && age < maxAge;
+
+      if (isCurrentVersion && isValidChoice && isFresh) return saved.choice;
+    } catch {
+      // Invalid consent data is treated as no decision.
+    }
+
+    storage.remove(config.storageKey);
+    return null;
+  }
+
+  function saveChoice(choice) {
+    storage.set(config.storageKey, JSON.stringify({
+      version: config.consentVersion,
+      choice,
+      savedAt: Date.now()
+    }));
+  }
+
+  function renderLanguage() {
+    const t = translations[getLanguage()].privacy;
+
+    openButton.textContent = t.open;
+    settingsButton.textContent = t.settings;
+    detailsButton.textContent = t.details;
+    rejectButton.textContent = t.reject;
+    acceptButton.textContent = t.accept;
+    modalRejectButton.textContent = t.reject;
+    modalAcceptButton.textContent = t.accept;
+    closeButton.textContent = t.close;
+    closeIcon.setAttribute("aria-label", t.close);
+
+    Object.entries(textElements).forEach(([key, element]) => {
+      element.textContent = t[key];
+    });
+
+    status.textContent = currentChoice === "granted"
+      ? t.statusGranted
+      : currentChoice === "denied"
+        ? t.statusDenied
+        : t.statusPending;
+  }
+
+  function openSettings() {
+    bootstrap.Modal.getOrCreateInstance(modalElement).show();
+  }
+
+  function choose(choice) {
+    const wasGranted = currentChoice === "granted";
+    currentChoice = choice;
+    saveChoice(choice);
+    onConsentChange(choice === "granted");
+    banner.hidden = true;
+    renderLanguage();
+    bootstrap.Modal.getOrCreateInstance(modalElement).hide();
+
+    if (wasGranted && choice === "denied") {
+      window.location.reload();
+    }
+  }
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+    currentChoice = readChoice();
+    onConsentChange(currentChoice === "granted");
+    banner.hidden = currentChoice !== null;
+    renderLanguage();
+
+    openButton.addEventListener("click", openSettings);
+    settingsButton.addEventListener("click", openSettings);
+    detailsButton.addEventListener("click", openSettings);
+    rejectButton.addEventListener("click", () => choose("denied"));
+    acceptButton.addEventListener("click", () => choose("granted"));
+    modalRejectButton.addEventListener("click", () => choose("denied"));
+    modalAcceptButton.addEventListener("click", () => choose("granted"));
+
+    if (window.location.hash === "#privacy") {
+      openSettings();
+    }
+  }
+
+  return { init, renderLanguage };
+}

@@ -29,7 +29,16 @@ window.siteConfig = Object.freeze({
   storageKeys: {
     language: "siteLanguage",
     theme: "themePreference",
-    animation: "animationEnabled"
+    animation: "animationEnabled",
+    analyticsConsent: "analyticsConsent"
+  },
+
+  analytics: {
+    allowedHosts: ["ivanbeusan.from.hr", "ibeusan20.github.io"],
+    consentVersion: 2,
+    consentMaxAgeDays: 180,
+    goatCounterEndpoint: "https://ibeusan20.goatcounter.com/count",
+    umamiWebsiteId: "aa2fbb23-b41a-4238-9a8b-187ae09af4c6"
   },
 
   animation: {

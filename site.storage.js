@@ -15,5 +15,13 @@ function createSiteStorage() {
     }
   }
 
-  return { get, set };
+  function remove(key) {
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      // The current session still works when persistent storage is unavailable.
+    }
+  }
+
+  return { get, set, remove };
 }
