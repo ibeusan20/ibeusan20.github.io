@@ -1,188 +1,12 @@
 const { socialLinks, technologyIconFiles, storageKeys, animation: animationConfig } = window.siteConfig;
+const { translations } = window.siteContent;
 
 /*
   ============================================================
-  2) HR i ENG TEXT
+  2) OSNOVNO STANJE
   ============================================================
 */
-const translations = {
-  hr: {
-    eyebrow: "Softverski developer u razvoju",
-    title: 'Bok, ja sam <span class="gradient-text">Ivan Beusan</span>',
-    intro: "Diplomirao sam na diplomskom studiju Informacijskog i programskog inženjerstva (IPI) na Fakultetu organizacije i informatike Sveučilišta u Zagrebu u Varaždinu. Razvoju softvera pristupam inženjerski — od analize problema i oblikovanja rješenja do implementacije, testiranja i održavanja. Bavim se razvojem full-stack, backend i mobilnih rješenja, izradom API-ja te integracijom sustava s vanjskim servisima.", linksTitle: "Moji linkovi:",
-    futureTitle: "Područja rada i tehnologije",
-    footerNote: "Tehnologije i alati koje koristim.",
-    contactButton: "Kontakt",
-    animOn: "Ugasi animaciju",
-    animOff: "Upali animaciju",
-    contactTitle: "Kontakt forma",
-    labelName: "Ime",
-    labelEmail: "Email",
-    labelMessage: "Poruka",
-    contactNote: "Ako mislite da servis kontakt forme ne radi, kontaktirajte me preko LinkedIn profila.",
-    cancel: "Odustani",
-    send: "Pošalji email",
-    sending: "Slanje...",
-    sendSuccess: "Poruka je uspješno poslana.",
-    sendError: "Poruku nije moguće poslati. Pokušajte ponovno.",
-    sendNetworkError: "Nema veze sa servisom. Provjerite mrežnu povezanost i pokušajte ponovno.",
-    pageTitle: "Ivan Beusan | Osobna stranica",
-    ariaLangToggle: "Promijeni jezik",
-    ariaAnimToggleOn: "Ugasi pozadinsku animaciju",
-    ariaAnimToggleOff: "Upali pozadinsku animaciju",
-    ariaContactOpen: "Otvori kontakt formu",
-    ariaContactClose: "Zatvori kontakt formu",
-    ariaLocalTime: "Trenutačno lokalno vrijeme u Zagrebu",
-    ariaTechnologies: "Korištene tehnologije",
-    toastLanguageHr: "Jezik promijenjen na hrvatski",
-    toastLanguageEn: "Language changed to English",
-    toastAnimationOn: "Animacija uključena",
-    toastAnimationOff: "Animacija isključena",
-    toastContactOpened: "Kontakt forma otvorena",
-    greetingMorning: "Dobro jutro",
-    greetingAfternoon: "Dobar dan",
-    greetingEvening: "Dobra večer",
-    toastLinkCopied: "Link stranice kopiran",
-    toastShareOpened: "Otvoreno dijeljenje",
-    toastShareFailed: "Dijeljenje nije uspjelo",
-    themeLight: "Svijetla tema",
-    themeDark: "Tamna tema",
-    ariaThemeToLight: "Prebaci na svijetlu temu",
-    ariaThemeToDark: "Prebaci na tamnu temu",
-    toastThemeLight: "Uključena svijetla tema",
-    toastThemeDark: "Uključena tamna tema",
-    futureCards: [
-      {
-        icons: ["dotnetcore", "java"],
-        title: "Backend, API-ji i podaci",
-        text: "Razvoj backend servisa i poslovne logike, izrada i integracija REST API-ja te rad s relacijskim bazama podataka.",
-        skills: [".NET / .NET Framework", "ASP.NET Core", "C#", "Java / Spring Boot", "REST APIs", "SQL"],
-        secondarySkills: ["Node.js"]
-      },
-      {
-        icons: ["angular", "javascript"],
-        title: "Frontend i interaktivni web",
-        text: "Razvoj web-sučelja i interaktivnih iskustava, uključujući grafiku i vizualizaciju algoritama.",
-        skills: ["Angular", "JavaScript", "HTML/CSS", "WebGL", "Vizualizacija algoritama"]
-      },
-      {
-        icons: ["kotlin", "android", "flutter"],
-        title: "Mobilne i povezane aplikacije",
-        text: "Razvoj nativnih i višeplatformskih mobilnih aplikacija povezanih s API-jima, bazama podataka i vanjskim servisima.",
-        skills: ["Kotlin", "Jetpack Compose", "Flutter", "Firebase / Firestore", "Retrofit"]
-      },
-      {
-        icons: ["python", "cplusplus"],
-        title: "AI, podaci i ugrađeni sustavi",
-        text: "Primjena Pythona u obradi podataka, automatizaciji i AI/ML rješenjima te C++-a u radu s mikrokontrolerima i ugrađenim sustavima.",
-        skills: ["Python", "AI/ML", "C++", "Arduino / IoT"]
-      },
-      {
-        icons: ["security", "biometrics"],
-        title: "Sigurnost i biometrija",
-        text: "Rad sa sigurnosnim i biometrijskim funkcionalnostima, uključujući autentikaciju, kriptografske koncepte, prepoznavanje lica te QR/bar-kod identifikaciju.",
-        skills: ["Sigurnost aplikacija", "Kriptografija", "Autentikacija", "Biometrija", "Prepoznavanje lica"]
-      },
-      {
-        icons: ["engineering"],
-        title: "Softversko inženjerstvo i kvaliteta",
-        text: "Strukturiran pristup razvoju — od analize i objektno orijentiranog dizajna do verzioniranja, testiranja, timske isporuke i održavanja.",
-        skills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"]
-      }
-    ]
-  },
-  en: {
-    eyebrow: "Aspiring Software Developer",
-    title: 'Hi, my name is <span class="gradient-text">Ivan Beusan</span>',
-    intro: "I hold a master's degree in Information and Software Engineering (IPI) from the University of Zagreb's Faculty of Organization and Informatics in Varaždin. I approach software development as an engineering discipline, from problem analysis and solution design through implementation, testing, and maintenance. I work across full-stack, backend, and mobile development, building APIs and integrating systems with external services.", linksTitle: "My links:",
-    futureTitle: "Development areas and technologies",
-    footerNote: "Technologies and tools I use.",
-    contactButton: "Contact",
-    animOn: "Turn animation off",
-    animOff: "Turn animation on",
-    contactTitle: "Contact form",
-    labelName: "Name",
-    labelEmail: "Email",
-    labelMessage: "Message",
-    contactNote: "If you believe the contact form is not working, please contact me through my LinkedIn profile.",
-    cancel: "Cancel",
-    send: "Send email",
-    sending: "Sending...",
-    sendSuccess: "Your message was sent successfully.",
-    sendError: "The message could not be sent. Please try again.",
-    sendNetworkError: "Could not reach the service. Check your network connection and try again.",
-    pageTitle: "Ivan Beusan | Personal website",
-    ariaLangToggle: "Change language",
-    ariaAnimToggleOn: "Turn background animation off",
-    ariaAnimToggleOff: "Turn background animation on",
-    ariaContactOpen: "Open contact form",
-    ariaContactClose: "Close contact form",
-    ariaLocalTime: "Current local time in Zagreb",
-    ariaTechnologies: "Technologies used",
-    toastLanguageHr: "Language changed to Croatian",
-    toastLanguageEn: "Language changed to English",
-    toastAnimationOn: "Animation turned on",
-    toastAnimationOff: "Animation turned off",
-    toastContactOpened: "Contact form opened",
-    greetingMorning: "Good morning",
-    greetingAfternoon: "Good afternoon",
-    greetingEvening: "Good evening",
-    toastLinkCopied: "Page link copied",
-    toastShareOpened: "Share opened",
-    toastShareFailed: "Sharing failed",
-    themeLight: "Light mode",
-    themeDark: "Dark mode",
-    ariaThemeToLight: "Switch to light mode",
-    ariaThemeToDark: "Switch to dark mode",
-    toastThemeLight: "Light mode enabled",
-    toastThemeDark: "Dark mode enabled",
-    futureCards: [
-      {
-        icons: ["dotnetcore", "java"],
-        title: "Backend, APIs and data",
-        text: "Developing backend services and business logic, building and integrating REST APIs, and working with relational databases.",
-        skills: [".NET / .NET Framework", "ASP.NET Core", "C#", "Java / Spring Boot", "REST APIs", "SQL"],
-        secondarySkills: ["Node.js"]
-      },
-      {
-        icons: ["angular", "javascript"],
-        title: "Frontend and interactive web",
-        text: "Developing web interfaces and interactive experiences, including graphics and algorithm visualisation.",
-        skills: ["Angular", "JavaScript", "HTML/CSS", "WebGL", "Algorithm visualisation"]
-      },
-      {
-        icons: ["kotlin", "android", "flutter"],
-        title: "Mobile and connected applications",
-        text: "Developing native and cross-platform mobile applications connected to APIs, databases and external services.",
-        skills: ["Kotlin", "Jetpack Compose", "Flutter", "Firebase / Firestore", "Retrofit"]
-      },
-      {
-        icons: ["python", "cplusplus"],
-        title: "AI, data and embedded systems",
-        text: "Using Python for data processing, automation and AI/ML solutions, and C++ for work with microcontrollers and embedded systems.",
-        skills: ["Python", "AI/ML", "C++", "Arduino / IoT"]
-      },
-      {
-        icons: ["security", "biometrics"],
-        title: "Security and biometrics",
-        text: "Working with security and biometric features, including authentication, cryptographic concepts, facial recognition and QR/barcode identification.",
-        skills: ["Application Security", "Cryptography", "Authentication", "Biometrics", "Facial Recognition"]
-      },
-      {
-        icons: ["engineering"],
-        title: "Software engineering and quality",
-        text: "A structured approach to development — from analysis and object-oriented design to version control, testing, team delivery and maintenance.",
-        skills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"]
-      }
-    ]
-  }
-};
-
-/*
-  ============================================================
-  3) OSNOVNO STANJE
-  ============================================================
-*/
+/* Runtime state starts here. Content lives in site.content.js. */
 const storage = createSiteStorage();
 const getStoredPreference = storage.get;
 const savePreference = storage.set;
@@ -251,16 +75,6 @@ function showToast(message, type = "") {
   bootstrap.Toast.getOrCreateInstance(toast, { delay: 2200 }).show();
 }
 
-function getLinkIcon(iconName) {
-  const icons = {
-    github: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C15.8 5 16.8 5.3 16.8 5.3c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.5 5.7.5.4.9 1.1.9 2.3v3c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .7Z"/></svg>',
-    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0a66c2"/><text x="12" y="17" text-anchor="middle" font-size="11" fill="white">in</text></svg>',
-    contact: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
-    share: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg>'
-  };
-  return icons[iconName] || "";
-}
-
 async function sharePage() {
   const pageUrl = window.location.href;
   const pageTitle = document.title;
@@ -301,7 +115,7 @@ function renderLinks() {
     const element = document.createElement(link.action === "contact" ? "button" : "a");
     const label = currentLang === "hr" ? (link.labelHr || link.label) : (link.labelEn || link.label);
     element.className = "cloud-link btn rounded-pill d-inline-flex align-items-center gap-2";
-    element.innerHTML = `<span class="icon-wrap">${getLinkIcon(link.icon)}</span><span>${label}</span>`;
+    element.innerHTML = `<span class="icon-wrap"><img src="${getLinkIcon(link.icon)}" alt="" width="20" height="20"></span><span>${label}</span>`;
     if (link.action === "contact") {
       element.type = "button";
       element.dataset.umamiEvent = "contact_modal_open";
@@ -333,6 +147,13 @@ function renderLinks() {
           language: currentLang,
           target: "_blank"
         });
+        if (element.target === "_blank") {
+          trackUmamiEvent("outbound_click", {
+            url: element.href,
+            language: currentLang,
+            device: isMobile ? "mobile" : "desktop"
+          });
+        }
       });
     }
     cloudLinks.appendChild(element);
@@ -588,18 +409,6 @@ function updateLocalTime() {
 updateLocalTime();
 setInterval(updateLocalTime, 1000);
 
-const isMobileDevice = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
-
-document.querySelectorAll("a[target='_blank']").forEach(link => {
-  link.addEventListener("click", () => {
-    trackUmamiEvent("outbound_click", {
-      url: link.href,
-      language: currentLang,
-      device: isMobileDevice ? "mobile" : "desktop"
-    });
-  }, { passive: true });
-});
-
 window.addEventListener("scroll", trackScrollDepth, { passive: true });
 window.addEventListener("beforeunload", trackPageDuration);
 document.addEventListener("visibilitychange", () => {
@@ -608,11 +417,11 @@ document.addEventListener("visibilitychange", () => {
   }
 });
 
-const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
 const animationController = createBackgroundAnimation(
   document.getElementById("bgCanvas"),
   animationConfig
 );
+const isMobile = animationController.isMobile;
 
 function getInitialAnimationState() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

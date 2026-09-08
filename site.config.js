@@ -1,6 +1,6 @@
 /*
  * Uredive postavke stranice.
- * Sadržaj na dva jezika i dalje je u translations objektu u script.js kako bi
+ * Sadržaj na dva jezika nalazi se u site.content.js kako bi
  * postojeće ponašanje ostalo jednostavno za pratiti bez build koraka.
  */
 window.siteConfig = Object.freeze({
