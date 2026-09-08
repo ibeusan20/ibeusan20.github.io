@@ -9,7 +9,7 @@ const translations = {
   hr: {
     eyebrow: "Softverski developer u razvoju",
     title: 'Bok, ja sam <span class="gradient-text">Ivan Beusan</span>',
-    intro: "Diplomirao sam na diplomskom studiju Informacijskog i programskog inženjerstva (IPI) na Fakultetu organizacije i informatike Sveučilišta u Zagrebu u Varaždinu. Razvoju softvera pristupam inženjerski — od analize problema i oblikovanja rješenja do implementacije, testiranja i održavanja. Bavim se razvojem full-stack, backend i mobilnih rješenja, izradom API-ja te integracijom sustava s vanjskim servisima.",linksTitle: "Moji linkovi:",
+    intro: "Diplomirao sam na diplomskom studiju Informacijskog i programskog inženjerstva (IPI) na Fakultetu organizacije i informatike Sveučilišta u Zagrebu u Varaždinu. Razvoju softvera pristupam inženjerski — od analize problema i oblikovanja rješenja do implementacije, testiranja i održavanja. Bavim se razvojem full-stack, backend i mobilnih rješenja, izradom API-ja te integracijom sustava s vanjskim servisima.", linksTitle: "Moji linkovi:",
     futureTitle: "Područja rada i tehnologije",
     footerNote: "Tehnologije i alati koje koristim.",
     contactButton: "Kontakt",
@@ -94,7 +94,7 @@ const translations = {
   en: {
     eyebrow: "Aspiring Software Developer",
     title: 'Hi, my name is <span class="gradient-text">Ivan Beusan</span>',
-    intro: "I hold a master's degree in Information and Software Engineering (IPI) from the University of Zagreb's Faculty of Organization and Informatics in Varaždin. I approach software development as an engineering discipline, from problem analysis and solution design through implementation, testing, and maintenance. I work across full-stack, backend, and mobile development, building APIs and integrating systems with external services.",linksTitle: "My links:",
+    intro: "I hold a master's degree in Information and Software Engineering (IPI) from the University of Zagreb's Faculty of Organization and Informatics in Varaždin. I approach software development as an engineering discipline, from problem analysis and solution design through implementation, testing, and maintenance. I work across full-stack, backend, and mobile development, building APIs and integrating systems with external services.", linksTitle: "My links:",
     futureTitle: "Development areas and technologies",
     footerNote: "Technologies and tools I use.",
     contactButton: "Contact",
@@ -183,59 +183,25 @@ const translations = {
   3) OSNOVNO STANJE
   ============================================================
 */
-function getStoredPreference(key) {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
-function savePreference(key, value) {
-  try {
-    localStorage.setItem(key, value);
-  } catch {
-    // The current session still works when persistent storage is unavailable.
-  }
-}
+const storage = createSiteStorage();
+const getStoredPreference = storage.get;
+const savePreference = storage.set;
 
 function getInitialLanguage() {
   const savedLang = getStoredPreference(storageKeys.language);
-
-  if (savedLang === "hr" || savedLang === "en") {
-    return savedLang;
-  }
-
-  const browserLang = (navigator.language || navigator.userLanguage || "hr").toLowerCase();
-
-  if (browserLang.startsWith("hr")) {
-    return "hr";
-  }
-
-  return "en";
+  if (savedLang === "hr" || savedLang === "en") return savedLang;
+  return (navigator.language || navigator.userLanguage || "hr").toLowerCase().startsWith("hr") ? "hr" : "en";
 }
 
 let currentLang = getInitialLanguage();
-
-function getInitialTheme() {
-  const savedTheme = getStoredPreference(storageKeys.theme);
-
-  if (savedTheme === "light" || savedTheme === "dark") {
-    return savedTheme;
-  }
-
-  return "dark";
-}
-
-let currentTheme = getInitialTheme();
+let currentTheme = getStoredPreference(storageKeys.theme) === "light" ? "light" : "dark";
 
 function applyTheme(theme) {
   currentTheme = theme;
   document.documentElement.classList.toggle("theme-light", theme === "light");
   document.body.classList.toggle("theme-light", theme === "light");
   document.documentElement.setAttribute("data-bs-theme", theme);
-  document.querySelector('meta[name="theme-color"]')
-    ?.setAttribute("content", theme === "light" ? "#edf3f9" : "#07111f");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#edf3f9" : "#07111f");
 }
 
 applyTheme(currentTheme);
@@ -248,14 +214,12 @@ const futureTitle = document.getElementById("futureTitle");
 const footerNote = document.getElementById("footerNote");
 const cloudLinks = document.getElementById("cloudLinks");
 const futureGrid = document.getElementById("futureGrid");
-
 const langToggleBtn = document.getElementById("langToggleBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
 const animToggleBtn = document.getElementById("animToggleBtn");
 const contactOpenBtn = document.getElementById("contactOpenBtn");
 const themeToggleText = document.getElementById("themeToggleText");
 const animToggleText = document.getElementById("animToggleText");
-
 const contactModal = document.getElementById("contactModal");
 const contactForm = document.getElementById("contactForm");
 const contactCloseBtn = document.getElementById("contactCloseBtn");
@@ -263,59 +227,22 @@ const cancelContactBtn = document.getElementById("cancelContactBtn");
 const sendMailBtn = document.getElementById("sendMailBtn");
 const toast = document.getElementById("toast");
 const toastMessage = document.getElementById("toastMessage");
-
 const contactModalTitle = document.getElementById("contactModalTitle");
 const labelName = document.getElementById("labelName");
 const labelEmail = document.getElementById("labelEmail");
 const labelMessage = document.getElementById("labelMessage");
 const contactNote = document.getElementById("contactNote");
-
 const contactName = document.getElementById("contactName");
 const timeWidget = document.getElementById("timeWidget");
 const localTime = document.getElementById("localTime");
 
 let titleTypingTimeout;
-let scrollDepthTracked = new Set();
-let pageStartTime = Date.now();
+const analytics = createSiteAnalytics(() => currentLang, () => currentTheme);
+const trackUmamiEvent = analytics.track;
+const trackScrollDepth = analytics.trackScrollDepth;
+const trackPageDuration = analytics.trackPageDuration;
 
-function trackUmamiEvent(eventName, eventData = {}) {
-  if (typeof window === "undefined") return;
-
-  const umami = window.umami;
-  if (umami && typeof umami.track === "function") {
-    try {
-      umami.track(eventName, eventData);
-    } catch (error) {
-      console.warn("Umami tracking failed:", error);
-    }
-  }
-}
-
-function trackScrollDepth() {
-  const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const depth = maxScroll <= 0 ? 0 : Math.min(100, Math.round((scrollTop / maxScroll) * 100));
-
-  [25, 50, 75, 100].forEach(threshold => {
-    if (depth >= threshold && !scrollDepthTracked.has(threshold)) {
-      scrollDepthTracked.add(threshold);
-      trackUmamiEvent("scroll_depth", { percentage: threshold, language: currentLang });
-    }
-  });
-}
-
-function trackPageDuration() {
-  const durationSeconds = Math.max(0, Math.round((Date.now() - pageStartTime) / 1000));
-  trackUmamiEvent("page_duration", {
-    seconds: durationSeconds,
-    language: currentLang,
-    theme: currentTheme
-  });
-}
-
-function openContactModal() {
-  bootstrap.Modal.getOrCreateInstance(contactModal).show();
-}
+function openContactModal() { bootstrap.Modal.getOrCreateInstance(contactModal).show(); }
 
 function showToast(message, type = "") {
   toastMessage.textContent = message;
@@ -325,42 +252,13 @@ function showToast(message, type = "") {
 }
 
 function getLinkIcon(iconName) {
-  switch (iconName) {
-    case "github":
-      return `
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          <path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C15.8 5 16.8 5.3 16.8 5.3c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.5 5.7.5.4.9 1.1.9 2.3v3c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .7Z" />
-        </svg>
-      `;
-    case "linkedin":
-      return `
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
-          <rect x="3" y="3" width="18" height="18" rx="4" fill="#0a66c2"></rect>
-          <circle cx="8" cy="8" r="1.3" fill="#ffffff"></circle>
-          <rect x="6.8" y="10" width="2.4" height="7.2" rx="1.1" fill="#ffffff"></rect>
-          <path d="M11.3 10h2.2v1c.4-.7 1.2-1.2 2.5-1.2 2.1 0 3 1.3 3 3.5v3.9h-2.4v-3.6c0-1.1-.2-1.9-1.4-1.9-1.1 0-1.5.8-1.5 1.8v3.7h-2.4z" fill="#ffffff"></path>
-        </svg>
-      `;
-    case "contact":
-      return `
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="5" width="18" height="14" rx="2"></rect>
-          <path d="M3 7l9 6 9-6"></path>
-        </svg>
-      `;
-    case "share":
-      return `
-        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="18" cy="5" r="3"></circle>
-          <circle cx="6" cy="12" r="3"></circle>
-          <circle cx="18" cy="19" r="3"></circle>
-          <path d="M8.7 10.7l6.6-3.4"></path>
-          <path d="M8.7 13.3l6.6 3.4"></path>
-        </svg>
-      `;
-    default:
-      return "";
-  }
+  const icons = {
+    github: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .7a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.2.8-.5v-2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.8-1.3-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.6.1-3.2 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C15.8 5 16.8 5.3 16.8 5.3c.6 1.6.2 2.9.1 3.2.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.5 5.7.5.4.9 1.1.9 2.3v3c0 .3.2.6.8.5A11.5 11.5 0 0 0 12 .7Z"/></svg>',
+    linkedin: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="#0a66c2"/><text x="12" y="17" text-anchor="middle" font-size="11" fill="white">in</text></svg>',
+    contact: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>',
+    share: '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.7l6.6-3.4M8.7 13.3l6.6 3.4"/></svg>'
+  };
+  return icons[iconName] || "";
 }
 
 async function sharePage() {
@@ -370,10 +268,7 @@ async function sharePage() {
 
   try {
     if (navigator.share) {
-      await navigator.share({
-        title: pageTitle,
-        url: pageUrl
-      });
+      await navigator.share({ title: pageTitle, url: pageUrl });
       trackUmamiEvent("share_page", { method: "native_share", language: currentLang });
       showToast(t.toastShareOpened);
       return;
@@ -395,60 +290,43 @@ async function sharePage() {
     trackUmamiEvent("share_page", { method: "fallback_copy", language: currentLang });
     showToast(t.toastLinkCopied);
   } catch (error) {
-    trackUmamiEvent("share_page_failed", { language: currentLang, error: String(error && error.name || "unknown") });
+    trackUmamiEvent("share_page_failed", { language: currentLang, error: String(error?.name || "unknown") });
     showToast(t.toastShareFailed);
   }
 }
 
 function renderLinks() {
   cloudLinks.innerHTML = "";
-
   socialLinks.forEach(link => {
-    const a = document.createElement(link.action === "contact" ? "button" : "a");
-    a.className = "cloud-link btn rounded-pill d-inline-flex align-items-center gap-2";
-
-    const label = currentLang === "hr"
-      ? (link.labelHr || link.label)
-      : (link.labelEn || link.label);
-
-    const iconHtml = `
-      <span class="icon-wrap">
-        ${getLinkIcon(link.icon)}
-      </span>
-    `;
-
+    const element = document.createElement(link.action === "contact" ? "button" : "a");
+    const label = currentLang === "hr" ? (link.labelHr || link.label) : (link.labelEn || link.label);
+    element.className = "cloud-link btn rounded-pill d-inline-flex align-items-center gap-2";
+    element.innerHTML = `<span class="icon-wrap">${getLinkIcon(link.icon)}</span><span>${label}</span>`;
     if (link.action === "contact") {
-      a.type = "button";
-      a.dataset.umamiEvent = "contact_modal_open";
-      a.dataset.umamiEventValue = "header_action";
-      a.innerHTML = `${iconHtml}<span>${label}</span>`;
-      a.addEventListener("click", (e) => {
+      element.type = "button";
+      element.dataset.umamiEvent = "contact_modal_open";
+      element.dataset.umamiEventValue = "header_action";
+      element.addEventListener("click", () => {
         trackUmamiEvent("contact_modal_open", { source: "header_action", language: currentLang });
         openContactModal();
         showToast(translations[currentLang].toastContactOpened);
       });
     } else if (link.action === "share") {
-      a.href = "#";
-      a.dataset.umamiEvent = "share_action_click";
-      a.dataset.umamiEventValue = "header_action";
-      a.innerHTML = `${iconHtml}<span>${label}</span>`;
-      a.addEventListener("click", async (e) => {
-        e.preventDefault();
+      element.href = "#";
+      element.dataset.umamiEvent = "share_action_click";
+      element.dataset.umamiEventValue = "header_action";
+      element.addEventListener("click", event => {
+        event.preventDefault();
         trackUmamiEvent("share_action_click", { language: currentLang });
-        await sharePage();
+        sharePage();
       });
     } else {
-      a.href = link.url;
-      a.target = link.url.startsWith("http") ? "_blank" : "_self";
-      a.dataset.umamiEvent = "social_link_click";
-      a.dataset.umamiEventValue = link.label || label;
-
-      if (a.target === "_blank") {
-        a.rel = link.relMe ? "me noopener noreferrer" : "noopener noreferrer";
-      }
-
-      a.innerHTML = `${iconHtml}<span>${label}</span>`;
-      a.addEventListener("click", () => {
+      element.href = link.url;
+      element.target = link.url.startsWith("http") ? "_blank" : "_self";
+      element.dataset.umamiEvent = "social_link_click";
+      element.dataset.umamiEventValue = link.label || label;
+      if (element.target === "_blank") element.rel = link.relMe ? "me noopener noreferrer" : "noopener noreferrer";
+      element.addEventListener("click", () => {
         trackUmamiEvent("social_link_click", {
           label: link.label || label,
           url: link.url,
@@ -457,8 +335,7 @@ function renderLinks() {
         });
       });
     }
-
-    cloudLinks.appendChild(a);
+    cloudLinks.appendChild(element);
   });
 }
 
@@ -958,5 +835,4 @@ trackUmamiEvent("page_engagement", {
 });
 trackScrollDepth();
 document.documentElement.classList.remove("language-loading");
-initParticles();
 startAnimation();
