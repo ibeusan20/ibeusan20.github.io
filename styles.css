@@ -179,6 +179,8 @@ canvas,
 
 canvas {
   z-index: 0;
+  contain: paint;
+  pointer-events: none;
 }
 
 .background-glow {
@@ -231,6 +233,26 @@ canvas {
   min-width: 1rem;
   place-items: center;
   margin-right: .35rem;
+}
+
+#animToggleBtn,
+#themeToggleBtn {
+  display: inline-flex;
+  align-items: center;
+}
+
+#animToggleBtn .control-icon,
+#themeToggleBtn .control-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  line-height: 0;
+}
+
+#animToggleBtn .control-icon svg,
+#themeToggleBtn .control-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .control-btn:hover {
@@ -796,6 +818,23 @@ h1 {
   .privacy-actions #privacyModalRejectBtn,
   .privacy-actions #privacyModalAcceptBtn {
     flex: 1 1 calc(50% - .25rem);
+  }
+}
+
+@media (max-width: 767.98px), (pointer: coarse) {
+  .background-glow {
+    filter: none;
+  }
+
+  .control-btn,
+  .hero-card,
+  .expertise-panel,
+  .privacy-banner,
+  .time-widget,
+  .modal-content,
+  .toast {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
   }
 }
 

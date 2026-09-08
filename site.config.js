@@ -43,6 +43,9 @@ window.siteConfig = Object.freeze({
 
   animation: {
     desktopPixelRatio: 1.5,
+    maxCanvasPixels: 3000000,
+    maxGlowArea: 2500000,
+    particleGlowBlur: 10,
     mobileParticleCount: 24,
     desktopParticleArea: 9500,
     maxDesktopParticles: 90,

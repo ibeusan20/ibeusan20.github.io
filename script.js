@@ -60,7 +60,7 @@ const contactName = document.getElementById("contactName");
 const timeWidget = document.getElementById("timeWidget");
 const localTime = document.getElementById("localTime");
 
-let titleTypingTimeout;
+let titleTypingFrame;
 const analytics = createSiteAnalytics(analyticsConfig);
 const trackUmamiEvent = analytics.track;
 const trackScrollDepth = analytics.trackScrollDepth;
@@ -187,7 +187,15 @@ function stripHtml(html) {
 }
 
 function typeHeroTitle(finalHtml) {
-  clearTimeout(titleTypingTimeout);
+  cancelAnimationFrame(titleTypingFrame);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroTitle.classList.remove("is-typing");
+    heroTitle.innerHTML = finalHtml;
+    document.documentElement.classList.remove("language-loading");
+    return;
+  }
+
   heroTitle.classList.add("is-typing");
 
   const plainText = stripHtml(finalHtml);
@@ -197,6 +205,7 @@ function typeHeroTitle(finalHtml) {
   const highlightStart = highlightedText ? plainText.indexOf(highlightedText) : -1;
   const highlightEnd = highlightStart + highlightedText.length;
   let index = 0;
+  let lastStepTime = performance.now();
 
   heroTitle.innerHTML = `<span id="typingText"></span><span class="typing-cursor">|</span>`;
   const typingText = document.getElementById("typingText");
@@ -206,7 +215,16 @@ function typeHeroTitle(finalHtml) {
   const afterHighlight = document.createTextNode("");
   typingText.replaceChildren(beforeHighlight, highlightedTextNode, afterHighlight);
 
-  function step() {
+  function step(timestamp) {
+    const elapsed = timestamp - lastStepTime;
+    if (elapsed < animationConfig.typingInterval) {
+      titleTypingFrame = requestAnimationFrame(step);
+      return;
+    }
+
+    const charactersToAdd = Math.max(1, Math.floor(elapsed / animationConfig.typingInterval));
+    index = Math.min(index + charactersToAdd, plainText.length);
+    lastStepTime += charactersToAdd * animationConfig.typingInterval;
     const visibleText = plainText.slice(0, index);
 
     if (highlightStart >= 0 && visibleText.length > highlightStart) {
@@ -219,17 +237,15 @@ function typeHeroTitle(finalHtml) {
       afterHighlight.data = "";
     }
 
-    index++;
-
-    if (index <= plainText.length) {
-      titleTypingTimeout = setTimeout(step, animationConfig.typingInterval);
+    if (index < plainText.length) {
+      titleTypingFrame = requestAnimationFrame(step);
     } else {
       heroTitle.innerHTML = finalHtml;
       document.documentElement.classList.remove("language-loading");
     }
   }
 
-  step();
+  titleTypingFrame = requestAnimationFrame(step);
 }
 
 function getGreetingText() {
@@ -239,6 +255,29 @@ function getGreetingText() {
   if (hour < 12) return t.greetingMorning;
   if (hour < 18) return t.greetingAfternoon;
   return t.greetingEvening;
+}
+
+function renderControls() {
+  const t = translations[currentLang];
+
+  contactOpenBtn.textContent = t.contactButton;
+  langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
+  themeToggleText.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
+  animToggleText.textContent = animationEnabled ? t.animOn : t.animOff;
+
+  langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
+  themeToggleBtn.setAttribute(
+    "aria-label",
+    currentTheme === "dark" ? t.ariaThemeToLight : t.ariaThemeToDark
+  );
+  animToggleBtn.setAttribute(
+    "aria-label",
+    animationEnabled ? t.ariaAnimToggleOn : t.ariaAnimToggleOff
+  );
+  contactOpenBtn.setAttribute("aria-label", t.ariaContactOpen);
+  themeToggleBtn.setAttribute("aria-pressed", String(currentTheme === "light"));
+  animToggleBtn.setAttribute("aria-pressed", String(animationEnabled));
+  timeWidget.setAttribute("aria-label", t.ariaLocalTime);
 }
 
 function renderLanguage(animateTitle = false) {
@@ -258,26 +297,7 @@ function renderLanguage(animateTitle = false) {
   futureTitle.textContent = t.futureTitle;
   footerNote.textContent = t.footerNote;
   privacy.renderLanguage();
-
-  contactOpenBtn.textContent = t.contactButton;
-  langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
-  themeToggleText.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
-  animToggleText.textContent = animationEnabled ? t.animOn : t.animOff;
-
-  langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
-  themeToggleBtn.setAttribute(
-    "aria-label",
-    currentTheme === "dark" ? t.ariaThemeToLight : t.ariaThemeToDark
-  );
-  animToggleBtn.setAttribute(
-    "aria-label",
-    animationEnabled ? t.ariaAnimToggleOn : t.ariaAnimToggleOff
-  );
-  contactOpenBtn.setAttribute("aria-label", t.ariaContactOpen);
   contactCloseBtn.setAttribute("aria-label", t.ariaContactClose);
-  themeToggleBtn.setAttribute("aria-pressed", String(currentTheme === "light"));
-  animToggleBtn.setAttribute("aria-pressed", String(animationEnabled));
-  timeWidget.setAttribute("aria-label", t.ariaLocalTime);
 
   contactModalTitle.textContent = t.contactTitle;
   labelName.textContent = t.labelName;
@@ -289,8 +309,10 @@ function renderLanguage(animateTitle = false) {
 
   renderLinks();
   renderFutureCards();
+  renderControls();
   document.documentElement.lang = currentLang;
   document.title = t.pageTitle;
+  updateLocalTime();
 }
 
 langToggleBtn.addEventListener("click", () => {
@@ -306,7 +328,7 @@ themeToggleBtn.addEventListener("click", () => {
   const nextTheme = currentTheme === "dark" ? "light" : "dark";
   applyTheme(nextTheme);
   savePreference(storageKeys.theme, nextTheme);
-  renderLanguage(false);
+  renderControls();
 
   const t = translations[currentLang];
   showToast(nextTheme === "light" ? t.toastThemeLight : t.toastThemeDark);
@@ -317,7 +339,7 @@ animToggleBtn.addEventListener("click", () => {
   savePreference(storageKeys.animation, String(animationEnabled));
   document.body.classList.toggle("anim-off", !animationEnabled);
   animationController.setEnabled(animationEnabled);
-  renderLanguage(false);
+  renderControls();
 
   const t = translations[currentLang];
   showToast(animationEnabled ? t.toastAnimationOn : t.toastAnimationOff);
@@ -371,25 +393,38 @@ if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
 }
 
+let timeFormatter;
+let timeFormatterLocale;
+
 function updateLocalTime() {
   const now = new Date();
   const locale = currentLang === "hr" ? "hr-HR" : "en-GB";
-  const formatter = new Intl.DateTimeFormat(locale, {
-    timeZone: "Europe/Zagreb",
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-    hour12: false
-  });
+  if (locale !== timeFormatterLocale) {
+    timeFormatterLocale = locale;
+    timeFormatter = new Intl.DateTimeFormat(locale, {
+      timeZone: "Europe/Zagreb",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false
+    });
+  }
 
-  localTime.textContent = formatter.format(now);
+  localTime.textContent = timeFormatter.format(now);
   localTime.dateTime = now.toISOString();
 }
 
 updateLocalTime();
 setInterval(updateLocalTime, 1000);
 
-window.addEventListener("scroll", trackScrollDepth, { passive: true });
+let scrollTrackingFrame = null;
+window.addEventListener("scroll", () => {
+  if (scrollTrackingFrame !== null) return;
+  scrollTrackingFrame = requestAnimationFrame(() => {
+    scrollTrackingFrame = null;
+    trackScrollDepth();
+  });
+}, { passive: true });
 window.addEventListener("pagehide", trackPageDuration);
 
 const animationController = createBackgroundAnimation(

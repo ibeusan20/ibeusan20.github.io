@@ -1,13 +1,17 @@
 function createBackgroundAnimation(canvas, config) {
   const ctx = canvas.getContext("2d", { alpha: true, desynchronized: true });
   const isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
+  const baseFrameDuration = 1000 / 60;
   const mouse = { x: window.innerWidth / 2, y: window.innerHeight / 2, radius: isMobile ? 70 : 135 };
   let width = window.innerWidth;
   let height = window.innerHeight;
   let particles = [];
   let animationFrameId = null;
+  let resizeFrameId = null;
+  let lastFrameTime = 0;
   let enabled = false;
   let visible = true;
+  let glowEnabled = false;
 
   class Particle {
     constructor() {
@@ -31,28 +35,28 @@ function createBackgroundAnimation(canvas, config) {
     draw() {
       ctx.beginPath();
       ctx.fillStyle = this.color;
-      ctx.shadowBlur = isMobile ? 0 : 18;
-      ctx.shadowColor = this.color;
       ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    update() {
+    update(frameScale) {
       const dx = mouse.x - this.x;
       const dy = mouse.y - this.y;
       const distance = Math.sqrt(dx * dx + dy * dy);
 
-      if (distance < mouse.radius) {
-        const force = (mouse.radius - distance) / mouse.radius;
-        const angle = Math.atan2(dy, dx);
-        const pushStrength = isMobile ? 1.4 : 3.6;
-        this.x -= Math.cos(angle) * force * pushStrength;
-        this.y -= Math.sin(angle) * force * pushStrength;
+      if (distance > 0 && distance < mouse.radius) {
+        const force = ((mouse.radius - distance) / mouse.radius)
+          * (isMobile ? 1.4 : 3.6)
+          * frameScale
+          / distance;
+        this.x -= dx * force;
+        this.y -= dy * force;
       } else {
-        this.x += this.speedX;
-        this.y += this.speedY;
-        this.x += (this.baseX - this.x) * 0.006;
-        this.y += (this.baseY - this.y) * 0.006;
+        const returnStrength = 1 - Math.pow(0.994, frameScale);
+        this.x += this.speedX * frameScale;
+        this.y += this.speedY * frameScale;
+        this.x += (this.baseX - this.x) * returnStrength;
+        this.y += (this.baseY - this.y) * returnStrength;
       }
 
       if (this.x < -50 || this.x > width + 50 || this.y < -50 || this.y > height + 50) {
@@ -74,6 +78,7 @@ function createBackgroundAnimation(canvas, config) {
   }
 
   function drawConnections() {
+    ctx.beginPath();
     for (let first = 0; first < particles.length; first++) {
       for (let second = first + 1; second < particles.length; second++) {
         const dx = particles[first].x - particles[second].x;
@@ -81,26 +86,34 @@ function createBackgroundAnimation(canvas, config) {
         const distanceSquared = dx * dx + dy * dy;
 
         if (distanceSquared < 14500) {
-          const opacity = 1 - distanceSquared / 14500;
-          ctx.strokeStyle = `rgba(255,255,255,${opacity * 0.08})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
           ctx.moveTo(particles[first].x, particles[first].y);
           ctx.lineTo(particles[second].x, particles[second].y);
-          ctx.stroke();
         }
       }
     }
+    ctx.strokeStyle = "rgba(255,255,255,0.045)";
+    ctx.lineWidth = 1;
+    ctx.stroke();
   }
 
-  function animate() {
+  function animate(timestamp) {
     if (!visible || !enabled) {
       animationFrameId = null;
+      lastFrameTime = 0;
       return;
     }
 
+    const elapsed = lastFrameTime === 0
+      ? baseFrameDuration
+      : Math.min(timestamp - lastFrameTime, 50);
+    const frameScale = Math.max(elapsed, 0.1) / baseFrameDuration;
+    lastFrameTime = timestamp;
+
     ctx.clearRect(0, 0, width, height);
-    particles.forEach(particle => particle.update());
+    ctx.shadowBlur = glowEnabled ? config.particleGlowBlur : 0;
+    ctx.shadowColor = "rgba(125,211,252,0.28)";
+    particles.forEach(particle => particle.update(frameScale));
+    ctx.shadowBlur = 0;
 
     if (!isMobile) {
       drawConnections();
@@ -123,13 +136,19 @@ function createBackgroundAnimation(canvas, config) {
       cancelAnimationFrame(animationFrameId);
       animationFrameId = null;
     }
+    lastFrameTime = 0;
     ctx.clearRect(0, 0, width, height);
   }
 
   function resize() {
     width = window.innerWidth;
     height = window.innerHeight;
-    const pixelRatio = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, config.desktopPixelRatio);
+    const desiredPixelRatio = isMobile
+      ? 1
+      : Math.min(window.devicePixelRatio || 1, config.desktopPixelRatio);
+    const pixelBudgetRatio = Math.sqrt(config.maxCanvasPixels / Math.max(width * height, 1));
+    const pixelRatio = Math.min(desiredPixelRatio, pixelBudgetRatio);
+    glowEnabled = !isMobile && width * height <= config.maxGlowArea;
 
     canvas.width = Math.floor(width * pixelRatio);
     canvas.height = Math.floor(height * pixelRatio);
@@ -143,19 +162,23 @@ function createBackgroundAnimation(canvas, config) {
     }
   }
 
+  function scheduleResize() {
+    if (resizeFrameId !== null) return;
+    resizeFrameId = requestAnimationFrame(() => {
+      resizeFrameId = null;
+      resize();
+    });
+  }
+
   resize();
 
-  window.addEventListener("resize", resize);
-  window.addEventListener("mousemove", event => {
-    mouse.x = event.clientX;
-    mouse.y = event.clientY;
-  });
-  window.addEventListener("touchmove", event => {
-    if (event.touches.length > 0) {
-      mouse.x = event.touches[0].clientX;
-      mouse.y = event.touches[0].clientY;
-    }
-  }, { passive: true });
+  window.addEventListener("resize", scheduleResize, { passive: true });
+  if (!isMobile) {
+    window.addEventListener("pointermove", event => {
+      mouse.x = event.clientX;
+      mouse.y = event.clientY;
+    }, { passive: true });
+  }
   document.addEventListener("visibilitychange", () => {
     visible = !document.hidden;
     if (visible) start();
