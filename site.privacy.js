@@ -2,7 +2,6 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
   const banner = document.getElementById("privacyBanner");
   const modalElement = document.getElementById("privacyModal");
   const openButton = document.getElementById("privacyOpenBtn");
-  const settingsButton = document.getElementById("privacySettingsBtn");
   const detailsButton = document.getElementById("privacyDetailsBtn");
   const rejectButton = document.getElementById("privacyRejectBtn");
   const acceptButton = document.getElementById("privacyAcceptBtn");
@@ -79,7 +78,6 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     const t = translations[getLanguage()].privacy;
 
     openButton.textContent = t.open;
-    settingsButton.textContent = t.settings;
     detailsButton.textContent = t.details;
     rejectButton.textContent = t.reject;
     acceptButton.textContent = t.accept;
@@ -132,7 +130,6 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     renderLanguage();
 
     openButton.addEventListener("click", openSettings);
-    settingsButton.addEventListener("click", openSettings);
     detailsButton.addEventListener("click", openSettings);
     rejectButton.addEventListener("click", () => choose("denied"));
     acceptButton.addEventListener("click", () => choose("granted"));
