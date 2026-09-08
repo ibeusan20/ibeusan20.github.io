@@ -1,30 +1,4 @@
-/*
-  ============================================================
-  1) MIJENJANJE LINKOVA
-  Dodavanje novog objekta u polje za novi oblačić
-  ============================================================
-*/
-const socialLinks = [
-  { label: "GitHub", url: "https://github.com/ibeusan20", icon: "github", relMe: true },
-  { label: "LinkedIn", url: "https://www.linkedin.com/in/ivan-beusan/", icon: "linkedin", relMe: true },
-  { labelHr: "Kontakt", labelEn: "Contact", action: "contact", icon: "contact" },
-  { labelHr: "Podijeli", labelEn: "Share", action: "share", icon: "share" }
-];
-
-const technologyIconFiles = {
-  dotnetcore: "assets/icons/dotnetcore-original.svg",
-  java: "assets/icons/java-original.svg",
-  angular: "assets/icons/angular-original.svg",
-  javascript: "assets/icons/javascript-original.svg",
-  kotlin: "assets/icons/kotlin-original.svg",
-  android: "assets/icons/android-original.svg",
-  flutter: "assets/icons/flutter-original.svg",
-  python: "assets/icons/python-original.svg",
-  cplusplus: "assets/icons/cplusplus-original.svg",
-  security: "assets/icons/security.svg",
-  biometrics: "assets/icons/biometrics.svg",
-  engineering: "assets/icons/engineering.svg"
-};
+const { socialLinks, technologyIconFiles, storageKeys, animation: animationConfig } = window.siteConfig;
 
 /*
   ============================================================
@@ -226,7 +200,7 @@ function savePreference(key, value) {
 }
 
 function getInitialLanguage() {
-  const savedLang = getStoredPreference("siteLanguage");
+  const savedLang = getStoredPreference(storageKeys.language);
 
   if (savedLang === "hr" || savedLang === "en") {
     return savedLang;
@@ -244,7 +218,7 @@ function getInitialLanguage() {
 let currentLang = getInitialLanguage();
 
 function getInitialTheme() {
-  const savedTheme = getStoredPreference("themePreference");
+  const savedTheme = getStoredPreference(storageKeys.theme);
 
   if (savedTheme === "light" || savedTheme === "dark") {
     return savedTheme;
@@ -627,7 +601,7 @@ function renderLanguage(animateTitle = false) {
 
 langToggleBtn.addEventListener("click", () => {
   currentLang = currentLang === "hr" ? "en" : "hr";
-  savePreference("siteLanguage", currentLang);
+  savePreference(storageKeys.language, currentLang);
   renderLanguage(true);
   trackUmamiEvent("language_toggle", { language: currentLang });
 
@@ -638,7 +612,7 @@ langToggleBtn.addEventListener("click", () => {
 themeToggleBtn.addEventListener("click", () => {
   const nextTheme = currentTheme === "dark" ? "light" : "dark";
   applyTheme(nextTheme);
-  savePreference("themePreference", nextTheme);
+  savePreference(storageKeys.theme, nextTheme);
   renderLanguage(false);
   trackUmamiEvent("theme_toggle", { theme: nextTheme, language: currentLang });
 
@@ -648,7 +622,7 @@ themeToggleBtn.addEventListener("click", () => {
 
 animToggleBtn.addEventListener("click", () => {
   animationEnabled = !animationEnabled;
-  savePreference("animationEnabled", String(animationEnabled));
+  savePreference(storageKeys.animation, String(animationEnabled));
   document.body.classList.toggle("anim-off", !animationEnabled);
   if (animationEnabled) {
     startAnimation();
@@ -772,7 +746,7 @@ function getInitialAnimationState() {
     return false;
   }
 
-  const savedAnimation = getStoredPreference("animationEnabled");
+  const savedAnimation = getStoredPreference(storageKeys.animation);
 
   if (savedAnimation === "true") return true;
   if (savedAnimation === "false") return false;
@@ -882,8 +856,11 @@ let particles = [];
 function initParticles() {
   particles = [];
   const count = isMobile
-    ? 24
-    : Math.min(Math.floor((width * height) / 9500), 90);
+    ? animationConfig.mobileParticleCount
+    : Math.min(
+      Math.floor((width * height) / animationConfig.desktopParticleArea),
+      animationConfig.maxDesktopParticles
+    );
   for (let i = 0; i < count; i++) {
     particles.push(new Particle());
   }
@@ -949,7 +926,7 @@ window.addEventListener("resize", () => {
 
   const nextPixelRatio = isMobile
     ? 1
-    : Math.min(window.devicePixelRatio || 1, 1.5);
+    : Math.min(window.devicePixelRatio || 1, animationConfig.desktopPixelRatio);
 
   canvas.width = Math.floor(width * nextPixelRatio);
   canvas.height = Math.floor(height * nextPixelRatio);
