@@ -21,18 +21,25 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     controllerText: document.getElementById("privacyControllerText"),
     necessaryTitle: document.getElementById("privacyNecessaryTitle"),
     necessaryText: document.getElementById("privacyNecessaryText"),
+    necessaryDeliveryText: document.getElementById("privacyNecessaryDeliveryText"),
     analyticsTitle: document.getElementById("privacyAnalyticsTitle"),
     analyticsText: document.getElementById("privacyAnalyticsText"),
+    analyticsConsentText: document.getElementById("privacyAnalyticsConsentText"),
     goatCounterTitle: document.getElementById("privacyGoatCounterTitle"),
     goatCounterText: document.getElementById("privacyGoatCounterText"),
     umamiTitle: document.getElementById("privacyUmamiTitle"),
     umamiText: document.getElementById("privacyUmamiText"),
+    umamiSafeguardsText: document.getElementById("privacyUmamiSafeguardsText"),
     contactTitle: document.getElementById("privacyContactTitle"),
     contactText: document.getElementById("privacyContactText"),
+    contactBasisText: document.getElementById("privacyContactBasisText"),
     providersTitle: document.getElementById("privacyProvidersTitle"),
     providersText: document.getElementById("privacyProvidersText"),
+    providersRetentionText: document.getElementById("privacyProvidersRetentionText"),
     rightsTitle: document.getElementById("privacyRightsTitle"),
     rightsText: document.getElementById("privacyRightsText"),
+    rightsConsentText: document.getElementById("privacyRightsConsentText"),
+    rightsAuthorityText: document.getElementById("privacyRightsAuthorityText"),
     rightsLink: document.getElementById("privacyRightsLink")
   };
 
@@ -114,6 +121,12 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     if (initialized) return;
     initialized = true;
     currentChoice = readChoice();
+/////////////////////////////////////////////////// 
+    if (currentChoice === null) {
+      currentChoice = "granted";
+      saveChoice("granted");
+    }
+
     onConsentChange(currentChoice === "granted");
     banner.hidden = currentChoice !== null;
     renderLanguage();
