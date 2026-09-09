@@ -40,5 +40,5 @@ window.siteConfig = Object.freeze({
     umamiWebsiteId: "aa2fbb23-b41a-4238-9a8b-187ae09af4c6"
   },
 
-  typingInterval: 28
+  typingInterval: 50
 });
