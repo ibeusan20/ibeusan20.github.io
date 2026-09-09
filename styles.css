@@ -1,4 +1,5 @@
 :root {
+  --page-bg-color: #07111f;
   --page-bg:
     radial-gradient(circle at 15% 20%, rgb(56 189 248 / 14%), transparent 25%),
     radial-gradient(circle at 85% 25%, rgb(217 119 6 / 8%), transparent 28%),
@@ -20,6 +21,10 @@ body {
   min-height: 100%;
 }
 
+html {
+  background-color: var(--page-bg-color);
+}
+
 body {
   color: var(--text-main);
   background: var(--page-bg);
@@ -36,16 +41,8 @@ body::after {
   background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
   content: "";
   pointer-events: none;
-  transform: scaleX(0);
+  transform: scaleX(var(--scroll-progress, 0));
   transform-origin: left;
-  animation: scroll-progress auto linear both;
-  animation-timeline: scroll(root);
-}
-
-@keyframes scroll-progress {
-  to {
-    transform: scaleX(1);
-  }
 }
 
 /* Shared standalone pages (recovery and local setup). */
@@ -164,34 +161,6 @@ body::after {
   visibility: visible;
 }
 
-body.anim-off canvas,
-body.anim-off .background-glow {
-  display: none;
-}
-
-canvas,
-.background-glow {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-canvas {
-  z-index: 0;
-  contain: paint;
-  pointer-events: none;
-}
-
-.background-glow {
-  z-index: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(circle at 20% 30%, rgb(125 211 252 / 9%), transparent 22%),
-    radial-gradient(circle at 70% 65%, rgb(232 173 103 / 5%), transparent 24%);
-  filter: blur(1.25rem);
-}
-
 .site-controls {
   z-index: 1030;
 }
@@ -235,20 +204,17 @@ canvas {
   margin-right: .35rem;
 }
 
-#animToggleBtn,
 #themeToggleBtn {
   display: inline-flex;
   align-items: center;
 }
 
-#animToggleBtn .control-icon,
 #themeToggleBtn .control-icon {
   width: 1.15rem;
   height: 1.15rem;
   line-height: 0;
 }
 
-#animToggleBtn .control-icon svg,
 #themeToggleBtn .control-icon svg {
   display: block;
   width: 100%;
@@ -706,6 +672,7 @@ h1 {
 }
 
 .theme-light {
+  --page-bg-color: #edf3f9;
   --page-bg:
     radial-gradient(circle at 15% 20%, rgb(14 165 233 / 12%), transparent 25%),
     radial-gradient(circle at 85% 25%, rgb(180 83 9 / 6%), transparent 28%),
@@ -818,23 +785,6 @@ h1 {
   .privacy-actions #privacyModalRejectBtn,
   .privacy-actions #privacyModalAcceptBtn {
     flex: 1 1 calc(50% - .25rem);
-  }
-}
-
-@media (max-width: 767.98px), (pointer: coarse) {
-  .background-glow {
-    filter: none;
-  }
-
-  .control-btn,
-  .hero-card,
-  .expertise-panel,
-  .privacy-banner,
-  .time-widget,
-  .modal-content,
-  .toast {
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
   }
 }
 

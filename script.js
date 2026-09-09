@@ -1,4 +1,4 @@
-const { socialLinks, technologyIconFiles, storageKeys, analytics: analyticsConfig, animation: animationConfig } = window.siteConfig;
+const { socialLinks, technologyIconFiles, storageKeys, analytics: analyticsConfig, typingInterval } = window.siteConfig;
 const { translations } = window.siteContent;
 
 /*
@@ -40,10 +40,8 @@ const cloudLinks = document.getElementById("cloudLinks");
 const futureGrid = document.getElementById("futureGrid");
 const langToggleBtn = document.getElementById("langToggleBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
-const animToggleBtn = document.getElementById("animToggleBtn");
 const contactOpenBtn = document.getElementById("contactOpenBtn");
 const themeToggleText = document.getElementById("themeToggleText");
-const animToggleText = document.getElementById("animToggleText");
 const contactModal = document.getElementById("contactModal");
 const contactForm = document.getElementById("contactForm");
 const contactCloseBtn = document.getElementById("contactCloseBtn");
@@ -217,14 +215,14 @@ function typeHeroTitle(finalHtml) {
 
   function step(timestamp) {
     const elapsed = timestamp - lastStepTime;
-    if (elapsed < animationConfig.typingInterval) {
+    if (elapsed < typingInterval) {
       titleTypingFrame = requestAnimationFrame(step);
       return;
     }
 
-    const charactersToAdd = Math.max(1, Math.floor(elapsed / animationConfig.typingInterval));
+    const charactersToAdd = Math.max(1, Math.floor(elapsed / typingInterval));
     index = Math.min(index + charactersToAdd, plainText.length);
-    lastStepTime += charactersToAdd * animationConfig.typingInterval;
+    lastStepTime += charactersToAdd * typingInterval;
     const visibleText = plainText.slice(0, index);
 
     if (highlightStart >= 0 && visibleText.length > highlightStart) {
@@ -263,20 +261,14 @@ function renderControls() {
   contactOpenBtn.textContent = t.contactButton;
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
   themeToggleText.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
-  animToggleText.textContent = animationEnabled ? t.animOn : t.animOff;
 
   langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
   themeToggleBtn.setAttribute(
     "aria-label",
     currentTheme === "dark" ? t.ariaThemeToLight : t.ariaThemeToDark
   );
-  animToggleBtn.setAttribute(
-    "aria-label",
-    animationEnabled ? t.ariaAnimToggleOn : t.ariaAnimToggleOff
-  );
   contactOpenBtn.setAttribute("aria-label", t.ariaContactOpen);
   themeToggleBtn.setAttribute("aria-pressed", String(currentTheme === "light"));
-  animToggleBtn.setAttribute("aria-pressed", String(animationEnabled));
   timeWidget.setAttribute("aria-label", t.ariaLocalTime);
 }
 
@@ -332,17 +324,6 @@ themeToggleBtn.addEventListener("click", () => {
 
   const t = translations[currentLang];
   showToast(nextTheme === "light" ? t.toastThemeLight : t.toastThemeDark);
-});
-
-animToggleBtn.addEventListener("click", () => {
-  animationEnabled = !animationEnabled;
-  savePreference(storageKeys.animation, String(animationEnabled));
-  document.body.classList.toggle("anim-off", !animationEnabled);
-  animationController.setEnabled(animationEnabled);
-  renderControls();
-
-  const t = translations[currentLang];
-  showToast(animationEnabled ? t.toastAnimationOn : t.toastAnimationOff);
 });
 
 contactOpenBtn.addEventListener("click", () => {
@@ -418,53 +399,28 @@ updateLocalTime();
 setInterval(updateLocalTime, 1000);
 
 let scrollTrackingFrame = null;
+
+function updateScrollProgress() {
+  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+  const progress = scrollableHeight > 0
+    ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+    : 0;
+  document.documentElement.style.setProperty("--scroll-progress", String(progress));
+}
+
 window.addEventListener("scroll", () => {
   if (scrollTrackingFrame !== null) return;
   scrollTrackingFrame = requestAnimationFrame(() => {
     scrollTrackingFrame = null;
+    updateScrollProgress();
     trackScrollDepth();
   });
 }, { passive: true });
+window.addEventListener("resize", updateScrollProgress, { passive: true });
 window.addEventListener("pagehide", trackPageDuration);
-
-const animationController = createBackgroundAnimation(
-  document.getElementById("bgCanvas"),
-  animationConfig
-);
-const isMobile = animationController.isMobile;
-
-function getInitialAnimationState() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return false;
-  }
-
-  return getStoredPreference(storageKeys.animation) === "true";
-}
-
-function getInitialAnimationState() {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    return false;
-  }
-/////////////////////////////////////////////////////////////////////////////////// animacija
-  const savedState = getStoredPreference(storageKeys.animation);
-  return savedState === null ? true : savedState === "true";
-}
-
-let animationEnabled = getInitialAnimationState();
-
-function startAnimation() {
-  animationController.start();
-}
-
-function stopAnimation() {
-  animationController.stop();
-}
-
-document.body.classList.toggle("anim-off", !animationEnabled);
-animationController.setEnabled(animationEnabled);
 
 renderLanguage(true);
 privacy.init();
+updateScrollProgress();
 trackScrollDepth();
 document.documentElement.classList.remove("language-loading");
-startAnimation();

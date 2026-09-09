@@ -111,30 +111,16 @@
   <script src="site.storage.js" defer></script>
   <script src="site.analytics.js" defer></script>
   <script src="site.privacy.js" defer></script>
-  <script src="site.animation.js" defer></script>
   <script src="script.js" defer></script>
 </head>
 
 <body class="min-vh-100 d-flex flex-column">
-  <canvas id="bgCanvas" aria-hidden="true"></canvas>
-  <div class="background-glow" aria-hidden="true"></div>
-
   <header
     class="site-controls container-fluid position-fixed top-0 start-0 p-3 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2">
     <a class="site-brand position-absolute top-50 start-0 translate-middle-y ms-3 d-none d-lg-inline-flex align-items-center"
       href="https://ivanbeusan.from.hr/" aria-label="Početna stranica Ivan Beusan">
       ivanbeusan.from.hr
     </a>
-    <button class="btn control-btn secondary-control" id="animToggleBtn" type="button"
-      aria-label="Uključi ili isključi animaciju" aria-pressed="false">
-      <span class="control-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" focusable="false">
-          <path d="M12 2.75c.75 4.8 2.45 6.5 7.25 7.25-4.8.75-6.5 2.45-7.25 7.25C11.25 12.45 9.55 10.75 4.75 10 9.55 9.25 11.25 7.55 12 2.75Z" fill="currentColor" />
-          <path d="M19 15.5c.25 1.65.85 2.25 2.5 2.5-1.65.25-2.25.85-2.5 2.5-.25-1.65-.85-2.25-2.5-2.5 1.65-.25 2.25-.85 2.5-2.5Z" fill="currentColor" />
-        </svg>
-      </span>
-      <span class="control-label" id="animToggleText">Upali animaciju</span>
-    </button>
     <button class="btn control-btn secondary-control" id="themeToggleBtn" type="button"
       aria-label="Promijeni temu" aria-pressed="false">
       <span class="control-icon" aria-hidden="true">

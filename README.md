@@ -5,18 +5,17 @@ Statična osobna stranica za GitHub Pages. Projekt namjerno nema build korak ni 
 ## Struktura
 
 - `index.html` je struktura stranice, SEO metadata, Bootstrap uključivanje i HTML forma.
-- `site.config.js` sadrži uredive linkove, putanje ikona, localStorage ključeve i parametre animacije.
+- `site.config.js` sadrži uredive linkove, putanje ikona, localStorage ključeve i ostale postavke.
 - `site.content.js` sadrži sve višejezične tekstove i kartice tehnologija.
 - `site.icons.js` sadrži registry putanja SVG ikona za akcijske linkove.
 - `script.js` sadrži renderiranje i interakcije stranice.
-- `site.animation.js` sadrži izolirani canvas kontroler: čestice, resize, pointer/touch i visibility lifecycle.
 - `site.analytics.js` učitava GoatCounter i Umami tek nakon privole te sadrži minimalno praćenje angažmana.
 - `site.privacy.js` upravlja stanjem `granted`/`denied`, istekom privole i postavkama privatnosti.
 - `site.storage.js` sadrži siguran pristup localStorageu.
 - `styles.css` sadrži dizajn, responsive pravila i zajedničke stilove za glavnu i recovery stranicu.
 - `assets/icons/` sadrži SVG ikone tehnologija koje se koriste u karticama.
 
-Skripte se učitavaju ovim redom: `site.config.js` i `site.content.js` daju podatke, `site.icons.js`, `site.storage.js`, `site.analytics.js`, `site.privacy.js` i `site.animation.js` daju pomoćne servise, a `script.js` povezuje sve s DOM-om. Novi modul treba imati jednu odgovornost i mali javni API; ne dodavati novu globalnu logiku u `script.js` ako pripada postojećem modulu.
+Skripte se učitavaju ovim redom: `site.config.js` i `site.content.js` daju podatke, `site.icons.js`, `site.storage.js`, `site.analytics.js` i `site.privacy.js` daju pomoćne servise, a `script.js` povezuje sve s DOM-om. Novi modul treba imati jednu odgovornost i mali javni API; ne dodavati novu globalnu logiku u `script.js` ako pripada postojećem modulu.
 
 ## Uređivanje sadržaja
 
@@ -36,7 +35,7 @@ Skripte se učitavaju ovim redom: `site.config.js` i `site.content.js` daju poda
 - Ne spremati tajne, recovery fraze ni osobne podatke u javne datoteke.
 - Ne učitavati opcionalnu analitiku prije privole i ne dodavati paralelno automatsko i ručno praćenje istog događaja.
 - Ne slati vrijednosti obrazaca, identifikatore posjetitelja ni URL query/hash podatke u analitiku. Poštivati Do Not Track.
-- Nakon promjene provjeri početnu stranicu u oba jezika, obje teme, smanjenu animaciju i kontakt formu na desktopu i mobitelu.
+- Nakon promjene provjeri početnu stranicu u oba jezika, obje teme i kontakt formu na desktopu i mobitelu.
 
 ## Lokalna provjera
 
@@ -55,7 +54,6 @@ node --check site.icons.js
 node --check site.storage.js
 node --check site.analytics.js
 node --check site.privacy.js
-node --check site.animation.js
 node --check script.js
 ```
 
