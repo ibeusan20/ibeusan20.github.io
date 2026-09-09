@@ -1,4 +1,7 @@
 :root {
+  --site-font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-font-sans-serif: var(--site-font);
+  --bs-body-font-family: var(--site-font);
   --page-bg-color: #07111f;
   --page-bg:
     radial-gradient(circle at 15% 20%, rgb(56 189 248 / 14%), transparent 25%),
@@ -28,21 +31,23 @@ html {
 body {
   color: var(--text-main);
   background: var(--page-bg);
+  font-family: var(--site-font);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-body::after {
+.scroll-progress {
   position: fixed;
   inset: auto 0 0;
   z-index: 1100;
   height: .2rem;
   background: linear-gradient(90deg, var(--accent), var(--accent-secondary));
-  content: "";
+  contain: strict;
   pointer-events: none;
-  transform: scaleX(var(--scroll-progress, 0));
+  transform: scaleX(0);
   transform-origin: left;
+  will-change: transform;
 }
 
 /* Shared standalone pages (recovery and local setup). */
@@ -58,7 +63,9 @@ body::after {
   margin: 0;
   padding: 1.5rem;
   place-items: center;
-  font: 1rem/1.5 system-ui, sans-serif;
+  font-family: var(--site-font);
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
 .utility-card {
@@ -141,6 +148,7 @@ body::after {
   border: 1px solid var(--line);
   border-radius: .75rem;
   background: rgb(255 255 255 / 6%);
+  font-family: inherit;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   line-height: 1.6;

@@ -20,6 +20,7 @@
   <meta name="description"
     content="Ivan Beusan – aspiring software developer with an engineering approach to full-stack, backend, mobile and API development.">
   <meta name="robots" content="index, follow">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://ivanbeusan.from.hr/">
 
   <meta property="og:title" content="Ivan Beusan">
@@ -43,10 +44,9 @@
   <meta name="twitter:image:alt" content="Ivan Beusan – software engineer">
   <meta name="theme-color" content="#07111f">
 
-  <link rel="icon" type="image/svg+xml"
-    href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" rx="22" fill="%2307111f"/%3E%3Ctext x="50" y="60" text-anchor="middle" font-size="42" font-family="Arial, sans-serif" fill="%237dd3fc"%3EIB%3C/text%3E%3C/svg%3E'>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
   <link rel="stylesheet" href="styles.css">
@@ -115,6 +115,8 @@
 </head>
 
 <body class="min-vh-100 d-flex flex-column">
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
   <header
     class="site-controls container-fluid position-fixed top-0 start-0 p-3 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2">
     <a class="site-brand position-absolute top-50 start-0 translate-middle-y ms-3 d-none d-lg-inline-flex align-items-center"
@@ -173,7 +175,8 @@
     </section>
   </main>
 
-  <div class="modal fade" id="contactModal" tabindex="-1" aria-labelledby="contactModalTitle" aria-hidden="true">
+  <div class="modal fade" id="contactModal" tabindex="-1" role="dialog"
+    aria-labelledby="contactModalTitle" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
@@ -216,7 +219,7 @@
     </div>
   </div>
 
-  <div class="modal fade" id="privacyModal" tabindex="-1" aria-labelledby="privacyModalTitle"
+  <div class="modal fade" id="privacyModal" tabindex="-1" role="dialog" aria-labelledby="privacyModalTitle"
     aria-describedby="privacySummary" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
       <div class="modal-content">
@@ -291,9 +294,9 @@
     </div>
   </footer>
 
-  <div class="time-widget" id="timeWidget" aria-label="Trenutačno lokalno vrijeme u Zagrebu">
+  <div class="time-widget" id="timeWidget" role="timer" aria-label="Trenutačno lokalno vrijeme u Zagrebu">
     <span id="timeLabel">Zagreb</span>
-    <time id="localTime"></time>
+    <time id="localTime" datetime="00:00:00">--:--:--</time>
   </div>
 
   <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
@@ -302,7 +305,7 @@
     </div>
   </div>
 
-  <aside class="privacy-banner" id="privacyBanner" role="dialog" aria-labelledby="privacyBannerTitle"
+  <div class="privacy-banner" id="privacyBanner" role="dialog" aria-labelledby="privacyBannerTitle"
     aria-describedby="privacyBannerText" hidden>
     <div class="privacy-banner-copy">
       <h2 class="h6 mb-1" id="privacyBannerTitle"></h2>
@@ -313,7 +316,7 @@
       <button class="btn privacy-choice-btn" id="privacyRejectBtn" type="button"></button>
       <button class="btn privacy-choice-btn" id="privacyAcceptBtn" type="button"></button>
     </div>
-  </aside>
+  </div>
 
 </body>
 

@@ -57,6 +57,7 @@ const contactNote = document.getElementById("contactNote");
 const contactName = document.getElementById("contactName");
 const timeWidget = document.getElementById("timeWidget");
 const localTime = document.getElementById("localTime");
+const scrollProgress = document.getElementById("scrollProgress");
 
 let titleTypingFrame;
 const analytics = createSiteAnalytics(analyticsConfig);
@@ -305,6 +306,7 @@ function renderLanguage(animateTitle = false) {
   document.documentElement.lang = currentLang;
   document.title = t.pageTitle;
   updateLocalTime();
+  requestAnimationFrame(updateScrollProgress);
 }
 
 langToggleBtn.addEventListener("click", () => {
@@ -405,7 +407,7 @@ function updateScrollProgress() {
   const progress = scrollableHeight > 0
     ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
     : 0;
-  document.documentElement.style.setProperty("--scroll-progress", String(progress));
+  scrollProgress.style.transform = `scaleX(${progress})`;
 }
 
 window.addEventListener("scroll", () => {

@@ -119,7 +119,7 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     if (initialized) return;
     initialized = true;
     currentChoice = readChoice();
-/////////////////////////////////////////////////// 
+    /////////////////////////////////////////////////// 
     if (currentChoice === null) {
       currentChoice = "granted";
       saveChoice("granted");
