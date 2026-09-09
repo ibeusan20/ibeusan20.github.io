@@ -5,11 +5,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'sha256-bDO6RPAtQgUIJcjVFY1uEP9t8v8akyQdpPC2TfabwWQ=' 'sha256-leGwC4SgaCg50oXIoSEMNdasMRTsfJVmhfHDH8kFehY=' 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE=' https://cdn.jsdelivr.net https://gc.zgo.at https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://ibeusan20.goatcounter.com https://cloud.umami.is https://formspree.io; img-src 'self' data: https://ibeusan20.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; upgrade-insecure-requests">
+    content="default-src 'self'; script-src 'self' 'sha256-O18RWx0uexKo+G5sB3wOWSejc5ZZ7O7urTgMjyB3WWc=' 'sha256-leGwC4SgaCg50oXIoSEMNdasMRTsfJVmhfHDH8kFehY=' 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE=' https://cdn.jsdelivr.net https://gc.zgo.at https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://ibeusan20.goatcounter.com https://cloud.umami.is https://formspree.io; img-src 'self' data: https://ibeusan20.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; upgrade-insecure-requests">
   <script>
     document.documentElement.classList.add("language-loading");
     try {
-      if (localStorage.getItem("themePreference") === "light") {
+      const savedTheme = localStorage.getItem("themePreference");
+      if (savedTheme === "light"
+        || (savedTheme !== "dark" && window.matchMedia("(prefers-color-scheme: light)").matches)) {
         document.documentElement.classList.add("theme-light");
         document.documentElement.setAttribute("data-bs-theme", "light");
       }
@@ -130,7 +132,7 @@
       ivanbeusan.from.hr
     </a>
     <button class="btn control-btn secondary-control" id="themeToggleBtn" type="button"
-      aria-label="Promijeni temu" aria-pressed="false">
+      aria-label="Prebaci na svijetlu temu">
       <span class="control-icon" aria-hidden="true">
         <svg viewBox="0 0 24 24" focusable="false">
           <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
@@ -307,7 +309,7 @@
   </div>
 
   <footer class="site-footer position-relative text-center py-3">
-    <p class="small mb-1">© <span id="current-year"></span> Ivan Beusan</p>
+    <p class="small mb-1">© <span id="current-year"></span> Ivan Beusan · v<span id="site-version">2.0.0</span></p>
     <div class="privacy-footer-links small">
       <button class="privacy-link btn btn-link small" id="privacyOpenBtn" type="button"
         aria-controls="privacyModal" aria-haspopup="dialog">Politika privatnosti</button>

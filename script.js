@@ -1,4 +1,4 @@
-const { socialLinks, technologyIconFiles, storageKeys, analytics: analyticsConfig, typingInterval } = window.siteConfig;
+const { siteVersion, socialLinks, technologyIconFiles, storageKeys, analytics: analyticsConfig, typingInterval } = window.siteConfig;
 const { translations } = window.siteContent;
 
 /*
@@ -18,18 +18,22 @@ function getInitialLanguage() {
 }
 
 let currentLang = getInitialLanguage();
-let currentTheme = getStoredPreference(storageKeys.theme) === "light" ? "light" : "dark";
+const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: light)");
+const savedTheme = getStoredPreference(storageKeys.theme);
+let themePreference = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "auto";
+let currentTheme = themePreference === "auto" ? (colorSchemeQuery.matches ? "light" : "dark") : themePreference;
 const savedContrast = getStoredPreference(storageKeys.contrast);
 let currentContrast = savedContrast === "high"
   || (savedContrast !== "normal" && window.matchMedia("(prefers-contrast: more)").matches)
   ? "high"
   : "normal";
 
-function applyTheme(theme) {
-  currentTheme = theme;
-  document.documentElement.classList.toggle("theme-light", theme === "light");
-  document.body.classList.toggle("theme-light", theme === "light");
-  document.documentElement.setAttribute("data-bs-theme", theme);
+function applyTheme(preference) {
+  themePreference = preference;
+  currentTheme = preference === "auto" ? (colorSchemeQuery.matches ? "light" : "dark") : preference;
+  document.documentElement.classList.toggle("theme-light", currentTheme === "light");
+  document.body.classList.toggle("theme-light", currentTheme === "light");
+  document.documentElement.setAttribute("data-bs-theme", currentTheme);
   updateBrowserThemeColor();
 }
 
@@ -47,7 +51,12 @@ function updateBrowserThemeColor() {
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
 }
 
-applyTheme(currentTheme);
+function getNextThemePreference() {
+  if (themePreference === "auto") return currentTheme === "light" ? "dark" : "light";
+  return themePreference === "light" ? "dark" : "auto";
+}
+
+applyTheme(themePreference);
 applyContrast(currentContrast);
 
 const eyebrowText = document.getElementById("eyebrowText");
@@ -299,20 +308,20 @@ function renderControls() {
   skipLink.textContent = t.skipLink;
   toastCloseBtn.setAttribute("aria-label", t.ariaToastClose);
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
-  themeToggleText.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
+  const nextTheme = getNextThemePreference();
+  themeToggleText.textContent = nextTheme === "light" ? t.themeLight : nextTheme === "dark" ? t.themeDark : t.themeAuto;
   contrastToggleText.textContent = currentContrast === "high" ? t.contrastNormal : t.contrastHigh;
 
   langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
   themeToggleBtn.setAttribute(
     "aria-label",
-    currentTheme === "dark" ? t.ariaThemeToLight : t.ariaThemeToDark
+    nextTheme === "light" ? t.ariaThemeToLight : nextTheme === "dark" ? t.ariaThemeToDark : t.ariaThemeToAuto
   );
   contrastToggleBtn.setAttribute(
     "aria-label",
     currentContrast === "high" ? t.ariaContrastToNormal : t.ariaContrastToHigh
   );
   contactOpenBtn.setAttribute("aria-label", t.ariaContactOpen);
-  themeToggleBtn.setAttribute("aria-pressed", String(currentTheme === "light"));
   contrastToggleBtn.setAttribute("aria-pressed", String(currentContrast === "high"));
   timeWidget.setAttribute("aria-label", t.ariaLocalTime);
 }
@@ -364,13 +373,19 @@ langToggleBtn.addEventListener("click", () => {
 });
 
 themeToggleBtn.addEventListener("click", () => {
-  const nextTheme = currentTheme === "dark" ? "light" : "dark";
+  const nextTheme = getNextThemePreference();
   applyTheme(nextTheme);
   savePreference(storageKeys.theme, nextTheme);
   renderControls();
 
   const t = translations[currentLang];
-  showToast(nextTheme === "light" ? t.toastThemeLight : t.toastThemeDark);
+  showToast(nextTheme === "light" ? t.toastThemeLight : nextTheme === "dark" ? t.toastThemeDark : t.toastThemeAuto);
+});
+
+colorSchemeQuery.addEventListener("change", () => {
+  if (themePreference !== "auto") return;
+  applyTheme("auto");
+  renderControls();
 });
 
 contrastToggleBtn.addEventListener("click", () => {
@@ -428,9 +443,14 @@ contactForm.addEventListener("submit", async (event) => {
 });
 
 const yearElement = document.getElementById("current-year");
+const versionElement = document.getElementById("site-version");
 
 if (yearElement) {
   yearElement.textContent = new Date().getFullYear();
+}
+
+if (versionElement) {
+  versionElement.textContent = siteVersion;
 }
 
 let timeFormatter;
