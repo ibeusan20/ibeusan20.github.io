@@ -36,6 +36,7 @@ const heroIntro = document.getElementById("heroIntro");
 const linksTitle = document.getElementById("linksTitle");
 const futureTitle = document.getElementById("futureTitle");
 const footerNote = document.getElementById("footerNote");
+const skipLink = document.getElementById("skipLink");
 const cloudLinks = document.getElementById("cloudLinks");
 const futureGrid = document.getElementById("futureGrid");
 const langToggleBtn = document.getElementById("langToggleBtn");
@@ -49,6 +50,7 @@ const cancelContactBtn = document.getElementById("cancelContactBtn");
 const sendMailBtn = document.getElementById("sendMailBtn");
 const toast = document.getElementById("toast");
 const toastMessage = document.getElementById("toastMessage");
+const toastCloseBtn = document.getElementById("toastCloseBtn");
 const contactModalTitle = document.getElementById("contactModalTitle");
 const labelName = document.getElementById("labelName");
 const labelEmail = document.getElementById("labelEmail");
@@ -75,10 +77,13 @@ const privacy = createSitePrivacy({
 function openContactModal() { bootstrap.Modal.getOrCreateInstance(contactModal).show(); }
 
 function showToast(message, type = "") {
-  toastMessage.textContent = message;
+  const isError = type === "error";
+  toast.setAttribute("role", isError ? "alert" : "status");
+  toast.setAttribute("aria-live", isError ? "assertive" : "polite");
   toast.classList.toggle("toast-success", type === "success");
-  toast.classList.toggle("toast-error", type === "error");
-  bootstrap.Toast.getOrCreateInstance(toast, { delay: 2200 }).show();
+  toast.classList.toggle("toast-error", isError);
+  toastMessage.textContent = message;
+  bootstrap.Toast.getOrCreateInstance(toast, { delay: 7000 }).show();
 }
 
 async function sharePage() {
@@ -110,34 +115,39 @@ async function sharePage() {
     trackUmamiEvent("share_page", { method: "fallback_copy" });
     showToast(t.toastLinkCopied);
   } catch {
-    showToast(t.toastShareFailed);
+    showToast(t.toastShareFailed, "error");
   }
 }
 
 function renderLinks() {
   cloudLinks.innerHTML = "";
   socialLinks.forEach(link => {
-    const element = document.createElement(link.action === "contact" ? "button" : "a");
+    const element = document.createElement(link.action ? "button" : "a");
     const label = currentLang === "hr" ? (link.labelHr || link.label) : (link.labelEn || link.label);
     element.className = "cloud-link btn rounded-pill d-inline-flex align-items-center gap-2";
     element.innerHTML = `<span class="icon-wrap"><img src="${getLinkIcon(link.icon)}" alt="" width="20" height="20"></span><span>${label}</span>`;
     if (link.action === "contact") {
       element.type = "button";
+      element.setAttribute("aria-controls", "contactModal");
+      element.setAttribute("aria-haspopup", "dialog");
       element.addEventListener("click", () => {
         trackUmamiEvent("contact_modal_open", { source: "links" });
         openContactModal();
         showToast(translations[currentLang].toastContactOpened);
       });
     } else if (link.action === "share") {
-      element.href = "#";
-      element.addEventListener("click", event => {
-        event.preventDefault();
-        sharePage();
-      });
+      element.type = "button";
+      element.addEventListener("click", sharePage);
     } else {
       element.href = link.url;
       element.target = link.url.startsWith("http") ? "_blank" : "_self";
       if (element.target === "_blank") element.rel = link.relMe ? "me noopener noreferrer" : "noopener noreferrer";
+      if (element.target === "_blank") {
+        const newTabText = document.createElement("span");
+        newTabText.className = "visually-hidden";
+        newTabText.textContent = ` (${translations[currentLang].opensNewTab})`;
+        element.appendChild(newTabText);
+      }
       element.addEventListener("click", () => {
         trackUmamiEvent("social_link_click", {
           destination: (link.label || label).toLowerCase()
@@ -150,9 +160,10 @@ function renderLinks() {
 
 function renderFutureCards() {
   futureGrid.innerHTML = "";
-  translations[currentLang].futureCards.forEach(card => {
+  translations[currentLang].futureCards.forEach((card, index) => {
     const div = document.createElement("div");
     div.className = "col-12 col-md-6";
+    const titleId = `expertiseTitle${index}`;
     const skillTags = card.skills
       .map(skill => `<span class="skill-pill">${skill}</span>`)
       .join("");
@@ -164,13 +175,13 @@ function renderFutureCards() {
       .join("");
 
     div.innerHTML = `
-      <article class="expertise-card h-100">
+      <article class="expertise-card h-100" aria-labelledby="${titleId}">
         <div class="expertise-card-heading">
           <span class="expertise-icons" aria-hidden="true">${technologyIcons}</span>
-          <h3>${card.title}</h3>
+          <h3 id="${titleId}">${card.title}</h3>
         </div>
         <p>${card.text}</p>
-        <div class="d-flex flex-wrap gap-2 mt-auto" aria-label="${translations[currentLang].ariaTechnologies}">
+        <div class="d-flex flex-wrap gap-2 mt-auto" role="group" aria-label="${translations[currentLang].ariaTechnologies}">
           ${skillTags}${secondarySkillTags}
         </div>
       </article>
@@ -190,6 +201,7 @@ function typeHeroTitle(finalHtml) {
 
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     heroTitle.classList.remove("is-typing");
+    heroTitle.removeAttribute("aria-label");
     heroTitle.innerHTML = finalHtml;
     document.documentElement.classList.remove("language-loading");
     return;
@@ -198,6 +210,7 @@ function typeHeroTitle(finalHtml) {
   heroTitle.classList.add("is-typing");
 
   const plainText = stripHtml(finalHtml);
+  heroTitle.setAttribute("aria-label", plainText);
   const titleTemplate = document.createElement("div");
   titleTemplate.innerHTML = finalHtml;
   const highlightedText = titleTemplate.querySelector(".gradient-text")?.textContent || "";
@@ -206,7 +219,7 @@ function typeHeroTitle(finalHtml) {
   let index = 0;
   let lastStepTime = performance.now();
 
-  heroTitle.innerHTML = `<span id="typingText"></span><span class="typing-cursor">|</span>`;
+  heroTitle.innerHTML = `<span id="typingText" aria-hidden="true"></span><span class="typing-cursor" aria-hidden="true">|</span>`;
   const typingText = document.getElementById("typingText");
   const beforeHighlight = document.createTextNode("");
   const highlightedTextNode = document.createElement("span");
@@ -240,6 +253,7 @@ function typeHeroTitle(finalHtml) {
       titleTypingFrame = requestAnimationFrame(step);
     } else {
       heroTitle.innerHTML = finalHtml;
+      heroTitle.removeAttribute("aria-label");
       document.documentElement.classList.remove("language-loading");
     }
   }
@@ -260,6 +274,8 @@ function renderControls() {
   const t = translations[currentLang];
 
   contactOpenBtn.textContent = t.contactButton;
+  skipLink.textContent = t.skipLink;
+  toastCloseBtn.setAttribute("aria-label", t.ariaToastClose);
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
   themeToggleText.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
 
@@ -275,6 +291,7 @@ function renderControls() {
 
 function renderLanguage(animateTitle = false) {
   const t = translations[currentLang];
+  document.documentElement.lang = currentLang;
 
   eyebrowText.textContent = getGreetingText();
 
@@ -282,6 +299,7 @@ function renderLanguage(animateTitle = false) {
     typeHeroTitle(t.title);
   } else {
     heroTitle.classList.remove("is-typing");
+    heroTitle.removeAttribute("aria-label");
     heroTitle.innerHTML = t.title;
   }
 
@@ -303,7 +321,6 @@ function renderLanguage(animateTitle = false) {
   renderLinks();
   renderFutureCards();
   renderControls();
-  document.documentElement.lang = currentLang;
   document.title = t.pageTitle;
   updateLocalTime();
   requestAnimationFrame(updateScrollProgress);
@@ -341,6 +358,7 @@ contactModal.addEventListener("shown.bs.modal", () => {
 contactForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
+  contactForm.setAttribute("aria-busy", "true");
   sendMailBtn.disabled = true;
   sendMailBtn.textContent = translations[currentLang].sending;
 
@@ -365,6 +383,7 @@ contactForm.addEventListener("submit", async (event) => {
     trackUmamiEvent("contact_form_submit", { status: "network_error" });
     showToast(translations[currentLang].sendNetworkError, "error");
   } finally {
+    contactForm.removeAttribute("aria-busy");
     sendMailBtn.disabled = false;
     sendMailBtn.textContent = translations[currentLang].send;
   }

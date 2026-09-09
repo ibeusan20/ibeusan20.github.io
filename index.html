@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'sha256-I5/tlxjkI3SDhQaJB7Ixg5gFyhINOGM7WjDm/g681kA=' 'sha256-leGwC4SgaCg50oXIoSEMNdasMRTsfJVmhfHDH8kFehY=' https://cdn.jsdelivr.net https://gc.zgo.at https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://ibeusan20.goatcounter.com https://cloud.umami.is https://formspree.io; img-src 'self' data: https://ibeusan20.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; upgrade-insecure-requests">
+    content="default-src 'self'; script-src 'self' 'sha256-I5/tlxjkI3SDhQaJB7Ixg5gFyhINOGM7WjDm/g681kA=' 'sha256-leGwC4SgaCg50oXIoSEMNdasMRTsfJVmhfHDH8kFehY=' 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE=' https://cdn.jsdelivr.net https://gc.zgo.at https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://ibeusan20.goatcounter.com https://cloud.umami.is https://formspree.io; img-src 'self' data: https://ibeusan20.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; upgrade-insecure-requests">
   <script>
     document.documentElement.classList.add("language-loading");
     try {
@@ -115,12 +115,13 @@
 </head>
 
 <body class="min-vh-100 d-flex flex-column">
+  <a class="skip-link" id="skipLink" href="#mainContent">Preskoči na glavni sadržaj</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <header
     class="site-controls container-fluid position-fixed top-0 start-0 p-3 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2">
     <a class="site-brand position-absolute top-50 start-0 translate-middle-y ms-3 d-none d-lg-inline-flex align-items-center"
-      href="https://ivanbeusan.from.hr/" aria-label="Početna stranica Ivan Beusan">
+      href="https://ivanbeusan.from.hr/" aria-label="Početna stranica Ivan Beusan" aria-current="page">
       ivanbeusan.from.hr
     </a>
     <button class="btn control-btn secondary-control" id="themeToggleBtn" type="button"
@@ -134,22 +135,24 @@
       <span class="control-label" id="themeToggleText">Tema</span>
     </button>
     <button class="btn control-btn" id="langToggleBtn" type="button" aria-label="Promijeni jezik">HR / ENG</button>
-    <button class="btn control-btn" id="contactOpenBtn" type="button"
+    <button class="btn control-btn" id="contactOpenBtn" type="button" aria-controls="contactModal"
+      aria-haspopup="dialog"
       aria-label="Otvori kontakt formu">Kontakt</button>
   </header>
 
-  <main class="container position-relative flex-grow-1 d-flex flex-column align-items-start py-5">
-    <section class="hero-card card w-100 border-0 overflow-hidden">
+  <main class="container position-relative flex-grow-1 d-flex flex-column align-items-start py-5"
+    id="mainContent" tabindex="-1">
+    <section class="hero-card card w-100 border-0 overflow-hidden" aria-labelledby="heroTitle">
       <div class="card-body p-4 p-md-5">
         <div class="row">
           <div class="col-12">
-            <div class="eyebrow badge rounded-pill fw-normal mb-3" id="eyebrowText"></div>
+            <div class="eyebrow badge rounded-pill fw-normal mb-3" id="eyebrowText">Softverski developer u razvoju</div>
             <h1 class="display-3 fw-bold lh-1 mb-3" id="heroTitle">
               Bok, ja sam <span class="gradient-text">Ivan Beusan</span>
             </h1>
 
-            <p class="links-title small text-uppercase fw-semibold mb-2" id="linksTitle"></p>
-            <div class="d-flex flex-wrap gap-3" id="cloudLinks"></div>
+            <p class="links-title small text-uppercase fw-semibold mb-2" id="linksTitle">Moji linkovi:</p>
+            <nav class="d-flex flex-wrap gap-3" id="cloudLinks" aria-labelledby="linksTitle"></nav>
 
             <p class="intro lead mt-4 mb-0" id="heroIntro">
               Završio sam diplomski studij Informacijsko i programsko inženjerstvo (IPI) na Fakultetu organizacije
@@ -169,8 +172,8 @@
     </section>
 
     <section class="expertise-panel w-100 mt-4" aria-labelledby="futureTitle">
-      <h2 class="future-title h3 mb-2" id="futureTitle"></h2>
-      <p class="footer-note mb-4" id="footerNote"></p>
+      <h2 class="future-title h3 mb-2" id="futureTitle">Područja rada i tehnologije</h2>
+      <p class="footer-note mb-4" id="footerNote">Tehnologije i alati koje koristim.</p>
       <div class="row g-3" id="futureGrid"></div>
     </section>
   </main>
@@ -180,7 +183,7 @@
     <div class="modal-dialog modal-dialog-centered">
       <div class="modal-content">
         <div class="modal-header">
-          <h2 class="modal-title fs-4" id="contactModalTitle"></h2>
+          <h2 class="modal-title fs-4" id="contactModalTitle">Kontakt forma</h2>
           <button class="btn-close" id="contactCloseBtn" type="button" data-bs-dismiss="modal"
             aria-label="Zatvori"></button>
         </div>
@@ -188,31 +191,31 @@
         <form id="contactForm" action="https://formspree.io/f/mnjobzrg" method="POST">
           <div class="modal-body">
             <div class="mb-3">
-              <label class="form-label" id="labelName" for="contactName"></label>
+              <label class="form-label" id="labelName" for="contactName">Ime</label>
               <input class="form-control" id="contactName" name="name" type="text" autocomplete="name"
                 maxlength="100" required>
             </div>
 
             <div class="mb-3">
-              <label class="form-label" id="labelEmail" for="contactEmail"></label>
+              <label class="form-label" id="labelEmail" for="contactEmail">Email</label>
               <input class="form-control" id="contactEmail" name="email" type="email" autocomplete="email"
                 maxlength="254" required>
             </div>
 
             <div class="mb-3">
-              <label class="form-label" id="labelMessage" for="contactMessage"></label>
+              <label class="form-label" id="labelMessage" for="contactMessage">Poruka</label>
               <textarea class="form-control" id="contactMessage" name="message" rows="5" maxlength="4000"
                 required></textarea>
             </div>
 
             <input type="hidden" name="subject" value="Poruka sa osobne stranice">
-            <p class="form-text mb-0" id="contactNote"></p>
+            <p class="form-text mb-0" id="contactNote">Ako kontakt forma ne radi, javite mi se putem LinkedIna.</p>
           </div>
 
           <div class="modal-footer">
             <button class="btn btn-outline-secondary" id="cancelContactBtn" type="button"
-              data-bs-dismiss="modal"></button>
-            <button class="btn btn-primary" id="sendMailBtn" type="submit"></button>
+              data-bs-dismiss="modal">Odustani</button>
+            <button class="btn btn-primary" id="sendMailBtn" type="submit">Pošalji email</button>
           </div>
         </form>
       </div>
@@ -290,7 +293,8 @@
   <footer class="site-footer position-relative text-center py-3">
     <p class="small mb-1">© <span id="current-year"></span> Ivan Beusan</p>
     <div class="privacy-footer-links small">
-      <button class="privacy-link btn btn-link p-0 small" id="privacyOpenBtn" type="button"></button>
+      <button class="privacy-link btn btn-link small" id="privacyOpenBtn" type="button"
+        aria-controls="privacyModal" aria-haspopup="dialog">Politika privatnosti</button>
     </div>
   </footer>
 
@@ -300,23 +304,28 @@
   </div>
 
   <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
-    <div class="toast border-0 text-center" id="toast" role="status" aria-live="polite" aria-atomic="true">
-      <div class="toast-body" id="toastMessage"></div>
+    <div class="toast border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body d-flex align-items-center gap-2">
+        <span class="flex-grow-1 text-center" id="toastMessage"></span>
+        <button class="btn-close flex-shrink-0" id="toastCloseBtn" type="button" data-bs-dismiss="toast"
+          aria-label="Zatvori obavijest"></button>
+      </div>
     </div>
   </div>
 
-  <div class="privacy-banner" id="privacyBanner" role="dialog" aria-labelledby="privacyBannerTitle"
-    aria-describedby="privacyBannerText" hidden>
+  <section class="privacy-banner" id="privacyBanner" aria-labelledby="privacyBannerTitle"
+    aria-describedby="privacyBannerText" aria-live="polite" hidden>
     <div class="privacy-banner-copy">
       <h2 class="h6 mb-1" id="privacyBannerTitle"></h2>
       <p class="small mb-0" id="privacyBannerText"></p>
     </div>
     <div class="privacy-actions">
-      <button class="btn privacy-details-btn" id="privacyDetailsBtn" type="button"></button>
+      <button class="btn privacy-details-btn" id="privacyDetailsBtn" type="button" aria-controls="privacyModal"
+        aria-haspopup="dialog"></button>
       <button class="btn privacy-choice-btn" id="privacyRejectBtn" type="button"></button>
       <button class="btn privacy-choice-btn" id="privacyAcceptBtn" type="button"></button>
     </div>
-  </div>
+  </section>
 
 </body>
 

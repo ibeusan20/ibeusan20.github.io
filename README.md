@@ -35,7 +35,8 @@ Skripte se učitavaju ovim redom: `site.config.js` i `site.content.js` daju poda
 - Ne spremati tajne, recovery fraze ni osobne podatke u javne datoteke.
 - Ne učitavati opcionalnu analitiku prije privole i ne dodavati paralelno automatsko i ručno praćenje istog događaja.
 - Ne slati vrijednosti obrazaca, identifikatore posjetitelja ni URL query/hash podatke u analitiku. Poštivati Do Not Track.
-- Nakon promjene provjeri početnu stranicu u oba jezika, obje teme i kontakt formu na desktopu i mobitelu.
+- Očuvati vidljiv fokus, skip link, semantičke gumbe i povezanost labela/ARIA atributa s postojećim elementima.
+- Nakon promjene provjeri početnu stranicu u oba jezika i obje teme, tipkovničku navigaciju, reduced-motion, kontakt formu te prikaz na desktopu i mobitelu.
 
 ## Lokalna provjera
 

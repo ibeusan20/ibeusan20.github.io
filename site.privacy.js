@@ -44,6 +44,29 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
 
   let currentChoice = null;
   let initialized = false;
+  let bannerObserver = null;
+
+  function updateBannerSpace() {
+    const spacing = Math.ceil(banner.getBoundingClientRect().height + 32);
+    document.documentElement.style.setProperty("--privacy-banner-space", `${spacing}px`);
+  }
+
+  function setBannerVisible(visible) {
+    banner.hidden = !visible;
+    document.body.classList.toggle("privacy-banner-open", visible);
+
+    if (visible) {
+      updateBannerSpace();
+      if (typeof ResizeObserver === "function") {
+        bannerObserver ??= new ResizeObserver(updateBannerSpace);
+        bannerObserver.observe(banner);
+      }
+      return;
+    }
+
+    bannerObserver?.disconnect();
+    document.documentElement.style.removeProperty("--privacy-banner-space");
+  }
 
   function readChoice() {
     const rawValue = storage.get(config.storageKey);
@@ -106,7 +129,7 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     currentChoice = choice;
     saveChoice(choice);
     onConsentChange(choice === "granted");
-    banner.hidden = true;
+    setBannerVisible(false);
     renderLanguage();
     bootstrap.Modal.getOrCreateInstance(modalElement).hide();
 
@@ -119,6 +142,7 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     if (initialized) return;
     initialized = true;
     currentChoice = readChoice();
+
     /////////////////////////////////////////////////// 
     if (currentChoice === null) {
       currentChoice = "granted";
