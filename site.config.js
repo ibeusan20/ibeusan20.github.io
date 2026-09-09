@@ -29,6 +29,7 @@ window.siteConfig = Object.freeze({
   storageKeys: {
     language: "siteLanguage",
     theme: "themePreference",
+    contrast: "contrastPreference",
     analyticsConsent: "analyticsConsent"
   },
 

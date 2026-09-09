@@ -19,16 +19,36 @@ function getInitialLanguage() {
 
 let currentLang = getInitialLanguage();
 let currentTheme = getStoredPreference(storageKeys.theme) === "light" ? "light" : "dark";
+const savedContrast = getStoredPreference(storageKeys.contrast);
+let currentContrast = savedContrast === "high"
+  || (savedContrast !== "normal" && window.matchMedia("(prefers-contrast: more)").matches)
+  ? "high"
+  : "normal";
 
 function applyTheme(theme) {
   currentTheme = theme;
   document.documentElement.classList.toggle("theme-light", theme === "light");
   document.body.classList.toggle("theme-light", theme === "light");
   document.documentElement.setAttribute("data-bs-theme", theme);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", theme === "light" ? "#edf3f9" : "#07111f");
+  updateBrowserThemeColor();
+}
+
+function applyContrast(contrast) {
+  currentContrast = contrast;
+  document.documentElement.classList.toggle("contrast-high", contrast === "high");
+  document.body.classList.toggle("contrast-high", contrast === "high");
+  updateBrowserThemeColor();
+}
+
+function updateBrowserThemeColor() {
+  const color = currentContrast === "high"
+    ? (currentTheme === "light" ? "#ffffff" : "#000000")
+    : (currentTheme === "light" ? "#edf3f9" : "#07111f");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
 }
 
 applyTheme(currentTheme);
+applyContrast(currentContrast);
 
 const eyebrowText = document.getElementById("eyebrowText");
 const heroTitle = document.getElementById("heroTitle");
@@ -41,8 +61,10 @@ const cloudLinks = document.getElementById("cloudLinks");
 const futureGrid = document.getElementById("futureGrid");
 const langToggleBtn = document.getElementById("langToggleBtn");
 const themeToggleBtn = document.getElementById("themeToggleBtn");
+const contrastToggleBtn = document.getElementById("contrastToggleBtn");
 const contactOpenBtn = document.getElementById("contactOpenBtn");
 const themeToggleText = document.getElementById("themeToggleText");
+const contrastToggleText = document.getElementById("contrastToggleText");
 const contactModal = document.getElementById("contactModal");
 const contactForm = document.getElementById("contactForm");
 const contactCloseBtn = document.getElementById("contactCloseBtn");
@@ -278,14 +300,20 @@ function renderControls() {
   toastCloseBtn.setAttribute("aria-label", t.ariaToastClose);
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
   themeToggleText.textContent = currentTheme === "dark" ? t.themeLight : t.themeDark;
+  contrastToggleText.textContent = currentContrast === "high" ? t.contrastNormal : t.contrastHigh;
 
   langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
   themeToggleBtn.setAttribute(
     "aria-label",
     currentTheme === "dark" ? t.ariaThemeToLight : t.ariaThemeToDark
   );
+  contrastToggleBtn.setAttribute(
+    "aria-label",
+    currentContrast === "high" ? t.ariaContrastToNormal : t.ariaContrastToHigh
+  );
   contactOpenBtn.setAttribute("aria-label", t.ariaContactOpen);
   themeToggleBtn.setAttribute("aria-pressed", String(currentTheme === "light"));
+  contrastToggleBtn.setAttribute("aria-pressed", String(currentContrast === "high"));
   timeWidget.setAttribute("aria-label", t.ariaLocalTime);
 }
 
@@ -343,6 +371,16 @@ themeToggleBtn.addEventListener("click", () => {
 
   const t = translations[currentLang];
   showToast(nextTheme === "light" ? t.toastThemeLight : t.toastThemeDark);
+});
+
+contrastToggleBtn.addEventListener("click", () => {
+  const nextContrast = currentContrast === "high" ? "normal" : "high";
+  applyContrast(nextContrast);
+  savePreference(storageKeys.contrast, nextContrast);
+  renderControls();
+
+  const t = translations[currentLang];
+  showToast(nextContrast === "high" ? t.toastContrastHigh : t.toastContrastNormal);
 });
 
 contactOpenBtn.addEventListener("click", () => {

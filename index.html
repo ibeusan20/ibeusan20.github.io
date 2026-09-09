@@ -5,13 +5,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' 'sha256-I5/tlxjkI3SDhQaJB7Ixg5gFyhINOGM7WjDm/g681kA=' 'sha256-leGwC4SgaCg50oXIoSEMNdasMRTsfJVmhfHDH8kFehY=' 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE=' https://cdn.jsdelivr.net https://gc.zgo.at https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://ibeusan20.goatcounter.com https://cloud.umami.is https://formspree.io; img-src 'self' data: https://ibeusan20.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; upgrade-insecure-requests">
+    content="default-src 'self'; script-src 'self' 'sha256-bDO6RPAtQgUIJcjVFY1uEP9t8v8akyQdpPC2TfabwWQ=' 'sha256-leGwC4SgaCg50oXIoSEMNdasMRTsfJVmhfHDH8kFehY=' 'sha256-vvt4KWwuNr51XfE5m+hzeNEGhiOfZzG97ccfqGsPwvE=' https://cdn.jsdelivr.net https://gc.zgo.at https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://ibeusan20.goatcounter.com https://cloud.umami.is https://formspree.io; img-src 'self' data: https://ibeusan20.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; upgrade-insecure-requests">
   <script>
     document.documentElement.classList.add("language-loading");
     try {
       if (localStorage.getItem("themePreference") === "light") {
         document.documentElement.classList.add("theme-light");
         document.documentElement.setAttribute("data-bs-theme", "light");
+      }
+      const savedContrast = localStorage.getItem("contrastPreference");
+      if (savedContrast === "high"
+        || (savedContrast !== "normal" && window.matchMedia("(prefers-contrast: more)").matches)) {
+        document.documentElement.classList.add("contrast-high");
       }
     } catch { /* Storage can be unavailable in strict privacy modes. */ }
   </script>
@@ -133,6 +138,17 @@
         </svg>
       </span>
       <span class="control-label" id="themeToggleText">Tema</span>
+    </button>
+    <button class="btn control-btn secondary-control" id="contrastToggleBtn" type="button"
+      aria-label="Uključi visoki kontrast" aria-pressed="false">
+      <span class="control-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12Z" fill="none"
+            stroke="currentColor" stroke-width="1.8" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="control-label" id="contrastToggleText">Visoki kontrast</span>
     </button>
     <button class="btn control-btn" id="langToggleBtn" type="button" aria-label="Promijeni jezik">HR / ENG</button>
     <button class="btn control-btn" id="contactOpenBtn" type="button" aria-controls="contactModal"
