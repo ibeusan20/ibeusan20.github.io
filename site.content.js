@@ -96,7 +96,7 @@ window.siteContent = Object.freeze({
         { icons: ["kotlin", "android", "flutter"], title: "Mobilne i povezane aplikacije", text: "Razvoj nativnih i višeplatformskih mobilnih aplikacija povezanih s API-jima, bazama podataka i vanjskim servisima.", skills: ["Kotlin", "Jetpack Compose", "Flutter", "Firebase / Firestore", "Retrofit"] },
         { icons: ["python", "cplusplus"], title: "AI, podaci i ugrađeni sustavi", text: "Primjena Pythona u obradi podataka, automatizaciji i AI/ML rješenjima te C++-a u radu s mikrokontrolerima i ugrađenim sustavima.", skills: ["Python", "AI/ML", "C++", "Arduino / IoT"] },
         { icons: ["security", "biometrics"], title: "Sigurnost i biometrija", text: "Rad sa sigurnosnim i biometrijskim funkcionalnostima, uključujući autentikaciju, kriptografske koncepte, prepoznavanje lica te QR/bar-kod identifikaciju.", skills: ["Sigurnost aplikacija", "Kriptografija", "Autentikacija", "Biometrija", "Prepoznavanje lica"] },
-        { icons: ["engineering"], title: "Softversko inženjerstvo i kvaliteta", text: "Strukturiran pristup razvoju — od analize i objektno orijentiranog dizajna do verzioniranja, testiranja, timske isporuke i održavanja.", skills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"] }
+        { icons: ["engineering"], title: "Programsko inženjerstvo i kvaliteta", text: "Strukturiran pristup razvoju — od analize i objektno orijentiranog dizajna do verzioniranja, testiranja, timske isporuke i održavanja.", skills: ["OOP", "Git", "Software Testing", "Agile Development", "Project Management", "UI Design & Prototyping"] }
       ]
     },
     en: {
