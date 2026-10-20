@@ -1,4 +1,11 @@
-const { siteVersion, socialLinks, technologyIconFiles, storageKeys, analytics: analyticsConfig, typingInterval } = window.siteConfig;
+const {
+  siteVersion,
+  socialLinks,
+  technologyIconFiles,
+  storageKeys,
+  analytics: analyticsConfig,
+  typingInterval,
+} = window.siteConfig;
 const { translations } = window.siteContent;
 
 /*
@@ -14,24 +21,44 @@ const savePreference = storage.set;
 function getInitialLanguage() {
   const savedLang = getStoredPreference(storageKeys.language);
   if (savedLang === "hr" || savedLang === "en") return savedLang;
-  return (navigator.language || navigator.userLanguage || "hr").toLowerCase().startsWith("hr") ? "hr" : "en";
+  return (navigator.language || navigator.userLanguage || "hr")
+    .toLowerCase()
+    .startsWith("hr")
+    ? "hr"
+    : "en";
 }
 
 let currentLang = getInitialLanguage();
 const colorSchemeQuery = window.matchMedia("(prefers-color-scheme: light)");
 const savedTheme = getStoredPreference(storageKeys.theme);
-let themePreference = savedTheme === "light" || savedTheme === "dark" ? savedTheme : "auto";
-let currentTheme = themePreference === "auto" ? (colorSchemeQuery.matches ? "light" : "dark") : themePreference;
+let themePreference =
+  savedTheme === "light" || savedTheme === "dark" ? savedTheme : "auto";
+let currentTheme =
+  themePreference === "auto"
+    ? colorSchemeQuery.matches
+      ? "light"
+      : "dark"
+    : themePreference;
 const savedContrast = getStoredPreference(storageKeys.contrast);
-let currentContrast = savedContrast === "high"
-  || (savedContrast !== "normal" && window.matchMedia("(prefers-contrast: more)").matches)
-  ? "high"
-  : "normal";
+let currentContrast =
+  savedContrast === "high" ||
+  (savedContrast !== "normal" &&
+    window.matchMedia("(prefers-contrast: more)").matches)
+    ? "high"
+    : "normal";
 
 function applyTheme(preference) {
   themePreference = preference;
-  currentTheme = preference === "auto" ? (colorSchemeQuery.matches ? "light" : "dark") : preference;
-  document.documentElement.classList.toggle("theme-light", currentTheme === "light");
+  currentTheme =
+    preference === "auto"
+      ? colorSchemeQuery.matches
+        ? "light"
+        : "dark"
+      : preference;
+  document.documentElement.classList.toggle(
+    "theme-light",
+    currentTheme === "light",
+  );
   document.body.classList.toggle("theme-light", currentTheme === "light");
   document.documentElement.setAttribute("data-bs-theme", currentTheme);
   updateBrowserThemeColor();
@@ -39,20 +66,31 @@ function applyTheme(preference) {
 
 function applyContrast(contrast) {
   currentContrast = contrast;
-  document.documentElement.classList.toggle("contrast-high", contrast === "high");
+  document.documentElement.classList.toggle(
+    "contrast-high",
+    contrast === "high",
+  );
   document.body.classList.toggle("contrast-high", contrast === "high");
   updateBrowserThemeColor();
 }
 
 function updateBrowserThemeColor() {
-  const color = currentContrast === "high"
-    ? (currentTheme === "light" ? "#ffffff" : "#000000")
-    : (currentTheme === "light" ? "#edf3f9" : "#07111f");
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
+  const color =
+    currentContrast === "high"
+      ? currentTheme === "light"
+        ? "#ffffff"
+        : "#000000"
+      : currentTheme === "light"
+        ? "#edf3f9"
+        : "#07111f";
+  document
+    .querySelector('meta[name="theme-color"]')
+    ?.setAttribute("content", color);
 }
 
 function getNextThemePreference() {
-  if (themePreference === "auto") return currentTheme === "light" ? "dark" : "light";
+  if (themePreference === "auto")
+    return currentTheme === "light" ? "dark" : "light";
   return themePreference === "light" ? "dark" : "auto";
 }
 
@@ -103,10 +141,12 @@ const privacy = createSitePrivacy({
   storage,
   translations,
   getLanguage: () => currentLang,
-  onConsentChange: analytics.setEnabled
+  onConsentChange: analytics.setEnabled,
 });
 
-function openContactModal() { bootstrap.Modal.getOrCreateInstance(contactModal).show(); }
+function openContactModal() {
+  bootstrap.Modal.getOrCreateInstance(contactModal).show();
+}
 
 function showToast(message, type = "") {
   const isError = type === "error";
@@ -153,10 +193,14 @@ async function sharePage() {
 
 function renderLinks() {
   cloudLinks.innerHTML = "";
-  socialLinks.forEach(link => {
+  socialLinks.forEach((link) => {
     const element = document.createElement(link.action ? "button" : "a");
-    const label = currentLang === "hr" ? (link.labelHr || link.label) : (link.labelEn || link.label);
-    element.className = "cloud-link btn rounded-pill d-inline-flex align-items-center gap-2";
+    const label =
+      currentLang === "hr"
+        ? link.labelHr || link.label
+        : link.labelEn || link.label;
+    element.className =
+      "cloud-link btn rounded-pill d-inline-flex align-items-center gap-2";
     element.innerHTML = `<span class="icon-wrap"><img src="${getLinkIcon(link.icon)}" alt="" width="20" height="20"></span><span>${label}</span>`;
     if (link.action === "contact") {
       element.type = "button";
@@ -173,7 +217,10 @@ function renderLinks() {
     } else {
       element.href = link.url;
       element.target = link.url.startsWith("http") ? "_blank" : "_self";
-      if (element.target === "_blank") element.rel = link.relMe ? "me noopener noreferrer" : "noopener noreferrer";
+      if (element.target === "_blank")
+        element.rel = link.relMe
+          ? "me noopener noreferrer"
+          : "noopener noreferrer";
       if (element.target === "_blank") {
         const newTabText = document.createElement("span");
         newTabText.className = "visually-hidden";
@@ -182,7 +229,7 @@ function renderLinks() {
       }
       element.addEventListener("click", () => {
         trackUmamiEvent("social_link_click", {
-          destination: (link.label || label).toLowerCase()
+          destination: (link.label || label).toLowerCase(),
         });
       });
     }
@@ -197,13 +244,19 @@ function renderFutureCards() {
     div.className = "col-12 col-md-6";
     const titleId = `expertiseTitle${index}`;
     const skillTags = card.skills
-      .map(skill => `<span class="skill-pill">${skill}</span>`)
+      .map((skill) => `<span class="skill-pill">${skill}</span>`)
       .join("");
     const secondarySkillTags = (card.secondarySkills || [])
-      .map(skill => `<span class="skill-pill skill-pill-secondary">${skill}</span>`)
+      .map(
+        (skill) =>
+          `<span class="skill-pill skill-pill-secondary">${skill}</span>`,
+      )
       .join("");
     const technologyIcons = card.icons
-      .map(icon => `<img src="${technologyIconFiles[icon]}" alt="" width="34" height="34" loading="lazy">`)
+      .map(
+        (icon) =>
+          `<img src="${technologyIconFiles[icon]}" alt="" width="34" height="34" loading="lazy">`,
+      )
       .join("");
 
     div.innerHTML = `
@@ -245,8 +298,11 @@ function typeHeroTitle(finalHtml) {
   heroTitle.setAttribute("aria-label", plainText);
   const titleTemplate = document.createElement("div");
   titleTemplate.innerHTML = finalHtml;
-  const highlightedText = titleTemplate.querySelector(".gradient-text")?.textContent || "";
-  const highlightStart = highlightedText ? plainText.indexOf(highlightedText) : -1;
+  const highlightedText =
+    titleTemplate.querySelector(".gradient-text")?.textContent || "";
+  const highlightStart = highlightedText
+    ? plainText.indexOf(highlightedText)
+    : -1;
   const highlightEnd = highlightStart + highlightedText.length;
   let index = 0;
   let lastStepTime = performance.now();
@@ -257,7 +313,11 @@ function typeHeroTitle(finalHtml) {
   const highlightedTextNode = document.createElement("span");
   highlightedTextNode.className = "gradient-text";
   const afterHighlight = document.createTextNode("");
-  typingText.replaceChildren(beforeHighlight, highlightedTextNode, afterHighlight);
+  typingText.replaceChildren(
+    beforeHighlight,
+    highlightedTextNode,
+    afterHighlight,
+  );
 
   function step(timestamp) {
     const elapsed = timestamp - lastStepTime;
@@ -273,7 +333,10 @@ function typeHeroTitle(finalHtml) {
 
     if (highlightStart >= 0 && visibleText.length > highlightStart) {
       beforeHighlight.data = visibleText.slice(0, highlightStart);
-      highlightedTextNode.textContent = visibleText.slice(highlightStart, highlightEnd);
+      highlightedTextNode.textContent = visibleText.slice(
+        highlightStart,
+        highlightEnd,
+      );
       afterHighlight.data = visibleText.slice(highlightEnd);
     } else {
       beforeHighlight.data = visibleText;
@@ -310,20 +373,33 @@ function renderControls() {
   toastCloseBtn.setAttribute("aria-label", t.ariaToastClose);
   langToggleBtn.textContent = currentLang === "hr" ? "ENG" : "HR";
   const nextTheme = getNextThemePreference();
-  themeToggleText.textContent = nextTheme === "light" ? t.themeLight : nextTheme === "dark" ? t.themeDark : t.themeAuto;
-  contrastToggleText.textContent = currentContrast === "high" ? t.contrastNormal : t.contrastHigh;
+  themeToggleText.textContent =
+    nextTheme === "light"
+      ? t.themeLight
+      : nextTheme === "dark"
+        ? t.themeDark
+        : t.themeAuto;
+  contrastToggleText.textContent =
+    currentContrast === "high" ? t.contrastNormal : t.contrastHigh;
 
   langToggleBtn.setAttribute("aria-label", t.ariaLangToggle);
   themeToggleBtn.setAttribute(
     "aria-label",
-    nextTheme === "light" ? t.ariaThemeToLight : nextTheme === "dark" ? t.ariaThemeToDark : t.ariaThemeToAuto
+    nextTheme === "light"
+      ? t.ariaThemeToLight
+      : nextTheme === "dark"
+        ? t.ariaThemeToDark
+        : t.ariaThemeToAuto,
   );
   contrastToggleBtn.setAttribute(
     "aria-label",
-    currentContrast === "high" ? t.ariaContrastToNormal : t.ariaContrastToHigh
+    currentContrast === "high" ? t.ariaContrastToNormal : t.ariaContrastToHigh,
   );
   contactOpenBtn.setAttribute("aria-label", t.ariaContactOpen);
-  contrastToggleBtn.setAttribute("aria-pressed", String(currentContrast === "high"));
+  contrastToggleBtn.setAttribute(
+    "aria-pressed",
+    String(currentContrast === "high"),
+  );
   timeWidget.setAttribute("aria-label", t.ariaLocalTime);
 }
 
@@ -381,7 +457,13 @@ themeToggleBtn.addEventListener("click", () => {
   renderControls();
 
   const t = translations[currentLang];
-  showToast(nextTheme === "light" ? t.toastThemeLight : nextTheme === "dark" ? t.toastThemeDark : t.toastThemeAuto);
+  showToast(
+    nextTheme === "light"
+      ? t.toastThemeLight
+      : nextTheme === "dark"
+        ? t.toastThemeDark
+        : t.toastThemeAuto,
+  );
 });
 
 colorSchemeQuery.addEventListener("change", () => {
@@ -397,7 +479,9 @@ contrastToggleBtn.addEventListener("click", () => {
   renderControls();
 
   const t = translations[currentLang];
-  showToast(nextContrast === "high" ? t.toastContrastHigh : t.toastContrastNormal);
+  showToast(
+    nextContrast === "high" ? t.toastContrastHigh : t.toastContrastNormal,
+  );
 });
 
 contactOpenBtn.addEventListener("click", () => {
@@ -421,7 +505,7 @@ contactForm.addEventListener("submit", async (event) => {
     const response = await fetch(contactForm.action, {
       method: contactForm.method,
       body: new FormData(contactForm),
-      headers: { Accept: "application/json" }
+      headers: { Accept: "application/json" },
     });
 
     if (!response.ok) {
@@ -468,7 +552,7 @@ function updateLocalTime() {
       hour: "2-digit",
       minute: "2-digit",
       second: "2-digit",
-      hour12: false
+      hour12: false,
     });
   }
 
@@ -482,21 +566,27 @@ setInterval(updateLocalTime, 1000);
 let scrollTrackingFrame = null;
 
 function updateScrollProgress() {
-  const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = scrollableHeight > 0
-    ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
-    : 0;
+  const scrollableHeight =
+    document.documentElement.scrollHeight - window.innerHeight;
+  const progress =
+    scrollableHeight > 0
+      ? Math.min(Math.max(window.scrollY / scrollableHeight, 0), 1)
+      : 0;
   scrollProgress.style.transform = `scaleX(${progress})`;
 }
 
-window.addEventListener("scroll", () => {
-  if (scrollTrackingFrame !== null) return;
-  scrollTrackingFrame = requestAnimationFrame(() => {
-    scrollTrackingFrame = null;
-    updateScrollProgress();
-    trackScrollDepth();
-  });
-}, { passive: true });
+window.addEventListener(
+  "scroll",
+  () => {
+    if (scrollTrackingFrame !== null) return;
+    scrollTrackingFrame = requestAnimationFrame(() => {
+      scrollTrackingFrame = null;
+      updateScrollProgress();
+      trackScrollDepth();
+    });
+  },
+  { passive: true },
+);
 window.addEventListener("resize", updateScrollProgress, { passive: true });
 window.addEventListener("pagehide", trackPageDuration);
 

@@ -7,10 +7,25 @@ window.siteConfig = Object.freeze({
   siteVersion: "2.1.0",
 
   socialLinks: [
-    { label: "GitHub", url: "https://github.com/ibeusan20", icon: "github", relMe: true },
-    { label: "LinkedIn", url: "https://www.linkedin.com/in/ivan-beusan/", icon: "linkedin", relMe: true },
-    { labelHr: "Kontakt", labelEn: "Contact", action: "contact", icon: "contact" },
-    { labelHr: "Podijeli", labelEn: "Share", action: "share", icon: "share" }
+    {
+      label: "GitHub",
+      url: "https://github.com/ibeusan20",
+      icon: "github",
+      relMe: true,
+    },
+    {
+      label: "LinkedIn",
+      url: "https://www.linkedin.com/in/ivan-beusan/",
+      icon: "linkedin",
+      relMe: true,
+    },
+    {
+      labelHr: "Kontakt",
+      labelEn: "Contact",
+      action: "contact",
+      icon: "contact",
+    },
+    { labelHr: "Podijeli", labelEn: "Share", action: "share", icon: "share" },
   ],
 
   technologyIconFiles: {
@@ -25,14 +40,14 @@ window.siteConfig = Object.freeze({
     cplusplus: "assets/icons/cplusplus-original.svg",
     security: "assets/icons/security.svg",
     biometrics: "assets/icons/biometrics.svg",
-    engineering: "assets/icons/engineering.svg"
+    engineering: "assets/icons/engineering.svg",
   },
 
   storageKeys: {
     language: "siteLanguage",
     theme: "themePreference",
     contrast: "contrastPreference",
-    analyticsConsent: "analyticsConsent"
+    analyticsConsent: "analyticsConsent",
   },
 
   analytics: {
@@ -40,8 +55,8 @@ window.siteConfig = Object.freeze({
     consentVersion: 3,
     consentMaxAgeDays: 180,
     goatCounterEndpoint: "https://ibeusan20.goatcounter.com/count",
-    umamiWebsiteId: "aa2fbb23-b41a-4238-9a8b-187ae09af4c6"
+    umamiWebsiteId: "aa2fbb23-b41a-4238-9a8b-187ae09af4c6",
   },
 
-  typingInterval: 50
+  typingInterval: 50,
 });

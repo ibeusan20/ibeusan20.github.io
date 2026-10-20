@@ -56,7 +56,7 @@
   margin: 0 0 0 6px;
   font-size: clamp(1.1rem, 2.5vw, 1.6rem);
   font-weight: 800;
-  letter-spacing: -.025em;
+  letter-spacing: -0.025em;
   color: var(--text-main);
   text-shadow: 0 2px 10px var(--page-bg-color);
 }
@@ -73,7 +73,7 @@
   text-decoration: none;
   background: var(--surface-strong);
   color: var(--text-main);
-  font-size: .88rem;
+  font-size: 0.88rem;
   font-weight: 650;
   box-shadow: 0 3px 14px rgb(0 0 0 / 12%);
 }
@@ -123,7 +123,7 @@
 .bball-stat span {
   display: block;
   margin-top: 4px;
-  font-size: .72rem;
+  font-size: 0.72rem;
   color: var(--text-muted);
 }
 
@@ -142,7 +142,7 @@
   border-radius: 40px;
   text-align: center;
   color: var(--text-main);
-  font-size: .86rem;
+  font-size: 0.86rem;
   pointer-events: none;
 }
 
@@ -151,10 +151,12 @@
   z-index: 3;
   left: 50%;
   top: 31%;
-  transform: translate(-50%, -50%) scale(.96);
+  transform: translate(-50%, -50%) scale(0.96);
   opacity: 0;
   pointer-events: none;
-  transition: opacity .18s, transform .18s;
+  transition:
+    opacity 0.18s,
+    transform 0.18s;
   font-size: clamp(20px, 3vw, 32px);
   font-weight: 850;
   text-align: center;
@@ -209,10 +211,10 @@
   min-width: 42px;
 }
 
-.bball-settings>p {
+.bball-settings > p {
   color: var(--text-muted);
   line-height: 1.4;
-  font-size: .82rem;
+  font-size: 0.82rem;
 }
 
 .bball-switch {
@@ -222,7 +224,7 @@
   gap: 12px;
   padding: 13px 0;
   border-bottom: 1px solid var(--line);
-  font-size: .88rem;
+  font-size: 0.88rem;
   cursor: pointer;
 }
 
@@ -244,7 +246,7 @@
 }
 
 .switch-ui::after {
-  content: '';
+  content: "";
   position: absolute;
   top: 3px;
   left: 3px;
@@ -252,19 +254,19 @@
   height: 19px;
   border-radius: 50%;
   background: var(--text-main);
-  transition: transform .15s;
+  transition: transform 0.15s;
 }
 
-.bball-switch input:checked+.switch-ui {
+.bball-switch input:checked + .switch-ui {
   background: var(--accent);
 }
 
-.bball-switch input:checked+.switch-ui::after {
+.bball-switch input:checked + .switch-ui::after {
   transform: translateX(20px);
   background: var(--page-bg-color);
 }
 
-.bball-switch input:focus-visible+.switch-ui {
+.bball-switch input:focus-visible + .switch-ui {
   outline: 3px solid var(--focus-ring);
   outline-offset: 3px;
 }
@@ -272,10 +274,10 @@
 .bball-control {
   display: block;
   margin-top: 14px;
-  font-size: .86rem;
+  font-size: 0.86rem;
 }
 
-.bball-control>span {
+.bball-control > span {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -322,7 +324,7 @@
   .bball-button {
     min-height: 36px;
     padding: 6px 9px;
-    font-size: .78rem;
+    font-size: 0.78rem;
     border-radius: 9px;
   }
 
@@ -340,11 +342,11 @@
   }
 
   .bball-stat span {
-    font-size: .64rem;
+    font-size: 0.64rem;
   }
 
   .bball-hint {
-    font-size: .74rem;
+    font-size: 0.74rem;
     bottom: 8px;
     padding: 6px 11px;
   }
@@ -387,7 +389,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .bball-toast,
   .switch-ui::after {
     transition: none;

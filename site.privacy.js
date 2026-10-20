@@ -1,4 +1,10 @@
-function createSitePrivacy({ config, storage, translations, getLanguage, onConsentChange }) {
+function createSitePrivacy({
+  config,
+  storage,
+  translations,
+  getLanguage,
+  onConsentChange,
+}) {
   const banner = document.getElementById("privacyBanner");
   const modalElement = document.getElementById("privacyModal");
   const openButton = document.getElementById("privacyOpenBtn");
@@ -20,10 +26,14 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     controllerText: document.getElementById("privacyControllerText"),
     necessaryTitle: document.getElementById("privacyNecessaryTitle"),
     necessaryText: document.getElementById("privacyNecessaryText"),
-    necessaryDeliveryText: document.getElementById("privacyNecessaryDeliveryText"),
+    necessaryDeliveryText: document.getElementById(
+      "privacyNecessaryDeliveryText",
+    ),
     analyticsTitle: document.getElementById("privacyAnalyticsTitle"),
     analyticsText: document.getElementById("privacyAnalyticsText"),
-    analyticsConsentText: document.getElementById("privacyAnalyticsConsentText"),
+    analyticsConsentText: document.getElementById(
+      "privacyAnalyticsConsentText",
+    ),
     goatCounterTitle: document.getElementById("privacyGoatCounterTitle"),
     goatCounterText: document.getElementById("privacyGoatCounterText"),
     umamiTitle: document.getElementById("privacyUmamiTitle"),
@@ -34,12 +44,14 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     contactBasisText: document.getElementById("privacyContactBasisText"),
     providersTitle: document.getElementById("privacyProvidersTitle"),
     providersText: document.getElementById("privacyProvidersText"),
-    providersRetentionText: document.getElementById("privacyProvidersRetentionText"),
+    providersRetentionText: document.getElementById(
+      "privacyProvidersRetentionText",
+    ),
     rightsTitle: document.getElementById("privacyRightsTitle"),
     rightsText: document.getElementById("privacyRightsText"),
     rightsConsentText: document.getElementById("privacyRightsConsentText"),
     rightsAuthorityText: document.getElementById("privacyRightsAuthorityText"),
-    rightsLink: document.getElementById("privacyRightsLink")
+    rightsLink: document.getElementById("privacyRightsLink"),
   };
 
   let currentChoice = null;
@@ -48,7 +60,10 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
 
   function updateBannerSpace() {
     const spacing = Math.ceil(banner.getBoundingClientRect().height + 32);
-    document.documentElement.style.setProperty("--privacy-banner-space", `${spacing}px`);
+    document.documentElement.style.setProperty(
+      "--privacy-banner-space",
+      `${spacing}px`,
+    );
   }
 
   function setBannerVisible(visible) {
@@ -76,9 +91,11 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
       const saved = JSON.parse(rawValue);
       const maxAge = config.consentMaxAgeDays * 24 * 60 * 60 * 1000;
       const isCurrentVersion = saved.version === config.consentVersion;
-      const isValidChoice = saved.choice === "granted" || saved.choice === "denied";
+      const isValidChoice =
+        saved.choice === "granted" || saved.choice === "denied";
       const age = Date.now() - saved.savedAt;
-      const isFresh = Number.isFinite(saved.savedAt) && age >= 0 && age < maxAge;
+      const isFresh =
+        Number.isFinite(saved.savedAt) && age >= 0 && age < maxAge;
 
       if (isCurrentVersion && isValidChoice && isFresh) return saved.choice;
     } catch {
@@ -90,11 +107,14 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
   }
 
   function saveChoice(choice) {
-    storage.set(config.storageKey, JSON.stringify({
-      version: config.consentVersion,
-      choice,
-      savedAt: Date.now()
-    }));
+    storage.set(
+      config.storageKey,
+      JSON.stringify({
+        version: config.consentVersion,
+        choice,
+        savedAt: Date.now(),
+      }),
+    );
   }
 
   function renderLanguage() {
@@ -113,11 +133,12 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
       element.textContent = t[key];
     });
 
-    status.textContent = currentChoice === "granted"
-      ? t.statusGranted
-      : currentChoice === "denied"
-        ? t.statusDenied
-        : t.statusPending;
+    status.textContent =
+      currentChoice === "granted"
+        ? t.statusGranted
+        : currentChoice === "denied"
+          ? t.statusDenied
+          : t.statusPending;
   }
 
   function openSettings() {
@@ -143,7 +164,7 @@ function createSitePrivacy({ config, storage, translations, getLanguage, onConse
     initialized = true;
     currentChoice = readChoice();
 
-    /////////////////////////////////////////////////// 
+    ///////////////////////////////////////////////////
     if (currentChoice === null) {
       currentChoice = "granted";
       saveChoice("granted");

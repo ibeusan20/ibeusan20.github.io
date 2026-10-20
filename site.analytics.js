@@ -1,10 +1,14 @@
 function isSiteAnalyticsHostAllowed(config) {
-  return Array.isArray(config.allowedHosts) && config.allowedHosts.includes(window.location.hostname);
+  return (
+    Array.isArray(config.allowedHosts) &&
+    config.allowedHosts.includes(window.location.hostname)
+  );
 }
 
 function isDoNotTrackEnabled() {
-  return [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack]
-    .some(value => value === "1" || value === "yes");
+  return [navigator.doNotTrack, window.doNotTrack, navigator.msDoNotTrack].some(
+    (value) => value === "1" || value === "yes",
+  );
 }
 
 function appendAnalyticsScript(id, src, configure) {
@@ -26,23 +30,32 @@ function removeAnalyticsScripts() {
 }
 
 function loadSiteAnalytics(config, onUmamiReady) {
-  if (!isSiteAnalyticsHostAllowed(config) || isDoNotTrackEnabled()) return false;
+  if (!isSiteAnalyticsHostAllowed(config) || isDoNotTrackEnabled())
+    return false;
 
-  appendAnalyticsScript("goatcounter-script", "https://gc.zgo.at/count.js", script => {
-    script.dataset.goatcounter = config.goatCounterEndpoint;
-    script.dataset.goatcounterSettings = JSON.stringify({
-      no_events: true,
-      path: window.location.pathname
-    });
-  });
+  appendAnalyticsScript(
+    "goatcounter-script",
+    "https://gc.zgo.at/count.js",
+    (script) => {
+      script.dataset.goatcounter = config.goatCounterEndpoint;
+      script.dataset.goatcounterSettings = JSON.stringify({
+        no_events: true,
+        path: window.location.pathname,
+      });
+    },
+  );
 
-  const umamiScript = appendAnalyticsScript("umami-script", "https://cloud.umami.is/script.js", script => {
-    script.dataset.websiteId = config.umamiWebsiteId;
-    script.dataset.domains = config.allowedHosts.join(",");
-    script.dataset.excludeSearch = "true";
-    script.dataset.excludeHash = "true";
-    script.dataset.doNotTrack = "true";
-  });
+  const umamiScript = appendAnalyticsScript(
+    "umami-script",
+    "https://cloud.umami.is/script.js",
+    (script) => {
+      script.dataset.websiteId = config.umamiWebsiteId;
+      script.dataset.domains = config.allowedHosts.join(",");
+      script.dataset.excludeSearch = "true";
+      script.dataset.excludeHash = "true";
+      script.dataset.doNotTrack = "true";
+    },
+  );
   if (typeof window.umami?.track === "function") {
     onUmamiReady();
   } else {
@@ -92,10 +105,14 @@ function createSiteAnalytics(config) {
     if (!enabled) return;
 
     const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-    const depth = maxScroll <= 0 ? 0 : Math.min(100, Math.round((scrollTop / maxScroll) * 100));
+    const maxScroll =
+      document.documentElement.scrollHeight - window.innerHeight;
+    const depth =
+      maxScroll <= 0
+        ? 0
+        : Math.min(100, Math.round((scrollTop / maxScroll) * 100));
 
-    [25, 50, 75, 100].forEach(threshold => {
+    [25, 50, 75, 100].forEach((threshold) => {
       if (depth >= threshold && !scrollDepthTracked.has(threshold)) {
         scrollDepthTracked.add(threshold);
         track("scroll_depth", { percentage: threshold });
@@ -107,14 +124,15 @@ function createSiteAnalytics(config) {
     if (!enabled) return;
 
     track("page_duration", {
-      seconds: Math.max(0, Math.round((Date.now() - pageStartTime) / 1000))
+      seconds: Math.max(0, Math.round((Date.now() - pageStartTime) / 1000)),
     });
   }
 
   function setEnabled(nextEnabled) {
-    const shouldEnable = Boolean(nextEnabled)
-      && isSiteAnalyticsHostAllowed(config)
-      && !isDoNotTrackEnabled();
+    const shouldEnable =
+      Boolean(nextEnabled) &&
+      isSiteAnalyticsHostAllowed(config) &&
+      !isDoNotTrackEnabled();
 
     if (!shouldEnable) {
       enabled = false;
