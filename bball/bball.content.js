@@ -1,6 +1,6 @@
 window.bballContent = Object.freeze({
   hr: {
-    pageTitle: "Košarka | Ivan Beusan",
+    pageTitle: "Košarka",
     title: "Košarka",
     skipLink: "Preskoči na igru",
     back: "Početna",
