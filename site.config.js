@@ -4,7 +4,7 @@
  * postojeće ponašanje ostalo jednostavno za pratiti bez build koraka.
  */
 window.siteConfig = Object.freeze({
-  siteVersion: "2.0.0",
+  siteVersion: "2.1.0",
 
   socialLinks: [
     { label: "GitHub", url: "https://github.com/ibeusan20", icon: "github", relMe: true },
