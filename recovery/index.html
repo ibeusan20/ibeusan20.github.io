@@ -1,161 +1,152 @@
 <!doctype html>
 <html lang="hr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <meta name="robots" content="noindex,nofollow,noarchive" />
-    <meta name="referrer" content="no-referrer" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'none'; style-src 'self'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
-    />
 
-    <title>Recovery</title>
-    <link rel="stylesheet" href="../styles.css" />
-  </head>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="robots" content="noindex,nofollow,noarchive" />
+  <meta name="referrer" content="no-referrer" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'none'; style-src 'self'; script-src 'unsafe-inline'; connect-src 'none'; img-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 
-  <body class="utility-page">
-    <div class="background-glow" aria-hidden="true"></div>
-    <main class="utility-card">
-      <h1>Recovery</h1>
-      <p>Unesi recovery frazu.</p>
+  <title>Recovery</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
 
-      <form id="form">
-        <input
-          class="utility-control"
-          id="password"
-          type="password"
-          autocomplete="off"
-          autocapitalize="none"
-          spellcheck="false"
-          placeholder="Recovery passphrase"
-          required
-          autofocus
-        />
-        <button class="utility-button">Otključaj</button>
-        <p class="utility-message" id="message" role="status"></p>
-      </form>
+<body class="utility-page">
+  <div class="background-glow" aria-hidden="true"></div>
+  <main class="utility-card">
+    <h1>Recovery</h1>
+    <p>Unesi recovery frazu.</p>
 
-      <section id="result" hidden>
-        <pre class="utility-result" id="content"></pre>
-        <button class="utility-button" id="lock" type="button">
-          Zaključaj
-        </button>
-      </section>
-    </main>
+    <form id="form">
+      <input class="utility-control" id="password" type="password" autocomplete="off" autocapitalize="none"
+        spellcheck="false" placeholder="Recovery passphrase" required autofocus />
+      <button class="utility-button">Otključaj</button>
+      <p class="utility-message" id="message" role="status"></p>
+    </form>
 
-    <script>
-      const RECOVERY = {
-        v: 1,
-        salt: "97CxK/T2W4SmutWYMTvKeQ==",
-        iv: "gP5fM5bSQ8G4nEkc",
-        data: "GgtT1qHdC7Zst98Aqs1P0/H8Soyj9HU8KdXMK6VoDrf2G00=",
-      };
-      // setup related line
+    <section id="result" hidden>
+      <pre class="utility-result" id="content"></pre>
+      <button class="utility-button" id="lock" type="button">
+        Zaključaj
+      </button>
+    </section>
+  </main>
 
-      const ITERATIONS = 600_000;
-      const AUTO_LOCK_MS = 5 * 60 * 1000;
+  <script>
+    const RECOVERY = {
+      v: 1,
+      salt: "97CxK/T2W4SmutWYMTvKeQ==",
+      iv: "gP5fM5bSQ8G4nEkc",
+      data: "GgtT1qHdC7Zst98Aqs1P0/H8Soyj9HU8KdXMK6VoDrf2G00=",
+    };
+    // setup related line
 
-      const enc = new TextEncoder();
-      const dec = new TextDecoder();
+    const ITERATIONS = 600_000;
+    const AUTO_LOCK_MS = 5 * 60 * 1000;
 
-      const form = document.querySelector("#form");
-      const password = document.querySelector("#password");
-      const message = document.querySelector("#message");
-      const result = document.querySelector("#result");
-      const content = document.querySelector("#content");
+    const enc = new TextEncoder();
+    const dec = new TextDecoder();
 
-      let timer;
+    const form = document.querySelector("#form");
+    const password = document.querySelector("#password");
+    const message = document.querySelector("#message");
+    const result = document.querySelector("#result");
+    const content = document.querySelector("#content");
 
-      const fromBase64 = (s) =>
-        Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+    let timer;
 
-      async function deriveKey(passphrase, salt) {
-        const material = await crypto.subtle.importKey(
-          "raw",
-          enc.encode(passphrase.normalize("NFC")),
-          "PBKDF2",
-          false,
-          ["deriveKey"],
-        );
+    const fromBase64 = (s) =>
+      Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 
-        return crypto.subtle.deriveKey(
-          {
-            name: "PBKDF2",
-            hash: "SHA-256",
-            salt,
-            iterations: ITERATIONS,
-          },
-          material,
-          { name: "AES-GCM", length: 256 },
-          false,
-          ["decrypt"],
-        );
+    async function deriveKey(passphrase, salt) {
+      const material = await crypto.subtle.importKey(
+        "raw",
+        enc.encode(passphrase.normalize("NFC")),
+        "PBKDF2",
+        false,
+        ["deriveKey"],
+      );
+
+      return crypto.subtle.deriveKey(
+        {
+          name: "PBKDF2",
+          hash: "SHA-256",
+          salt,
+          iterations: ITERATIONS,
+        },
+        material,
+        { name: "AES-GCM", length: 256 },
+        false,
+        ["decrypt"],
+      );
+    }
+
+    async function decrypt(passphrase) {
+      if (
+        !RECOVERY ||
+        RECOVERY.v !== 1 ||
+        !RECOVERY.salt ||
+        !RECOVERY.iv ||
+        !RECOVERY.data
+      ) {
+        throw new Error("Recovery nije konfiguriran.");
       }
 
-      async function decrypt(passphrase) {
-        if (
-          !RECOVERY ||
-          RECOVERY.v !== 1 ||
-          !RECOVERY.salt ||
-          !RECOVERY.iv ||
-          !RECOVERY.data
-        ) {
-          throw new Error("Recovery nije konfiguriran.");
-        }
+      const key = await deriveKey(passphrase, fromBase64(RECOVERY.salt));
 
-        const key = await deriveKey(passphrase, fromBase64(RECOVERY.salt));
+      const plaintext = await crypto.subtle.decrypt(
+        {
+          name: "AES-GCM",
+          iv: fromBase64(RECOVERY.iv),
+        },
+        key,
+        fromBase64(RECOVERY.data),
+      );
 
-        const plaintext = await crypto.subtle.decrypt(
-          {
-            name: "AES-GCM",
-            iv: fromBase64(RECOVERY.iv),
-          },
-          key,
-          fromBase64(RECOVERY.data),
-        );
+      return dec.decode(plaintext);
+    }
 
-        return dec.decode(plaintext);
-      }
+    function lock() {
+      clearTimeout(timer);
+      content.textContent = "";
+      password.value = "";
+      result.hidden = true;
+      form.hidden = false;
+      message.textContent = "";
+      password.focus();
+    }
 
-      function lock() {
-        clearTimeout(timer);
-        content.textContent = "";
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "Otključavanje…";
+
+      try {
+        const plaintext = await decrypt(password.value);
+
         password.value = "";
-        result.hidden = true;
-        form.hidden = false;
+        content.textContent = plaintext; // nikad innerHTML
+        form.hidden = true;
+        result.hidden = false;
         message.textContent = "";
+
+        timer = setTimeout(lock, AUTO_LOCK_MS);
+      } catch {
+        password.value = "";
+        message.textContent = "Pogrešna fraza ili neispravni podaci.";
         password.focus();
       }
+    });
 
-      form.addEventListener("submit", async (event) => {
-        event.preventDefault();
-        message.textContent = "Otključavanje…";
+    document.querySelector("#lock").addEventListener("click", lock);
+    window.addEventListener("pagehide", lock);
 
-        try {
-          const plaintext = await decrypt(password.value);
+    if (!window.isSecureContext || !crypto.subtle) {
+      message.textContent = "Ovaj browser nema dostupan Web Crypto.";
+      form.querySelector("button").disabled = true;
+    }
+  </script>
+</body>
 
-          password.value = "";
-          content.textContent = plaintext; // nikad innerHTML
-          form.hidden = true;
-          result.hidden = false;
-          message.textContent = "";
-
-          timer = setTimeout(lock, AUTO_LOCK_MS);
-        } catch {
-          password.value = "";
-          message.textContent = "Pogrešna fraza ili neispravni podaci.";
-          password.focus();
-        }
-      });
-
-      document.querySelector("#lock").addEventListener("click", lock);
-      window.addEventListener("pagehide", lock);
-
-      if (!window.isSecureContext || !crypto.subtle) {
-        message.textContent = "Ovaj browser nema dostupan Web Crypto.";
-        form.querySelector("button").disabled = true;
-      }
-    </script>
-  </body>
 </html>

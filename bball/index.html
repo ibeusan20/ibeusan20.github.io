@@ -1,274 +1,138 @@
 <!doctype html>
 <html lang="hr" data-bs-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests"
-    />
-    <meta
-      name="description"
-      content="Play a free basketball shooting mini-game with touch or mouse controls."
-    />
-    <meta name="theme-color" content="#07111f" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://ivanbeusan.from.hr/bball/" />
-    <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
-    <title>Košarka</title>
-    <link rel="stylesheet" href="../styles.css" />
-    <link rel="stylesheet" href="./bball.css" />
-    <script src="../site.config.js" defer></script>
-    <script src="../site.storage.js" defer></script>
-    <script src="./bball.content.js" defer></script>
-    <script src="./bball.js" defer></script>
-  </head>
 
-  <body class="bball-page">
-    <a class="skip-link" href="#gamePanel" data-i18n="skipLink"
-      >Preskoči na igru</a
-    >
-    <main id="gamePanel" class="bball-main" tabindex="-1">
-      <canvas
-        id="game"
-        aria-label="Košarkaška igra"
-        data-i18n-aria="gameAria"
-      ></canvas>
-      <div class="bball-top">
-        <div class="bball-brand">
-          <a
-            href="../"
-            class="bball-button"
-            id="backButton"
-            data-i18n-aria="backAria"
-            >← <span data-i18n="back">Početna</span></a
-          >
-          <h1 data-i18n="title">Košarka</h1>
-        </div>
-        <section
-          class="bball-scoreboard"
-          aria-label="Rezultat"
-          data-i18n-aria="scoreAria"
-        >
-          <div class="bball-stat">
-            <strong id="made">0</strong><span data-i18n="made">Koševi</span>
-          </div>
-          <div class="bball-stat">
-            <strong id="attempts">0</strong
-            ><span data-i18n="attempts">Pokušaji</span>
-          </div>
-          <div class="bball-stat">
-            <strong id="streak">0</strong><span data-i18n="streak">Serija</span>
-          </div>
-          <div class="bball-stat">
-            <strong id="accuracy">0 %</strong>
-            <span data-i18n="accuracy">Preciznost</span>
-          </div>
-          <div class="bball-stat">
-            <strong id="best">0</strong
-            ><span data-i18n="best">Najbolja serija</span>
-          </div>
-        </section>
-        <div class="bball-actions">
-          <button
-            type="button"
-            id="languageButton"
-            class="bball-button"
-            aria-label="Promijeni jezik"
-          >
-            ENG
-          </button>
-          <button
-            type="button"
-            id="themeButton"
-            class="bball-button"
-            aria-label="Promijeni temu"
-            title="Tema"
-          >
-            ◐
-          </button>
-          <button
-            type="button"
-            id="contrastButton"
-            class="bball-button"
-            aria-label="Promijeni kontrast"
-            title="Kontrast"
-          >
-            ◩
-          </button>
-          <button
-            type="button"
-            id="restartButton"
-            class="bball-button"
-            data-i18n="restart"
-          >
-            Nova igra
-          </button>
-          <button
-            type="button"
-            id="settingsButton"
-            class="bball-button bball-button-accent"
-            aria-controls="settingsPanel"
-            aria-expanded="false"
-            data-i18n="settings"
-          >
-            Postavke
-          </button>
-        </div>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; upgrade-insecure-requests" />
+  <meta name="description" content="Play a free basketball shooting mini-game with touch or mouse controls." />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ivanbeusan.from.hr/bball/" />
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <title>Košarka</title>
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="./bball.css" />
+  <script src="../site.config.js" defer></script>
+  <script src="../site.storage.js" defer></script>
+  <script src="./bball.content.js" defer></script>
+  <script src="./bball.js" defer></script>
+</head>
+
+<body class="bball-page">
+  <a class="skip-link" href="#gamePanel" data-i18n="skipLink">Preskoči na igru</a>
+  <main id="gamePanel" class="bball-main" tabindex="-1">
+    <canvas id="game" aria-label="Košarkaška igra" data-i18n-aria="gameAria"></canvas>
+    <div class="bball-top">
+      <div class="bball-brand">
+        <a href="../" class="bball-button" id="backButton" data-i18n-aria="backAria">← <span
+            data-i18n="back">Početna</span></a>
+        <h1 data-i18n="title">Košarka</h1>
       </div>
-      <p id="hint" class="bball-hint" data-i18n="hint">
-        Dodirni loptu, povuci gore-desno i pusti za šut!
-      </p>
-      <div
-        id="toast"
-        class="bball-toast"
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      ></div>
-    </main>
-
-    <aside
-      id="settingsPanel"
-      class="bball-settings"
-      aria-labelledby="settingsHeading"
-      hidden
-    >
-      <div class="bball-settings-head">
-        <h2 id="settingsHeading" data-i18n="settings">Postavke</h2>
-        <button
-          type="button"
-          id="closeSettings"
-          class="bball-button"
-          data-i18n-aria="closeSettingsAria"
-          aria-label="Zatvori"
-        >
-          ×
+      <section class="bball-scoreboard" aria-label="Rezultat" data-i18n-aria="scoreAria">
+        <div class="bball-stat">
+          <strong id="made">0</strong><span data-i18n="made">Koševi</span>
+        </div>
+        <div class="bball-stat">
+          <strong id="attempts">0</strong><span data-i18n="attempts">Pokušaji</span>
+        </div>
+        <div class="bball-stat">
+          <strong id="streak">0</strong><span data-i18n="streak">Serija</span>
+        </div>
+        <div class="bball-stat">
+          <strong id="accuracy">0 %</strong>
+          <span data-i18n="accuracy">Preciznost</span>
+        </div>
+        <div class="bball-stat">
+          <strong id="best">0</strong><span data-i18n="best">Najbolja serija</span>
+        </div>
+      </section>
+      <div class="bball-actions">
+        <button type="button" id="languageButton" class="bball-button" aria-label="Promijeni jezik">
+          ENG
+        </button>
+        <button type="button" id="themeButton" class="bball-button" aria-label="Promijeni temu" title="Tema">
+          ◐
+        </button>
+        <button type="button" id="contrastButton" class="bball-button" aria-label="Promijeni kontrast" title="Kontrast">
+          ◩
+        </button>
+        <button type="button" id="restartButton" class="bball-button" data-i18n="restart">
+          Nova igra
+        </button>
+        <button type="button" id="settingsButton" class="bball-button bball-button-accent" aria-controls="settingsPanel"
+          aria-expanded="false" data-i18n="settings">
+          Postavke
         </button>
       </div>
-      <p data-i18n="settingsHelp">
-        Postavke se automatski spremaju na ovom uređaju.
-      </p>
-      <label class="bball-switch"
-        ><span data-i18n="randomPosition"
-          >Nova pozicija lopte nakon svakog šuta</span
-        ><input id="randomPosition" type="checkbox" checked /><span
-          class="switch-ui"
-          aria-hidden="true"
-        ></span
-      ></label>
-      <label class="bball-switch">
-        <span data-i18n="movingHoop">Pomični koš</span>
-        <input id="movingHoop" type="checkbox" />
-        <span class="switch-ui" aria-hidden="true"></span>
-      </label>
+    </div>
+    <p id="hint" class="bball-hint" data-i18n="hint">
+      Dodirni loptu, povuci gore-desno i pusti za šut!
+    </p>
+    <div id="toast" class="bball-toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  </main>
 
-      <label class="bball-control">
-        <span>
-          <span data-i18n="hoopAmplitude">Raspon pomicanja koša</span>
-          <output data-output="hoopAmplitude"></output>
-        </span>
-        <input
-          type="range"
-          data-setting="hoopAmplitude"
-          min="0"
-          max="60"
-          step="5"
-        />
-      </label>
-
-      <label class="bball-control">
-        <span>
-          <span data-i18n="hoopSpeed">Brzina pomicanja koša</span>
-          <output data-output="hoopSpeed"></output>
-        </span>
-        <input
-          type="range"
-          data-setting="hoopSpeed"
-          min="0.25"
-          max="3"
-          step="0.25"
-        />
-      </label>
-      <label class="bball-control"
-        ><span
-          ><span data-i18n="ballRadius">Polumjer lopte</span>
-          <output data-output="ballRadius"></output></span
-        ><input
-          type="range"
-          data-setting="ballRadius"
-          min="12"
-          max="60"
-          step="1"
-      /></label>
-      <label class="bball-control"
-        ><span
-          ><span data-i18n="hoopWidth">Širina otvora koša</span>
-          <output data-output="hoopWidth"></output></span
-        ><input
-          type="range"
-          data-setting="hoopWidth"
-          min="44"
-          max="150"
-          step="2"
-      /></label>
-      <label class="bball-control"
-        ><span
-          ><span data-i18n="hoopHeight">Visina koša</span>
-          <output data-output="hoopHeight"></output></span
-        ><input
-          type="range"
-          data-setting="hoopHeight"
-          min="170"
-          max="365"
-          step="5"
-      /></label>
-      <label class="bball-control"
-        ><span
-          ><span data-i18n="gravity">Gravitacija</span>
-          <output data-output="gravity"></output></span
-        ><input
-          type="range"
-          data-setting="gravity"
-          min="650"
-          max="1700"
-          step="25"
-      /></label>
-      <label class="bball-control"
-        ><span
-          ><span data-i18n="power">Snaga šuta</span>
-          <output data-output="power"></output></span
-        ><input type="range" data-setting="power" min="2.5" max="8" step="0.25"
-      /></label>
-      <label class="bball-control"
-        ><span
-          ><span data-i18n="preview">Vidljivi dio putanje</span>
-          <output data-output="preview"></output></span
-        ><input type="range" data-setting="preview" min="0" max="1" step="0.05"
-      /></label>
-      <label class="bball-control"
-        ><span
-          ><span data-i18n="rimBounce">Odbojnost obruča</span>
-          <output data-output="rimBounce"></output></span
-        ><input
-          type="range"
-          data-setting="rimBounce"
-          min="0.2"
-          max="0.95"
-          step="0.05"
-      /></label>
-      <p id="warning" class="bball-warning" role="status"></p>
-      <button
-        type="button"
-        id="defaultsButton"
-        class="bball-button bball-button-wide"
-        data-i18n="defaults"
-      >
-        Vrati zadane postavke
+  <aside id="settingsPanel" class="bball-settings" aria-labelledby="settingsHeading" hidden>
+    <div class="bball-settings-head">
+      <h2 id="settingsHeading" data-i18n="settings">Postavke</h2>
+      <button type="button" id="closeSettings" class="bball-button" data-i18n-aria="closeSettingsAria"
+        aria-label="Zatvori">
+        ×
       </button>
-    </aside>
-  </body>
+    </div>
+    <p data-i18n="settingsHelp">
+      Postavke se automatski spremaju na ovom uređaju.
+    </p>
+    <label class="bball-switch"><span data-i18n="randomPosition">Nova pozicija lopte nakon svakog šuta</span><input
+        id="randomPosition" type="checkbox" checked /><span class="switch-ui" aria-hidden="true"></span></label>
+    <label class="bball-switch">
+      <span data-i18n="movingHoop">Pomični koš</span>
+      <input id="movingHoop" type="checkbox" />
+      <span class="switch-ui" aria-hidden="true"></span>
+    </label>
+
+    <label class="bball-control">
+      <span>
+        <span data-i18n="hoopAmplitude">Raspon pomicanja koša</span>
+        <output data-output="hoopAmplitude"></output>
+      </span>
+      <input type="range" data-setting="hoopAmplitude" min="0" max="60" step="5" />
+    </label>
+
+    <label class="bball-control">
+      <span>
+        <span data-i18n="hoopSpeed">Brzina pomicanja koša</span>
+        <output data-output="hoopSpeed"></output>
+      </span>
+      <input type="range" data-setting="hoopSpeed" min="0.25" max="3" step="0.25" />
+    </label>
+    <label class="bball-control"><span><span data-i18n="ballRadius">Polumjer lopte</span>
+        <output data-output="ballRadius"></output></span><input type="range" data-setting="ballRadius" min="12" max="60"
+        step="1" /></label>
+    <label class="bball-control"><span><span data-i18n="hoopWidth">Širina otvora koša</span>
+        <output data-output="hoopWidth"></output></span><input type="range" data-setting="hoopWidth" min="44" max="150"
+        step="2" /></label>
+    <label class="bball-control"><span><span data-i18n="hoopHeight">Visina koša</span>
+        <output data-output="hoopHeight"></output></span><input type="range" data-setting="hoopHeight" min="170"
+        max="365" step="5" /></label>
+    <label class="bball-control"><span><span data-i18n="gravity">Gravitacija</span>
+        <output data-output="gravity"></output></span><input type="range" data-setting="gravity" min="650" max="1700"
+        step="25" /></label>
+    <label class="bball-control"><span><span data-i18n="power">Snaga šuta</span>
+        <output data-output="power"></output></span><input type="range" data-setting="power" min="2.5" max="8"
+        step="0.25" /></label>
+    <label class="bball-control"><span><span data-i18n="preview">Vidljivi dio putanje</span>
+        <output data-output="preview"></output></span><input type="range" data-setting="preview" min="0" max="1"
+        step="0.05" /></label>
+    <label class="bball-control"><span><span data-i18n="rimBounce">Odbojnost obruča</span>
+        <output data-output="rimBounce"></output></span><input type="range" data-setting="rimBounce" min="0.2"
+        max="0.95" step="0.05" /></label>
+    <p id="warning" class="bball-warning" role="status"></p>
+    <button type="button" id="defaultsButton" class="bball-button bball-button-wide" data-i18n="defaults">
+      Vrati zadane postavke
+    </button>
+  </aside>
+</body>
+
 </html>

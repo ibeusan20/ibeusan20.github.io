@@ -1,89 +1,72 @@
 <!doctype html>
 <html lang="hr" data-bs-theme="dark">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'sha256-O18RWx0uexKo+G5sB3wOWSejc5ZZ7O7urTgMjyB3WWc=' 'sha256-leGwC4SgaCg50oXIoSEMNdasMRTsfJVmhfHDH8kFehY=' 'sha256-HouzcVQBQXHw0CNDhO5UqErzDazX1J/Zz56jFT7sqfo=' https://cdn.jsdelivr.net https://gc.zgo.at https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://ibeusan20.goatcounter.com https://cloud.umami.is https://gateway.umami.is https://formspree.io https://cdn.jsdelivr.net; img-src 'self' data: https://ibeusan20.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; upgrade-insecure-requests"
-    />
-    <script>
-      document.documentElement.classList.add("language-loading");
-      try {
-        const savedTheme = localStorage.getItem("themePreference");
-        if (
-          savedTheme === "light" ||
-          (savedTheme !== "dark" &&
-            window.matchMedia("(prefers-color-scheme: light)").matches)
-        ) {
-          document.documentElement.classList.add("theme-light");
-          document.documentElement.setAttribute("data-bs-theme", "light");
-        }
-        const savedContrast = localStorage.getItem("contrastPreference");
-        if (
-          savedContrast === "high" ||
-          (savedContrast !== "normal" &&
-            window.matchMedia("(prefers-contrast: more)").matches)
-        ) {
-          document.documentElement.classList.add("contrast-high");
-        }
-      } catch {
-        /* Storage can be unavailable in strict privacy modes. */
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'sha256-O18RWx0uexKo+G5sB3wOWSejc5ZZ7O7urTgMjyB3WWc=' 'sha256-leGwC4SgaCg50oXIoSEMNdasMRTsfJVmhfHDH8kFehY=' 'sha256-HouzcVQBQXHw0CNDhO5UqErzDazX1J/Zz56jFT7sqfo=' https://cdn.jsdelivr.net https://gc.zgo.at https://cloud.umami.is; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; connect-src 'self' https://ibeusan20.goatcounter.com https://cloud.umami.is https://gateway.umami.is https://formspree.io https://cdn.jsdelivr.net; img-src 'self' data: https://ibeusan20.goatcounter.com; font-src 'self' data:; object-src 'none'; base-uri 'none'; form-action https://formspree.io; frame-src 'none'; upgrade-insecure-requests" />
+  <script>
+    document.documentElement.classList.add("language-loading");
+    try {
+      const savedTheme = localStorage.getItem("themePreference");
+      if (
+        savedTheme === "light" ||
+        (savedTheme !== "dark" &&
+          window.matchMedia("(prefers-color-scheme: light)").matches)
+      ) {
+        document.documentElement.classList.add("theme-light");
+        document.documentElement.setAttribute("data-bs-theme", "light");
       }
-    </script>
-    <title>Ivan Beusan | Personal website</title>
+      const savedContrast = localStorage.getItem("contrastPreference");
+      if (
+        savedContrast === "high" ||
+        (savedContrast !== "normal" &&
+          window.matchMedia("(prefers-contrast: more)").matches)
+      ) {
+        document.documentElement.classList.add("contrast-high");
+      }
+    } catch {
+      /* Storage can be unavailable in strict privacy modes. */
+    }
+  </script>
+  <title>Ivan Beusan | Personal website</title>
 
-    <meta
-      name="description"
-      content="Ivan Beusan – aspiring software developer with an engineering approach to full-stack, backend, mobile and API development."
-    />
-    <meta name="robots" content="index, follow" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <link rel="canonical" href="https://ivanbeusan.from.hr/" />
+  <meta name="description"
+    content="Ivan Beusan – aspiring software developer with an engineering approach to full-stack, backend, mobile and API development." />
+  <meta name="robots" content="index, follow" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://ivanbeusan.from.hr/" />
 
-    <meta property="og:title" content="Ivan Beusan" />
-    <meta
-      property="og:description"
-      content="Aspiring software developer with an engineering approach to full-stack, backend, mobile and API development."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://ivanbeusan.from.hr/" />
-    <meta property="og:site_name" content="Ivan Beusan" />
-    <meta property="og:locale" content="hr_HR" />
-    <meta property="og:locale:alternate" content="en_US" />
-    <meta
-      property="og:image"
-      content="https://ivanbeusan.from.hr/og-image.png"
-    />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ivan Beusan – software engineer" />
+  <meta property="og:title" content="Ivan Beusan" />
+  <meta property="og:description"
+    content="Aspiring software developer with an engineering approach to full-stack, backend, mobile and API development." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ivanbeusan.from.hr/" />
+  <meta property="og:site_name" content="Ivan Beusan" />
+  <meta property="og:locale" content="hr_HR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://ivanbeusan.from.hr/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Ivan Beusan – software engineer" />
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Ivan Beusan" />
-    <meta
-      name="twitter:description"
-      content="Aspiring software developer focused on full-stack, backend, mobile and API development."
-    />
-    <meta
-      name="twitter:image"
-      content="https://ivanbeusan.from.hr/og-image.png"
-    />
-    <meta name="twitter:image:alt" content="Ivan Beusan – software engineer" />
-    <meta name="theme-color" content="#07111f" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ivan Beusan" />
+  <meta name="twitter:description"
+    content="Aspiring software developer focused on full-stack, backend, mobile and API development." />
+  <meta name="twitter:image" content="https://ivanbeusan.from.hr/og-image.png" />
+  <meta name="twitter:image:alt" content="Ivan Beusan – software engineer" />
+  <meta name="theme-color" content="#07111f" />
 
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
 
-    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-    <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous" />
+  <link rel="stylesheet" href="styles.css" />
 
-    <script type="application/ld+json">
+  <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
@@ -134,500 +117,284 @@
       }
     </script>
 
-    <script
-      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
-      integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
-      crossorigin="anonymous"
-      defer
-    ></script>
-    <script src="site.config.js" defer></script>
-    <script src="site.content.js" defer></script>
-    <script src="site.icons.js" defer></script>
-    <script src="site.storage.js" defer></script>
-    <script src="site.analytics.js" defer></script>
-    <script src="site.privacy.js" defer></script>
-    <script src="script.js" defer></script>
-  </head>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"
+    defer></script>
+  <script src="site.config.js" defer></script>
+  <script src="site.content.js" defer></script>
+  <script src="site.icons.js" defer></script>
+  <script src="site.storage.js" defer></script>
+  <script src="site.analytics.js" defer></script>
+  <script src="site.privacy.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
 
-  <body class="min-vh-100 d-flex flex-column">
-    <a class="skip-link" id="skipLink" href="#mainContent"
-      >Preskoči na glavni sadržaj</a
-    >
-    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+<body class="min-vh-100 d-flex flex-column">
+  <a class="skip-link" id="skipLink" href="#mainContent">Preskoči na glavni sadržaj</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-    <header
-      class="site-controls container-fluid position-fixed top-0 start-0 p-3 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2"
-    >
-      <a
-        class="site-brand position-absolute top-50 start-0 translate-middle-y ms-3 d-none d-lg-inline-flex align-items-center"
-        href="https://ivanbeusan.from.hr/"
-        aria-label="Početna stranica Ivan Beusan"
-        aria-current="page"
-      >
-        ivanbeusan.from.hr
-      </a>
-      <button
-        class="btn control-btn secondary-control"
-        id="themeToggleBtn"
-        type="button"
-        aria-label="Prebaci na svijetlu temu"
-      >
-        <span class="control-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <circle
-              cx="12"
-              cy="12"
-              r="8.5"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-            />
-            <path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" />
-          </svg>
-        </span>
-        <span class="control-label" id="themeToggleText">Tema</span>
-      </button>
-      <button
-        class="btn control-btn secondary-control"
-        id="contrastToggleBtn"
-        type="button"
-        aria-label="Uključi visoki kontrast"
-        aria-pressed="false"
-      >
-        <span class="control-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" focusable="false">
-            <path
-              d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-            />
-            <circle cx="12" cy="12" r="3" fill="currentColor" />
-          </svg>
-        </span>
-        <span class="control-label" id="contrastToggleText"
-          >Visoki kontrast</span
-        >
-      </button>
-      <button
-        class="btn control-btn"
-        id="langToggleBtn"
-        type="button"
-        aria-label="Promijeni jezik"
-      >
-        HR / ENG
-      </button>
-      <button
-        class="btn control-btn"
-        id="contactOpenBtn"
-        type="button"
-        aria-controls="contactModal"
-        aria-haspopup="dialog"
-        aria-label="Otvori kontakt formu"
-      >
-        Kontakt
-      </button>
-    </header>
+  <header
+    class="site-controls container-fluid position-fixed top-0 start-0 p-3 d-flex justify-content-center justify-content-lg-end flex-wrap gap-2">
+    <a class="site-brand position-absolute top-50 start-0 translate-middle-y ms-3 d-none d-lg-inline-flex align-items-center"
+      href="https://ivanbeusan.from.hr/" aria-label="Početna stranica Ivan Beusan" aria-current="page">
+      ivanbeusan.from.hr
+    </a>
+    <button class="btn control-btn secondary-control" id="themeToggleBtn" type="button"
+      aria-label="Prebaci na svijetlu temu">
+      <span class="control-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="control-label" id="themeToggleText">Tema</span>
+    </button>
+    <button class="btn control-btn secondary-control" id="contrastToggleBtn" type="button"
+      aria-label="Uključi visoki kontrast" aria-pressed="false">
+      <span class="control-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" focusable="false">
+          <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6S2.5 12 2.5 12Z" fill="none" stroke="currentColor"
+            stroke-width="1.8" />
+          <circle cx="12" cy="12" r="3" fill="currentColor" />
+        </svg>
+      </span>
+      <span class="control-label" id="contrastToggleText">Visoki kontrast</span>
+    </button>
+    <button class="btn control-btn" id="langToggleBtn" type="button" aria-label="Promijeni jezik">
+      HR / ENG
+    </button>
+    <button class="btn control-btn" id="contactOpenBtn" type="button" aria-controls="contactModal"
+      aria-haspopup="dialog" aria-label="Otvori kontakt formu">
+      Kontakt
+    </button>
+  </header>
 
-    <main
-      class="container position-relative flex-grow-1 d-flex flex-column align-items-start py-5"
-      id="mainContent"
-      tabindex="-1"
-    >
-      <section
-        class="hero-card card w-100 border-0 overflow-hidden"
-        aria-labelledby="heroTitle"
-      >
-        <div class="card-body p-4 p-md-5">
-          <div class="row">
-            <div class="col-12">
-              <div
-                class="eyebrow badge rounded-pill fw-normal mb-3"
-                id="eyebrowText"
-              >
-                Softverski developer u razvoju
-              </div>
-              <h1 class="display-3 fw-bold lh-1 mb-3" id="heroTitle">
-                Bok, ja sam <span class="gradient-text">Ivan Beusan</span>
-              </h1>
-
-              <p
-                class="links-title small text-uppercase fw-semibold mb-2"
-                id="linksTitle"
-              >
-                Moji linkovi:
-              </p>
-              <nav
-                class="d-flex flex-wrap gap-3"
-                id="cloudLinks"
-                aria-labelledby="linksTitle"
-              ></nav>
-
-              <p class="intro lead mt-4 mb-0" id="heroIntro">
-                Završio sam diplomski studij Informacijsko i programsko
-                inženjerstvo (IPI) na Fakultetu organizacije i informatike
-                Sveučilišta u Zagrebu, u Varaždinu. Razvoju pristupam
-                inženjerski, od analize problema i oblikovanja rješenja do
-                implementacije, testiranja i održavanja.
-              </p>
-
-              <noscript>
-                <p class="noscript-note mt-4 mb-0">
-                  Za prikaz svih detalja potreban je JavaScript. Moje radove
-                  možete pronaći na
-                  <a href="https://github.com/ibeusan20">GitHubu</a>.
-                </p>
-              </noscript>
+  <main class="container position-relative flex-grow-1 d-flex flex-column align-items-start py-5" id="mainContent"
+    tabindex="-1">
+    <section class="hero-card card w-100 border-0 overflow-hidden" aria-labelledby="heroTitle">
+      <div class="card-body p-4 p-md-5">
+        <div class="row">
+          <div class="col-12">
+            <div class="eyebrow badge rounded-pill fw-normal mb-3" id="eyebrowText">
+              Softverski developer u razvoju
             </div>
-          </div>
-        </div>
-      </section>
+            <h1 class="display-3 fw-bold lh-1 mb-3" id="heroTitle">
+              Bok, ja sam <span class="gradient-text">Ivan Beusan</span>
+            </h1>
 
-      <section class="expertise-panel w-100 mt-4" aria-labelledby="futureTitle">
-        <h2 class="future-title h3 mb-2" id="futureTitle">
-          Područja rada i tehnologije
-        </h2>
-        <p class="footer-note mb-4" id="footerNote">
-          Tehnologije i alati koje koristim.
-        </p>
-        <div class="row g-3" id="futureGrid"></div>
-      </section>
-    </main>
+            <p class="links-title small text-uppercase fw-semibold mb-2" id="linksTitle">
+              Moji linkovi:
+            </p>
+            <nav class="d-flex flex-wrap gap-3" id="cloudLinks" aria-labelledby="linksTitle"></nav>
 
-    <div
-      class="modal fade"
-      id="contactModal"
-      tabindex="-1"
-      role="dialog"
-      aria-labelledby="contactModalTitle"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title fs-4" id="contactModalTitle">
-              Kontakt forma
-            </h2>
-            <button
-              class="btn-close"
-              id="contactCloseBtn"
-              type="button"
-              data-bs-dismiss="modal"
-              aria-label="Zatvori"
-            ></button>
-          </div>
-
-          <form
-            id="contactForm"
-            action="https://formspree.io/f/mnjobzrg"
-            method="POST"
-          >
-            <div class="modal-body">
-              <div class="mb-3">
-                <label class="form-label" id="labelName" for="contactName"
-                  >Ime</label
-                >
-                <input
-                  class="form-control"
-                  id="contactName"
-                  name="name"
-                  type="text"
-                  autocomplete="name"
-                  maxlength="100"
-                  required
-                />
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" id="labelEmail" for="contactEmail"
-                  >Email</label
-                >
-                <input
-                  class="form-control"
-                  id="contactEmail"
-                  name="email"
-                  type="email"
-                  autocomplete="email"
-                  maxlength="254"
-                  required
-                />
-              </div>
-
-              <div class="mb-3">
-                <label class="form-label" id="labelMessage" for="contactMessage"
-                  >Poruka</label
-                >
-                <textarea
-                  class="form-control"
-                  id="contactMessage"
-                  name="message"
-                  rows="5"
-                  maxlength="4000"
-                  required
-                ></textarea>
-              </div>
-
-              <input
-                type="hidden"
-                name="subject"
-                value="Poruka sa osobne stranice"
-              />
-              <p class="form-text mb-0" id="contactNote">
-                Ako kontakt forma ne radi, javite mi se putem LinkedIna.
-              </p>
-            </div>
-
-            <div class="modal-footer">
-              <button
-                class="btn btn-outline-secondary"
-                id="cancelContactBtn"
-                type="button"
-                data-bs-dismiss="modal"
-              >
-                Odustani
-              </button>
-              <button class="btn btn-primary" id="sendMailBtn" type="submit">
-                Pošalji email
-              </button>
-            </div>
-          </form>
-        </div>
-      </div>
-    </div>
-
-    <div
-      class="modal fade"
-      id="privacyModal"
-      tabindex="-1"
-      role="dialog"
-      aria-labelledby="privacyModalTitle"
-      aria-describedby="privacySummary"
-      aria-hidden="true"
-    >
-      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
-        <div class="modal-content">
-          <div class="modal-header">
-            <h2 class="modal-title fs-4" id="privacyModalTitle"></h2>
-            <button
-              class="btn-close"
-              id="privacyCloseIcon"
-              type="button"
-              data-bs-dismiss="modal"
-              aria-label="Zatvori"
-            ></button>
-          </div>
-          <div class="modal-body privacy-copy">
-            <p id="privacySummary"></p>
-
-            <h3 class="h6" id="privacyControllerTitle"></h3>
-            <p id="privacyControllerText"></p>
-
-            <h3 class="h6" id="privacyNecessaryTitle"></h3>
-            <p id="privacyNecessaryText"></p>
-            <p id="privacyNecessaryDeliveryText"></p>
-            <ul class="privacy-provider-list">
-              <li>
-                <a
-                  href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >GitHub Privacy</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://www.jsdelivr.com/terms/privacy-policy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >jsDelivr Privacy</a
-                >
-              </li>
-            </ul>
-
-            <h3 class="h6" id="privacyAnalyticsTitle"></h3>
-            <p id="privacyAnalyticsText"></p>
-            <p id="privacyAnalyticsConsentText"></p>
-
-            <h4
-              class="h6 privacy-service-title"
-              id="privacyGoatCounterTitle"
-            ></h4>
-            <p id="privacyGoatCounterText"></p>
-            <p>
-              <a
-                href="https://www.goatcounter.com/help/privacy"
-                target="_blank"
-                rel="noopener noreferrer"
-                >GoatCounter Privacy</a
-              >
+            <p class="intro lead mt-4 mb-0" id="heroIntro">
+              Završio sam diplomski studij Informacijsko i programsko
+              inženjerstvo (IPI) na Fakultetu organizacije i informatike
+              Sveučilišta u Zagrebu, u Varaždinu. Razvoju pristupam
+              inženjerski, od analize problema i oblikovanja rješenja do
+              implementacije, testiranja i održavanja.
             </p>
 
-            <h4 class="h6 privacy-service-title" id="privacyUmamiTitle"></h4>
-            <p id="privacyUmamiText"></p>
-            <p id="privacyUmamiSafeguardsText"></p>
-            <ul class="privacy-provider-list">
-              <li>
-                <a
-                  href="https://umami.is/privacy"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Umami Privacy</a
-                >
-              </li>
-              <li>
-                <a
-                  href="https://umami.is/umami-dpa.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Umami DPA</a
-                >
-              </li>
-            </ul>
-
-            <h3 class="h6" id="privacyContactTitle"></h3>
-            <p id="privacyContactText"></p>
-            <p id="privacyContactBasisText"></p>
-            <p>
-              <a
-                href="https://formspree.io/legal/privacy-policy/"
-                target="_blank"
-                rel="noopener noreferrer"
-                >Formspree Privacy</a
-              >
-            </p>
-
-            <h3 class="h6" id="privacyProvidersTitle"></h3>
-            <p id="privacyProvidersText"></p>
-            <p id="privacyProvidersRetentionText"></p>
-
-            <h3 class="h6" id="privacyRightsTitle"></h3>
-            <p id="privacyRightsText"></p>
-            <p id="privacyRightsConsentText"></p>
-            <p id="privacyRightsAuthorityText"></p>
-            <p>
-              <a
-                href="https://azop.hr/prava-ispitanika-2/"
-                target="_blank"
-                rel="noopener noreferrer"
-                id="privacyRightsLink"
-              ></a>
-            </p>
-
-            <p
-              class="privacy-status mb-0"
-              id="privacyStatus"
-              role="status"
-              aria-live="polite"
-            ></p>
-          </div>
-          <div class="modal-footer privacy-actions">
-            <button
-              class="btn btn-outline-secondary"
-              id="privacyCloseBtn"
-              type="button"
-              data-bs-dismiss="modal"
-            ></button>
-            <button
-              class="btn privacy-choice-btn"
-              id="privacyModalRejectBtn"
-              type="button"
-            ></button>
-            <button
-              class="btn privacy-choice-btn"
-              id="privacyModalAcceptBtn"
-              type="button"
-            ></button>
+            <noscript>
+              <p class="noscript-note mt-4 mb-0">
+                Za prikaz svih detalja potreban je JavaScript. Moje radove
+                možete pronaći na
+                <a href="https://github.com/ibeusan20">GitHubu</a>.
+              </p>
+            </noscript>
           </div>
         </div>
-      </div>
-    </div>
-
-    <footer class="site-footer position-relative text-center py-3">
-      <p class="small mb-1">
-        © <span id="current-year"></span> Ivan Beusan · v<span id="site-version"
-          >{siteConfig.siteVersion}</span
-        >
-      </p>
-      <div class="privacy-footer-links small">
-        <button
-          class="privacy-link btn btn-link small"
-          id="privacyOpenBtn"
-          type="button"
-          aria-controls="privacyModal"
-          aria-haspopup="dialog"
-        >
-          Politika privatnosti
-        </button>
-      </div>
-      <a class="bball-footer-link" id="bballFooterLink" href="bball/">
-        🏀 Zaigraj košarku</a
-      >
-    </footer>
-
-    <div
-      class="time-widget"
-      id="timeWidget"
-      role="timer"
-      aria-label="Trenutačno lokalno vrijeme u Zagrebu"
-    >
-      <span id="timeLabel">Zagreb</span>
-      <time id="localTime" datetime="00:00:00">--:--:--</time>
-    </div>
-
-    <div
-      class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3"
-    >
-      <div
-        class="toast border-0"
-        id="toast"
-        role="status"
-        aria-live="polite"
-        aria-atomic="true"
-      >
-        <div class="toast-body d-flex align-items-center gap-2">
-          <span class="flex-grow-1 text-center" id="toastMessage"></span>
-          <button
-            class="btn-close flex-shrink-0"
-            id="toastCloseBtn"
-            type="button"
-            data-bs-dismiss="toast"
-            aria-label="Zatvori obavijest"
-          ></button>
-        </div>
-      </div>
-    </div>
-
-    <section
-      class="privacy-banner"
-      id="privacyBanner"
-      aria-labelledby="privacyBannerTitle"
-      aria-describedby="privacyBannerText"
-      aria-live="polite"
-      hidden
-    >
-      <div class="privacy-banner-copy">
-        <h2 class="h6 mb-1" id="privacyBannerTitle"></h2>
-        <p class="small mb-0" id="privacyBannerText"></p>
-      </div>
-      <div class="privacy-actions">
-        <button
-          class="btn privacy-details-btn"
-          id="privacyDetailsBtn"
-          type="button"
-          aria-controls="privacyModal"
-          aria-haspopup="dialog"
-        ></button>
-        <button
-          class="btn privacy-choice-btn"
-          id="privacyRejectBtn"
-          type="button"
-        ></button>
-        <button
-          class="btn privacy-choice-btn"
-          id="privacyAcceptBtn"
-          type="button"
-        ></button>
       </div>
     </section>
-  </body>
+
+    <section class="expertise-panel w-100 mt-4" aria-labelledby="futureTitle">
+      <h2 class="future-title h3 mb-2" id="futureTitle">
+        Područja rada i tehnologije
+      </h2>
+      <p class="footer-note mb-4" id="footerNote">
+        Tehnologije i alati koje koristim.
+      </p>
+      <div class="row g-3" id="futureGrid"></div>
+    </section>
+  </main>
+
+  <div class="modal fade" id="contactModal" tabindex="-1" role="dialog" aria-labelledby="contactModalTitle"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-4" id="contactModalTitle">
+            Kontakt forma
+          </h2>
+          <button class="btn-close" id="contactCloseBtn" type="button" data-bs-dismiss="modal"
+            aria-label="Zatvori"></button>
+        </div>
+
+        <form id="contactForm" action="https://formspree.io/f/mnjobzrg" method="POST">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label" id="labelName" for="contactName">Ime</label>
+              <input class="form-control" id="contactName" name="name" type="text" autocomplete="name" maxlength="100"
+                required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" id="labelEmail" for="contactEmail">Email</label>
+              <input class="form-control" id="contactEmail" name="email" type="email" autocomplete="email"
+                maxlength="254" required />
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label" id="labelMessage" for="contactMessage">Poruka</label>
+              <textarea class="form-control" id="contactMessage" name="message" rows="5" maxlength="4000"
+                required></textarea>
+            </div>
+
+            <input type="hidden" name="subject" value="Poruka sa osobne stranice" />
+            <p class="form-text mb-0" id="contactNote">
+              Ako kontakt forma ne radi, javite mi se putem LinkedIna.
+            </p>
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-outline-secondary" id="cancelContactBtn" type="button" data-bs-dismiss="modal">
+              Odustani
+            </button>
+            <button class="btn btn-primary" id="sendMailBtn" type="submit">
+              Pošalji email
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="privacyModal" tabindex="-1" role="dialog" aria-labelledby="privacyModalTitle"
+    aria-describedby="privacySummary" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-4" id="privacyModalTitle"></h2>
+          <button class="btn-close" id="privacyCloseIcon" type="button" data-bs-dismiss="modal"
+            aria-label="Zatvori"></button>
+        </div>
+        <div class="modal-body privacy-copy">
+          <p id="privacySummary"></p>
+
+          <h3 class="h6" id="privacyControllerTitle"></h3>
+          <p id="privacyControllerText"></p>
+
+          <h3 class="h6" id="privacyNecessaryTitle"></h3>
+          <p id="privacyNecessaryText"></p>
+          <p id="privacyNecessaryDeliveryText"></p>
+          <ul class="privacy-provider-list">
+            <li>
+              <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                target="_blank" rel="noopener noreferrer">GitHub Privacy</a>
+            </li>
+            <li>
+              <a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener noreferrer">jsDelivr
+                Privacy</a>
+            </li>
+          </ul>
+
+          <h3 class="h6" id="privacyAnalyticsTitle"></h3>
+          <p id="privacyAnalyticsText"></p>
+          <p id="privacyAnalyticsConsentText"></p>
+
+          <h4 class="h6 privacy-service-title" id="privacyGoatCounterTitle"></h4>
+          <p id="privacyGoatCounterText"></p>
+          <p>
+            <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">GoatCounter
+              Privacy</a>
+          </p>
+
+          <h4 class="h6 privacy-service-title" id="privacyUmamiTitle"></h4>
+          <p id="privacyUmamiText"></p>
+          <p id="privacyUmamiSafeguardsText"></p>
+          <ul class="privacy-provider-list">
+            <li>
+              <a href="https://umami.is/privacy" target="_blank" rel="noopener noreferrer">Umami Privacy</a>
+            </li>
+            <li>
+              <a href="https://umami.is/umami-dpa.pdf" target="_blank" rel="noopener noreferrer">Umami DPA</a>
+            </li>
+          </ul>
+
+          <h3 class="h6" id="privacyContactTitle"></h3>
+          <p id="privacyContactText"></p>
+          <p id="privacyContactBasisText"></p>
+          <p>
+            <a href="https://formspree.io/legal/privacy-policy/" target="_blank" rel="noopener noreferrer">Formspree
+              Privacy</a>
+          </p>
+
+          <h3 class="h6" id="privacyProvidersTitle"></h3>
+          <p id="privacyProvidersText"></p>
+          <p id="privacyProvidersRetentionText"></p>
+
+          <h3 class="h6" id="privacyRightsTitle"></h3>
+          <p id="privacyRightsText"></p>
+          <p id="privacyRightsConsentText"></p>
+          <p id="privacyRightsAuthorityText"></p>
+          <p>
+            <a href="https://azop.hr/prava-ispitanika-2/" target="_blank" rel="noopener noreferrer"
+              id="privacyRightsLink"></a>
+          </p>
+
+          <p class="privacy-status mb-0" id="privacyStatus" role="status" aria-live="polite"></p>
+        </div>
+        <div class="modal-footer privacy-actions">
+          <button class="btn btn-outline-secondary" id="privacyCloseBtn" type="button" data-bs-dismiss="modal"></button>
+          <button class="btn privacy-choice-btn" id="privacyModalRejectBtn" type="button"></button>
+          <button class="btn privacy-choice-btn" id="privacyModalAcceptBtn" type="button"></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer position-relative text-center py-3">
+    <p class="small mb-1">
+      © <span id="current-year"></span> Ivan Beusan · v<span id="site-version">{siteConfig.siteVersion}</span>
+    </p>
+    <div class="privacy-footer-links small">
+      <button class="privacy-link btn btn-link small" id="privacyOpenBtn" type="button" aria-controls="privacyModal"
+        aria-haspopup="dialog">
+        Politika privatnosti
+      </button>
+    </div>
+    <a class="bball-footer-link" id="bballFooterLink" href="bball/">
+      🏀 Zaigraj košarku</a>
+  </footer>
+
+  <div class="time-widget" id="timeWidget" role="timer" aria-label="Trenutačno lokalno vrijeme u Zagrebu">
+    <span id="timeLabel">Zagreb</span>
+    <time id="localTime" datetime="00:00:00">--:--:--</time>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div class="toast border-0" id="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-body d-flex align-items-center gap-2">
+        <span class="flex-grow-1 text-center" id="toastMessage"></span>
+        <button class="btn-close flex-shrink-0" id="toastCloseBtn" type="button" data-bs-dismiss="toast"
+          aria-label="Zatvori obavijest"></button>
+      </div>
+    </div>
+  </div>
+
+  <section class="privacy-banner" id="privacyBanner" aria-labelledby="privacyBannerTitle"
+    aria-describedby="privacyBannerText" aria-live="polite" hidden>
+    <div class="privacy-banner-copy">
+      <h2 class="h6 mb-1" id="privacyBannerTitle"></h2>
+      <p class="small mb-0" id="privacyBannerText"></p>
+    </div>
+    <div class="privacy-actions">
+      <button class="btn privacy-details-btn" id="privacyDetailsBtn" type="button" aria-controls="privacyModal"
+        aria-haspopup="dialog"></button>
+      <button class="btn privacy-choice-btn" id="privacyRejectBtn" type="button"></button>
+      <button class="btn privacy-choice-btn" id="privacyAcceptBtn" type="button"></button>
+    </div>
+  </section>
+</body>
+
 </html>
