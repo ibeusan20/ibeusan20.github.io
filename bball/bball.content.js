@@ -40,7 +40,7 @@ window.bballContent = Object.freeze({
     hoopSpeed: "Brzina pomicanja koša",
   },
   en: {
-    pageTitle: "Basketball | Ivan Beusan",
+    pageTitle: "Basketball",
     title: "Basketball",
     skipLink: "Skip to game",
     back: "Home",
