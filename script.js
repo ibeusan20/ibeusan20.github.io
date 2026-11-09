@@ -104,6 +104,7 @@ const linksTitle = document.getElementById("linksTitle");
 const futureTitle = document.getElementById("futureTitle");
 const footerNote = document.getElementById("footerNote");
 const bballFooterLink = document.getElementById("bballFooterLink");
+const musicnotesFooterLink = document.getElementById("musicnotesFooterLink");
 const skipLink = document.getElementById("skipLink");
 const cloudLinks = document.getElementById("cloudLinks");
 const futureGrid = document.getElementById("futureGrid");
@@ -422,6 +423,7 @@ function renderLanguage(animateTitle = false) {
   futureTitle.textContent = t.futureTitle;
   footerNote.textContent = t.footerNote;
   bballFooterLink.textContent = "🏀 " + t.bballLink;
+  musicnotesFooterLink.textContent = "🎵 " + t.musicnotesLink;
   privacy.renderLanguage();
   contactCloseBtn.setAttribute("aria-label", t.ariaContactClose);
 
