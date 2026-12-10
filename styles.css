@@ -907,27 +907,6 @@ body.privacy-banner-open .toast-container {
   background: none;
 }
 
-/* Bball :) */
-.bball-footer-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  margin-bottom: 0.8rem;
-  padding: 0.65rem 1.15rem;
-  border: 1px solid var(--control-line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--text-main);
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.bball-footer-link:hover {
-  color: var(--accent);
-  background: var(--surface-hover);
-}
-
 @media (max-width: 575.98px) {
   main.container {
     padding-top: 5.25rem !important;
