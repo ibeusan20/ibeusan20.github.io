@@ -26,10 +26,9 @@ function appendAnalyticsScript(id, src, configure) {
 
 function removeAnalyticsScripts() {
   document.getElementById("goatcounter-script")?.remove();
-  document.getElementById("umami-script")?.remove();
 }
 
-function loadSiteAnalytics(config, onUmamiReady) {
+function loadSiteAnalytics(config) {
   if (!isSiteAnalyticsHostAllowed(config) || isDoNotTrackEnabled())
     return false;
 
@@ -45,88 +44,11 @@ function loadSiteAnalytics(config, onUmamiReady) {
     },
   );
 
-  const umamiScript = appendAnalyticsScript(
-    "umami-script",
-    "https://cloud.umami.is/script.js",
-    (script) => {
-      script.dataset.websiteId = config.umamiWebsiteId;
-      script.dataset.domains = config.allowedHosts.join(",");
-      script.dataset.excludeSearch = "true";
-      script.dataset.excludeHash = "true";
-      script.dataset.doNotTrack = "true";
-    },
-  );
-  if (typeof window.umami?.track === "function") {
-    onUmamiReady();
-  } else {
-    umamiScript.addEventListener("load", onUmamiReady, { once: true });
-  }
-
   return true;
 }
 
 function createSiteAnalytics(config) {
-  const scrollDepthTracked = new Set();
-  const pendingEvents = [];
   let enabled = false;
-  let pageStartTime = Date.now();
-
-  function flushPendingEvents() {
-    if (!enabled || typeof window.umami?.track !== "function") return;
-
-    while (pendingEvents.length > 0) {
-      const event = pendingEvents.shift();
-      try {
-        window.umami.track(event.name, event.data);
-      } catch (error) {
-        console.warn("Umami tracking failed:", error);
-      }
-    }
-  }
-
-  function track(eventName, eventData = {}) {
-    if (!enabled) return;
-
-    if (typeof window.umami?.track === "function") {
-      try {
-        window.umami.track(eventName, eventData);
-      } catch (error) {
-        console.warn("Umami tracking failed:", error);
-      }
-      return;
-    }
-
-    if (pendingEvents.length < 50) {
-      pendingEvents.push({ name: eventName, data: eventData });
-    }
-  }
-
-  function trackScrollDepth() {
-    if (!enabled) return;
-
-    const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
-    const maxScroll =
-      document.documentElement.scrollHeight - window.innerHeight;
-    const depth =
-      maxScroll <= 0
-        ? 0
-        : Math.min(100, Math.round((scrollTop / maxScroll) * 100));
-
-    [25, 50, 75, 100].forEach((threshold) => {
-      if (depth >= threshold && !scrollDepthTracked.has(threshold)) {
-        scrollDepthTracked.add(threshold);
-        track("scroll_depth", { percentage: threshold });
-      }
-    });
-  }
-
-  function trackPageDuration() {
-    if (!enabled) return;
-
-    track("page_duration", {
-      seconds: Math.max(0, Math.round((Date.now() - pageStartTime) / 1000)),
-    });
-  }
 
   function setEnabled(nextEnabled) {
     const shouldEnable =
@@ -136,21 +58,14 @@ function createSiteAnalytics(config) {
 
     if (!shouldEnable) {
       enabled = false;
-      pendingEvents.length = 0;
-      scrollDepthTracked.clear();
       removeAnalyticsScripts();
       return;
     }
 
     if (enabled) return;
 
-    enabled = true;
-    pageStartTime = Date.now();
-    scrollDepthTracked.clear();
-    if (!loadSiteAnalytics(config, flushPendingEvents)) {
-      enabled = false;
-    }
+    enabled = loadSiteAnalytics(config);
   }
 
-  return { track, trackScrollDepth, trackPageDuration, setEnabled };
+  return { setEnabled };
 }

@@ -9,8 +9,8 @@ Statična osobna stranica za GitHub Pages. Projekt namjerno nema build korak ni 
 - `site.content.js` sadrži sve višejezične tekstove i kartice tehnologija.
 - `site.icons.js` sadrži registry putanja SVG ikona za akcijske linkove.
 - `script.js` sadrži renderiranje i interakcije stranice.
-- `site.analytics.js` učitava GoatCounter i Umami tek nakon privole te sadrži minimalno praćenje angažmana.
-- `site.privacy.js` upravlja stanjem `granted`/`denied`, istekom privole i postavkama privatnosti.
+- `site.analytics.js` učitava GoatCounter prema postavci analitike.
+- `site.privacy.js` upravlja postavkom analitike, opt-out pristupom i postavkama privatnosti.
 - `site.storage.js` sadrži siguran pristup localStorageu.
 - `styles.css` sadrži dizajn, responsive pravila i zajedničke stilove za glavnu i recovery stranicu.
 - `assets/icons/` sadrži SVG ikone tehnologija koje se koriste u karticama.
@@ -36,7 +36,8 @@ Skripte se učitavaju ovim redom: `site.config.js` i `site.content.js` daju poda
 - Ne učitavati opcionalnu analitiku prije privole i ne dodavati paralelno automatsko i ručno praćenje istog događaja.
 - Ne slati vrijednosti obrazaca, identifikatore posjetitelja ni URL query/hash podatke u analitiku. Poštivati Do Not Track.
 - Očuvati vidljiv fokus, skip link, semantičke gumbe i povezanost labela/ARIA atributa s postojećim elementima.
-- Nakon promjene provjeri početnu stranicu u oba jezika, obje teme i oba kontrasta, tipkovničku navigaciju, reduced-motion, kontakt formu te prikaz na desktopu i mobitelu.
+- GoatCounter je zadano uključen uz opt-out pristup. Poštovati korisničko isključivanje analitike i Do Not Track.
+- Uključena postavka analitike vrijedi 180 dana, dok isključena postavka ostaje spremljena do promjene ili brisanja lokalnih podataka preglednika. Isključivanje uklanja analitičku skriptu i ponovno učitava stranicu ako je postavka uspješno spremljena.
 
 ## Lokalna provjera
 

@@ -61,56 +61,60 @@ window.siteContent = Object.freeze({
         open: "Politika privatnosti",
         bannerTitle: "Privatnost",
         bannerText:
-          "Ova stranica prikuplja statistiku posjećenosti i korištenja stranice. Analitika se učitava samo ako je dopustite.",
+          "Ova stranica koristi osnovnu statistiku posjećenosti bez analitičkih kolačića. Analitika je zadano uključena, a možete je isključiti u bilo kojem trenutku.",
         details: "Detalji privatnosti",
-        reject: "Odbij",
-        accept: "Dopusti analitiku",
+        reject: "Isključi analitiku",
+        accept: "Uključi analitiku",
         close: "Zatvori",
+
         modalTitle: "Politika privatnosti",
         summary:
-          "Analitika na ovoj stranici je neobavezna. GoatCounter i Umami ne učitavaju se prije vaše privole, a odbijanje ne ograničava korištenje stranice.",
+          "Ova stranica poštuje privatnost posjetitelja i nastoji ograničiti prikupljanje podataka na ono što je potrebno za njezino funkcioniranje i osnovnu statistiku posjećenosti. Analitika je zadano uključena uz mogućnost isključivanja (opt-out). Isključivanje analitike ne ograničava korištenje stranice.",
+
         controllerTitle: "Voditelj obrade i kontakt",
         controllerText:
-          "Voditelj obrade je vlasnik stranice. Za pitanja o privatnosti ili ostvarivanje svojih prava možete se javiti putem kontaktne forme ili LinkedIna na ovoj stranici.",
+          "Voditelj obrade je Ivan Beusan, vlasnik stranice. Za pitanja o privatnosti ili ostvarivanje svojih prava možete se javiti putem kontaktne forme ili LinkedIna na ovoj stranici.",
+
         necessaryTitle: "Nužne postavke i isporuka stranice",
         necessaryText:
-          "U pregledniku se lokalno spremaju odabrani jezik, tema, kontrast i odluka o analitici kako bi se zapamtile vaše postavke.",
+          "U pregledniku se lokalno spremaju odabrani jezik, tema, kontrast i postavka analitike kako bi se zapamtile vaše postavke. Ti se podaci ne šalju analitičkom servisu kao korisnički identifikatori.",
         necessaryDeliveryText:
           "Stranicu hosta GitHub Pages, a Bootstrap se isporučuje putem jsDelivra. Ti pružatelji pri isporuci stranice mogu obrađivati tehničke podatke poput IP adrese, podataka preglednika i zapisa zahtjeva.",
-        analyticsTitle: "Opcionalna analitika",
+
+        analyticsTitle: "Statistika posjećenosti",
         analyticsText:
-          "Uz vašu privolu koriste se GoatCounter i Umami za statistiku posjećenosti, razumijevanje korištenja stranice i njezino poboljšavanje.",
+          "Za osnovnu statistiku posjećenosti i poboljšavanje stranice koristi se GoatCounter. Svrha analitike je razumijevanje općenite posjećenosti, a ne identificiranje pojedinačnih posjetitelja. Za obradu osobnih podataka, gdje je ta pravna osnova primjenjiva, oslanja se na legitimni interes razumijevanja posjećenosti i poboljšavanja stranice.",
         analyticsConsentText:
-          "Analitičke skripte ne učitavaju se prije privole. Odbijanje nema negativnih posljedica, odluka vrijedi 180 dana, a privolu možete u bilo kojem trenutku povući kroz Privatnost u podnožju stranice. Ako je u pregledniku uključen Do Not Track, stranica ga također poštuje.",
+          "Analitika je zadano uključena i koristi pristup opt-out. Možete je isključiti ili ponovno uključiti u bilo kojem trenutku putem Politike privatnosti u podnožju stranice. Isključivanje nema negativnih posljedica. Isključena postavka ostaje spremljena do vaše promjene ili brisanja lokalnih podataka preglednika. Uključena postavka obnavlja se nakon 180 dana. Stranica također poštuje postavku Do Not Track. Ako lokalna pohrana nije dostupna, analitika se zadano ne uključuje.",
+
         goatCounterTitle: "GoatCounter",
         goatCounterText:
-          "GoatCounter izrađuje agregiranu statistiku i ne sprema IP adresu, puni User-Agent ni trajni identifikator posjetitelja u svoju bazu. Tehničke podatke može privremeno obraditi radi razlikovanja posjeta. Ova stranica ne šalje GoatCounteru vlastite identifikatore ni custom događaje.",
-        umamiTitle: "Umami Cloud",
-        umamiText:
-          "Umami Cloud ne koristi klasične analitičke kolačiće. Nakon privole može obrađivati podatke poput posjećene putanje, referrera, preglednika, operativnog sustava, vrste uređaja, približne lokacije, jezika i dimenzija zaslona te koristiti sesijski identifikator izveden iz tehničkih podataka.",
-        umamiSafeguardsText:
-          "Ova implementacija ne koristi Distinct ID ni identify, ne šalje sadržaj kontaktne forme i ne pokušava povezati analitiku s vašim imenom ili adresom e-pošte. Query string i URL hash ne šalju se analitici.",
+          "GoatCounter ne koristi analitičke kolačiće ni trajne identifikatore u pregledniku. Ovisno o postavkama servisa, može obrađivati podatke poput posjećene putanje, izvora posjeta, preglednika, operacijskog sustava, jezika, širine zaslona i približne geografske lokacije. IP adresa i puni User-Agent ne spremaju se u analitičku bazu, ali se mogu privremeno obrađivati radi razlikovanja posjeta. Statistika se sprema agregirano, uz mogućnost pojedinačnih zapisa posjeta ako je ta opcija omogućena u postavkama servisa. Ova stranica ne šalje vlastite identifikatore, prilagođene analitičke događaje ni sadržaj kontaktne forme. Putanja stranice šalje se bez URL parametara i fragmenta.",
+
         contactTitle: "Kontaktna forma",
         contactText:
-          "Ako dobrovoljno pošaljete ime, e-mail i poruku putem kontaktne forme, podaci se prosljeđuju putem Formspreea i koriste samo za obradu i odgovor na vaš upit. Podaci iz forme ne šalju se analitičkim servisima i privola za analitiku nije uvjet za korištenje forme.",
+          "Ako dobrovoljno pošaljete ime, e-mail i poruku putem kontaktne forme, podaci se prosljeđuju putem Formspreea i koriste samo za obradu i odgovor na vaš upit. Podaci iz forme ne šalju se analitičkom servisu, a uključena analitika nije uvjet za korištenje forme.",
         contactBasisText:
           "Pravna osnova je postupanje na vaš zahtjev prije mogućeg ugovornog odnosa gdje je primjenjivo odnosno legitimni interes odgovaranja na druge upite.",
+
         providersTitle: "Čuvanje i međunarodni prijenosi",
         providersText:
-          "GitHub Pages, jsDelivr, GoatCounter, Umami Cloud i Formspree mogu obrađivati podatke ovisno o korištenju stranice i vašoj odluci o analitici.",
+          "GitHub Pages, jsDelivr, GoatCounter i Formspree mogu obrađivati podatke ovisno o korištenju stranice i vašim postavkama privatnosti.",
         providersRetentionText:
-          "Rokovi čuvanja ovise o svrsi obrade, postavkama računa i pravilima pojedinog pružatelja. Obrada kod pojedinih pružatelja može uključivati prijenos podataka izvan EGP-a uz njihove primjenjive zaštitne mehanizme.",
+          "Rokovi čuvanja ovise o svrsi obrade, postavkama računa i pravilima pojedinog pružatelja. Podaci iz kontaktne forme čuvaju se onoliko dugo koliko je potrebno za obradu upita i ispunjavanje primjenjivih pravnih obveza. Obrada kod pojedinih pružatelja može uključivati prijenos podataka izvan EGP-a uz primjenjive zaštitne mehanizme.",
+
         rightsTitle: "Vaša prava",
         rightsText:
-          "Gdje je primjenjivo, možete zatražiti pristup, ispravak, brisanje ili ograničenje obrade te uložiti prigovor.",
+          "Gdje je primjenjivo, možete zatražiti pristup, ispravak, brisanje, ograničenje ili prenosivost osobnih podataka te uložiti prigovor na obradu.",
         rightsConsentText:
-          "Privolu za analitiku možete povući u bilo kojem trenutku bez utjecaja na zakonitost prethodne obrade. Ako analitički zapis nije moguće povezati s konkretnom osobom, dodatni podaci neće se prikupljati samo radi njezine identifikacije.",
+          "Analitiku možete isključiti u bilo kojem trenutku i time zaustaviti njezino buduće učitavanje na ovom pregledniku. Ako analitički zapis nije moguće povezati s konkretnom osobom, dodatni podaci neće se prikupljati samo radi njezine identifikacije.",
         rightsAuthorityText:
-          "Imate i pravo podnijeti pritužbu Agenciji za zaštitu osobnih podataka (AZOP). Ne provodi se automatizirano donošenje odluka.",
+          "Imate i pravo podnijeti pritužbu Agenciji za zaštitu osobnih podataka (AZOP). Ne provodi se automatizirano donošenje odluka koje proizvodi pravne ili slične značajne učinke.",
         rightsLink: "Prava ispitanika – AZOP",
-        statusPending: "Analitika još nije odabrana.",
-        statusGranted: "Opcionalna analitika je dopuštena.",
-        statusDenied: "Opcionalna analitika je odbijena.",
+
+        statusPending: "Postavka analitike još nije određena.",
+        statusGranted: "Analitika je uključena u postavkama stranice.",
+        statusDenied: "Analitika je isključena.",
       },
       futureCards: [
         {
@@ -245,56 +249,60 @@ window.siteContent = Object.freeze({
         open: "Privacy policy",
         bannerTitle: "Privacy",
         bannerText:
-          "This site collects information about visits and how this site is used. Analytics loads only if you allow it.",
+          "This site uses basic visitor statistics without analytics cookies. Analytics is enabled by default and can be disabled at any time.",
         details: "Privacy details",
-        reject: "Decline",
-        accept: "Allow analytics",
+        reject: "Disable analytics",
+        accept: "Enable analytics",
         close: "Close",
+
         modalTitle: "Privacy policy",
         summary:
-          "Analytics on this site is optional. GoatCounter and Umami do not load before you consent, and declining does not limit your use of the site.",
+          "This site respects visitor privacy and aims to limit data collection to what is needed for its operation and basic visitor statistics. Analytics is enabled by default with an option to disable it (opt-out). Disabling analytics does not limit your use of the site.",
+
         controllerTitle: "Controller and contact",
         controllerText:
-          "The data controller is the site owner. For privacy questions or to exercise your rights, use the contact form or LinkedIn link on this site.",
+          "The data controller is Ivan Beusan, the site owner. For privacy questions or to exercise your rights, use the contact form or LinkedIn link on this site.",
+
         necessaryTitle: "Necessary settings and site delivery",
         necessaryText:
-          "Your chosen language, theme, contrast and analytics decision are stored locally in your browser so the site can remember your preferences.",
+          "Your chosen language, theme, contrast and analytics preference are stored locally in your browser so the site can remember your settings. This data is not sent to the analytics service as visitor identifiers.",
         necessaryDeliveryText:
           "The site is hosted by GitHub Pages, while Bootstrap is delivered through jsDelivr. When delivering the site, these providers may process technical data such as your IP address, browser data and request logs.",
-        analyticsTitle: "Optional analytics",
+
+        analyticsTitle: "Visitor statistics",
         analyticsText:
-          "With your consent, GoatCounter and Umami are used to measure visits, understand how the site is used and improve it.",
+          "GoatCounter is used to measure basic visitor statistics and improve the site. The purpose of analytics is to understand overall website traffic, not to identify individual visitors. Where applicable, the legal basis for processing personal data is the legitimate interest in understanding website traffic and improving the site.",
         analyticsConsentText:
-          "Analytics scripts do not load before consent. Declining has no adverse effect, your decision remains valid for 180 days, and you can withdraw consent at any time through Privacy in the site footer. The site also respects your browser's Do Not Track setting.",
+          "Analytics is enabled by default and follows an opt-out approach. You can disable or re-enable analytics at any time through the Privacy policy in the site footer. Disabling analytics has no adverse effect. A disabled preference remains stored until you change it or clear your browser's local data. An enabled preference is renewed after 180 days. The site also respects your browser's Do Not Track setting. If local storage is unavailable, analytics is disabled by default.",
+
         goatCounterTitle: "GoatCounter",
         goatCounterText:
-          "GoatCounter produces aggregate statistics and does not store the IP address, full User-Agent or a persistent visitor identifier in its database. It may temporarily process technical data to distinguish visits. This site does not send its own identifiers or custom events to GoatCounter.",
-        umamiTitle: "Umami Cloud",
-        umamiText:
-          "Umami Cloud does not use traditional analytics cookies. After consent, it may process data such as the visited path, referrer, browser, operating system, device type, approximate location, language and screen dimensions, and use a session identifier derived from technical data.",
-        umamiSafeguardsText:
-          "This implementation does not use a Distinct ID or identify, does not send contact-form content, and does not try to link analytics with your name or email address. URL query strings and hashes are not sent to analytics.",
+          "GoatCounter does not use analytics cookies or persistent browser identifiers. Depending on the service settings, it may process information such as the visited path, referral source, browser, operating system, language, screen width and approximate geographical location. IP addresses and full User-Agent headers are not stored in the analytics database but may be processed temporarily to distinguish visits. Statistics are stored in aggregate form, with individual pageview records possible if that option is enabled in the service settings. This site does not send its own identifiers, custom analytics events or contact-form content. The page path is sent without URL query parameters or fragments.",
+
         contactTitle: "Contact form",
         contactText:
-          "If you voluntarily submit your name, email address and message through the contact form, the data is forwarded through Formspree and used only to process and respond to your enquiry. Form data is not sent to analytics services, and analytics consent is not required to use the form.",
+          "If you voluntarily submit your name, email address and message through the contact form, the data is forwarded through Formspree and used only to process and respond to your enquiry. Form data is not sent to the analytics service, and enabling analytics is not required to use the form.",
         contactBasisText:
           "The legal basis is taking steps at your request before a potential contractual relationship where applicable, or the legitimate interest in responding to other enquiries.",
+
         providersTitle: "Retention and international transfers",
         providersText:
-          "GitHub Pages, jsDelivr, GoatCounter, Umami Cloud and Formspree may process data depending on your use of the site and analytics decision.",
+          "GitHub Pages, jsDelivr, GoatCounter and Formspree may process data depending on your use of the site and privacy preferences.",
         providersRetentionText:
-          "Retention periods depend on the purpose of processing, account settings and each provider's policies. Processing by some providers may involve transfers outside the EEA under their applicable safeguards.",
+          "Retention periods depend on the purpose of processing, account settings and each provider's policies. Contact-form data is retained for as long as necessary to process the enquiry and comply with applicable legal obligations. Processing by some providers may involve transfers outside the EEA under applicable safeguards.",
+
         rightsTitle: "Your rights",
         rightsText:
-          "Where applicable, you may request access, correction, deletion or restriction of processing and object to processing.",
+          "Where applicable, you may request access, correction, deletion, restriction or portability of personal data and object to processing.",
         rightsConsentText:
-          "You can withdraw analytics consent at any time without affecting the lawfulness of prior processing. If an analytics record cannot be linked to a specific person, additional data will not be collected solely to identify that person.",
+          "You can disable analytics at any time to prevent its future loading in this browser. If an analytics record cannot be linked to a specific person, additional data will not be collected solely to identify that person.",
         rightsAuthorityText:
-          "You also have the right to lodge a complaint with the Croatian Personal Data Protection Agency (AZOP). No automated decision-making takes place.",
+          "You also have the right to lodge a complaint with the Croatian Personal Data Protection Agency (AZOP). No automated decision-making producing legal or similarly significant effects takes place.",
         rightsLink: "Data subject rights – AZOP",
-        statusPending: "No analytics choice has been made yet.",
-        statusGranted: "Optional analytics is allowed.",
-        statusDenied: "Optional analytics is declined.",
+
+        statusPending: "No analytics preference has been set.",
+        statusGranted: "Analytics is enabled in the site settings.",
+        statusDenied: "Analytics is disabled.",
       },
       futureCards: [
         {

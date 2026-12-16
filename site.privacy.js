@@ -36,9 +36,6 @@ function createSitePrivacy({
     ),
     goatCounterTitle: document.getElementById("privacyGoatCounterTitle"),
     goatCounterText: document.getElementById("privacyGoatCounterText"),
-    umamiTitle: document.getElementById("privacyUmamiTitle"),
-    umamiText: document.getElementById("privacyUmamiText"),
-    umamiSafeguardsText: document.getElementById("privacyUmamiSafeguardsText"),
     contactTitle: document.getElementById("privacyContactTitle"),
     contactText: document.getElementById("privacyContactText"),
     contactBasisText: document.getElementById("privacyContactBasisText"),
@@ -97,7 +94,16 @@ function createSitePrivacy({
       const isFresh =
         Number.isFinite(saved.savedAt) && age >= 0 && age < maxAge;
 
+      // ---------------------------------------
       if (isCurrentVersion && isValidChoice && isFresh) return saved.choice;
+      // a bit better --------------------------
+      if (
+        isValidChoice &&
+        (saved.choice === "denied" || (isCurrentVersion && isFresh))
+      ) {
+        return saved.choice;
+      }
+      // ---------------------------------------
     } catch {
       // Invalid consent data is treated as no decision.
     }
@@ -154,7 +160,7 @@ function createSitePrivacy({
     renderLanguage();
     bootstrap.Modal.getOrCreateInstance(modalElement).hide();
 
-    if (wasGranted && choice === "denied") {
+    if (wasGranted && choice === "denied" && readChoice() === "denied") {
       window.location.reload();
     }
   }

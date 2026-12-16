@@ -134,9 +134,6 @@ const scrollProgress = document.getElementById("scrollProgress");
 
 let titleTypingFrame;
 const analytics = createSiteAnalytics(analyticsConfig);
-const trackUmamiEvent = analytics.track;
-const trackScrollDepth = analytics.trackScrollDepth;
-const trackPageDuration = analytics.trackPageDuration;
 const privacy = createSitePrivacy({
   config: { ...analyticsConfig, storageKey: storageKeys.analyticsConsent },
   storage,
@@ -167,14 +164,12 @@ async function sharePage() {
   try {
     if (navigator.share) {
       await navigator.share({ title: pageTitle, url: pageUrl });
-      trackUmamiEvent("share_page", { method: "native_share" });
       showToast(t.toastShareOpened);
       return;
     }
 
     if (navigator.clipboard && window.isSecureContext) {
       await navigator.clipboard.writeText(pageUrl);
-      trackUmamiEvent("share_page", { method: "clipboard" });
       showToast(t.toastLinkCopied);
       return;
     }
@@ -185,7 +180,6 @@ async function sharePage() {
     tempInput.select();
     document.execCommand("copy");
     document.body.removeChild(tempInput);
-    trackUmamiEvent("share_page", { method: "fallback_copy" });
     showToast(t.toastLinkCopied);
   } catch {
     showToast(t.toastShareFailed, "error");
@@ -208,7 +202,6 @@ function renderLinks() {
       element.setAttribute("aria-controls", "contactModal");
       element.setAttribute("aria-haspopup", "dialog");
       element.addEventListener("click", () => {
-        trackUmamiEvent("contact_modal_open", { source: "links" });
         openContactModal();
         showToast(translations[currentLang].toastContactOpened);
       });
@@ -228,11 +221,6 @@ function renderLinks() {
         newTabText.textContent = ` (${translations[currentLang].opensNewTab})`;
         element.appendChild(newTabText);
       }
-      element.addEventListener("click", () => {
-        trackUmamiEvent("social_link_click", {
-          destination: (link.label || label).toLowerCase(),
-        });
-      });
     }
     cloudLinks.appendChild(element);
   });
@@ -487,7 +475,6 @@ contrastToggleBtn.addEventListener("click", () => {
 });
 
 contactOpenBtn.addEventListener("click", () => {
-  trackUmamiEvent("contact_modal_open", { source: "main_button" });
   openContactModal();
   showToast(translations[currentLang].toastContactOpened);
 });
@@ -511,17 +498,14 @@ contactForm.addEventListener("submit", async (event) => {
     });
 
     if (!response.ok) {
-      trackUmamiEvent("contact_form_submit", { status: "error" });
       showToast(translations[currentLang].sendError, "error");
       return;
     }
 
-    trackUmamiEvent("contact_form_submit", { status: "success" });
     contactForm.reset();
     bootstrap.Modal.getOrCreateInstance(contactModal).hide();
     showToast(translations[currentLang].sendSuccess, "success");
   } catch {
-    trackUmamiEvent("contact_form_submit", { status: "network_error" });
     showToast(translations[currentLang].sendNetworkError, "error");
   } finally {
     contactForm.removeAttribute("aria-busy");
@@ -584,13 +568,11 @@ window.addEventListener(
     scrollTrackingFrame = requestAnimationFrame(() => {
       scrollTrackingFrame = null;
       updateScrollProgress();
-      trackScrollDepth();
     });
   },
   { passive: true },
 );
 window.addEventListener("resize", updateScrollProgress, { passive: true });
-window.addEventListener("pagehide", trackPageDuration);
 
 renderLanguage(true);
 privacy.init();
